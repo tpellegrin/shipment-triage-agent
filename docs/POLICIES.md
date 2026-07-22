@@ -1,5 +1,105 @@
 # Operational and Business Policies
 
+## Deterministic Rules Engine
+
+The trigger layer classifies every shipment timeline against five
+rules. Every rule is table-driven from `src/trigger/rules-policy.ts`
+(the single source of truth for thresholds, category catalogue and
+priority bands). Rules never invent movement or exception vocabulary
+of their own.
+
+### Canonical event model
+
+Each `NormalizedEvent` carries two orthogonal fields:
+
+- `phase` — lifecycle position (`PRE_TRANSIT`, `IN_POSSESSION`,
+  `IN_TRANSIT`, `AT_FACILITY`, `OUT_FOR_DELIVERY`, `DELIVERED`,
+  `RETURNING`, `RETURNED`, `CANCELLED`, `UNKNOWN`).
+- `operationalCondition` — health at this event (`NORMAL`, `DELAYED`,
+  `HELD`, `DELIVERY_EXCEPTION`, `DAMAGED`, `LOST`, `ADDRESS_ISSUE`,
+  `WEATHER_DELAY`, `MECHANICAL_DELAY`, `MISSED_APPOINTMENT`,
+  `CONSIGNEE_UNAVAILABLE`, `REFUSED`, `UNKNOWN_EXCEPTION`).
+
+Legacy `canonicalStatus` is preserved for the EDI mapper and the
+classifier prompt but is never used to drive stall or overdue
+decisions.
+
+### Meaningful physical progress
+
+`src/trigger/progress-policy.ts::isMeaningfulProgress` is the single
+predicate every rule consults. It requires the event to be in a
+progress phase, to have `NORMAL` operational condition, and to either
+advance the phase or change location versus the previous meaningful
+event. Duplicate scans, exception text and administrative refreshes
+never qualify.
+
+### Rules
+
+- **CONTRADICTORY_TIMELINE** — multiple incompatible terminals or a
+  strictly later non-terminal event after `DELIVERED`. Forces
+  `HUMAN_REVIEW`; suppresses automatic carrier escalation.
+- **EXPLICIT_EXCEPTION** — the most recent _unresolved_ non-`NORMAL`
+  condition. Transient categories (`DELAYED`, `WEATHER_DELAY`,
+  `HELD`, ...) are cleared by a later meaningful-progress scan;
+  persistent categories (`DAMAGED`, `LOST`, `REFUSED`) survive
+  intermediate movement.
+- **OVERDUE** — a resolved delivery commitment (`PROMISED`, `SLA`,
+  `APPT`) has elapsed by more than `overdue.gracePeriodHours`
+  (default 12h). Date-only commitments are interpreted as end-of-day
+  in a documented fallback timezone (`US/Central`); the assumption
+  is preserved on every match.
+- **STALLED** — no meaningful progress within a phase-aware threshold
+  (default 72h for in-transit / at-facility / in-possession, 24h for
+  out-for-delivery). Never fires without prior meaningful progress
+  and never on a terminal shipment.
+- **DATA_QUALITY** — only when the engine literally cannot proceed
+  (all events unparseable, inconsistent shipment identity, all
+  `UNKNOWN` phase).
+
+### Precedence and suppression
+
+`ExceptionDetector` centralizes cross-rule precedence:
+
+1. `CONTRADICTORY_TIMELINE` always survives.
+2. `DELIVERED` suppresses `OVERDUE` and `STALLED` while recording the
+   suppression, so operators can audit "would-have-fired" cases.
+3. Exception-only histories record an explicit `STALLED` suppression
+   with reason `Exception-only history: no meaningful physical
+progress ever recorded`.
+4. `DATA_QUALITY` is downgraded to a suppression when a
+   higher-signal rule already matched.
+
+### Priority bands
+
+The engine attaches a deterministic priority band
+(`IMMEDIATE_REVIEW`, `REVIEW`, `MONITOR`) to every match, derived
+from `exceptionCategoryCatalogue` and elapsed-severity. Downstream
+disposition (LLM classification, EDI eligibility) reads this signal
+without owning the decision itself.
+
+### Reference-time policy
+
+`src/shared/asof-resolver.ts` distinguishes:
+
+- **LIVE** with an explicit `--as-of` / `AS_OF` — trusted verbatim.
+- **LIVE** without asOf — system clock; if the latest feed event is
+  older than `historical.warnAgeHours` (default 96h) a
+  `historical_feed_detected` warning is emitted.
+- **DEMO** without asOf — `rulesPolicy.demoAsOf`
+  (`2026-07-01T12:00:00Z`), documented and reproducible.
+
+The engine never silently rewrites the operator's asOf.
+
+### Threshold sensitivity
+
+`npm run analyze:rules -- --as-of <iso>` produces
+`output/rule-analysis/baseline.json`,
+`output/rule-analysis/report.json` and
+`output/rule-analysis/report.md`. The report evaluates 48h/72h/96h
+in-transit stall thresholds against multiple asOf values and includes
+per-shipment stall detail. It is used to justify the default of 72h,
+not to hunt for the count that "looks nice".
+
 ## AI Decision Policy
 
 ### LLM Responsibilities

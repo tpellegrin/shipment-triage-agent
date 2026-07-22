@@ -7,7 +7,9 @@ import { ExplicitExceptionRule } from "trigger/rules/explicit-exception";
 import { OverdueRule } from "trigger/rules/overdue";
 import { StalledRule } from "trigger/rules/stalled";
 import { ContradictoryTimelineRule } from "trigger/rules/contradictory-state";
-import { SystemClock, FixedClock } from "shared/clock";
+import { DataQualityRule } from "trigger/rules/data-quality";
+import { FixedClock } from "shared/clock";
+import { resolveAsOf } from "shared/asof-resolver";
 import { TrackingClient } from "tracking/tracking-client";
 import { DemoTrackingClient } from "tracking/demo-tracking-client";
 import { FakeClassifier } from "ai/classifier";
@@ -49,15 +51,21 @@ function deriveRunId(inputPath: string): string {
 }
 
 function composeApplication(config: AppConfig) {
-  const clock = config.asOf
-    ? new FixedClock(new Date(config.asOf))
-    : new SystemClock();
-
+  // Reference-time policy: LIVE uses the system clock (and emits a
+  // `historical_feed_detected` warning if the feed is stale); DEMO
+  // uses the documented reproducible asOf. An explicit --as-of / AS_OF
+  // is trusted verbatim and never rewritten.
+  const asOfResolution = resolveAsOf({
+    mode: config.mode,
+    cliAsOf: config.asOf,
+  });
+  const clock = new FixedClock(asOfResolution.asOf);
   const rules = [
+    new ContradictoryTimelineRule(),
     new ExplicitExceptionRule(),
     new OverdueRule(),
     new StalledRule(),
-    new ContradictoryTimelineRule(),
+    new DataQualityRule(),
   ];
   const detector = new ExceptionDetector(rules, clock);
 

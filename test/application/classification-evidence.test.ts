@@ -14,6 +14,8 @@ describe("Classification Evidence Mapper", () => {
         shipmentId: "SHP-1",
         carrier: "UPSN",
         canonicalStatus: "IN_TRANSIT",
+        phase: "IN_TRANSIT",
+        operationalCondition: "NORMAL",
         rawStatus: "In Transit",
         timestamp: new Date("2026-06-30T12:00:00Z"),
         sourceLine: 1,

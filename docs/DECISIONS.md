@@ -88,6 +88,32 @@ rationale so a maintainer can revisit the trade-off later.
 
 - **Decision**: If enrichment is `UNTRUSTED`, the pipeline skips the LLM call entirely and immediately produces `HUMAN_REVIEW`. This avoids wasting tokens on data that cannot be trusted for escalation and ensures safety.
 
+## 15. Rules-engine redesign (phase + condition + suppression)
+
+- **Context**: The pre-redesign engine reported 84 STALLED matches
+  against a 125-shipment fixture. Investigation showed the count was
+  mechanically `notDelivered ∧ latestEventAge > 48h`. Because live
+  execution evaluated a June feed at a late-July wall clock, virtually
+  every unfinished shipment satisfied the age condition, including
+  exception-only histories with no evidence of physical movement.
+- **Decision**: Split the event model into orthogonal `phase` (lifecycle
+  position) and `operationalCondition` (health) fields, promote the
+  legacy `canonicalStatus` to a compatibility artifact, and route every
+  stall / overdue / exception decision through a shared
+  `isMeaningfulProgress` predicate and a documented `RulesPolicy`
+  (`src/trigger/rules-policy.ts`).
+- **Consequences**: Rules now emit typed evidence (threshold, elapsed
+  hours, commitment source, timezone assumption, priority). A
+  central `ExceptionDetector` applies precedence and records
+  suppressions so operators can audit "would-have-fired" cases. The
+  `scripts/analyze-rules.ts` tool reproduces the legacy 84-count for
+  traceability, produces `output/rule-analysis/baseline.json`, and
+  runs a threshold-sensitivity report against 48h/72h/96h × multiple
+  asOf times.
+- **Reference-time**: `resolveAsOf` distinguishes LIVE vs DEMO and
+  emits `historical_feed_detected` when the feed is materially older
+  than asOf. It never rewrites operator-supplied asOf.
+
 ## Live rate control
 
 - **Shared limiter over per-shipment retries.** Per-candidate retries

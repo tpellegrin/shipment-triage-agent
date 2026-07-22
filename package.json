@@ -16,6 +16,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "inspect": "tsx scripts/inspect-feed.ts",
+    "analyze:rules": "tsx scripts/analyze-rules.ts",
     "probe:tracking": "tsx scripts/probe-tracking-api.ts",
     "agent": "tsx src/cli.ts",
     "agent:demo": "tsx src/cli.ts --demo",

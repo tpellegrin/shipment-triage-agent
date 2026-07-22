@@ -17,9 +17,21 @@ injection.
 
 `src/application/run-triage.ts` reads like the business process:
 
-1. Load and normalize the feed (`JsonlReader` + `EventNormalizer`).
-2. Build shipment timelines (`ShipmentAggregator`).
-3. Detect candidates (`ExceptionDetector`).
+1. Load and normalize the feed (`JsonlReader` + `EventNormalizer`). The
+   normalizer produces a `phase` (lifecycle position) and an
+   `operationalCondition` (health) for every event, plus a resolved
+   `commitment` when the raw record carries a promised / SLA / appt
+   date.
+2. Build shipment timelines (`ShipmentAggregator`). The timeline stamps
+   every event with `isMeaningfulProgress` and derives facts like
+   `latestMeaningfulProgress`, `latestUnresolvedException` and
+   `hasDeliveredThenNonTerminal`.
+3. Detect candidates (`ExceptionDetector`). Five rules
+   (`CONTRADICTORY_TIMELINE`, `EXPLICIT_EXCEPTION`, `OVERDUE`,
+   `STALLED`, `DATA_QUALITY`) read a shared `RulesPolicy`
+   (`src/trigger/rules-policy.ts`). The detector applies precedence
+   and records suppressions - matches, suppressions and warnings are
+   all present on the returned `RuleEvaluation`.
 4. Process each candidate safely (`CandidateProcessor`, bounded by
    `ConcurrencyLimit`).
 5. Build the run summary (`buildRunSummary`).
