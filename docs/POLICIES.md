@@ -30,6 +30,7 @@
 - Block escalation for LOW severity or low confidence (<0.8).
 - Force HUMAN_REVIEW for material conflicts (category: DATA_CONFLICT).
 - Fallback to MANUAL_REVIEW on provider failure or policy violation.
+- When enrichment is UNTRUSTED, skip Gemini classification and force HUMAN_REVIEW with a data quality rationale.
 
 ## Trust and Failure Policy
 

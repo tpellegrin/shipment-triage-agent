@@ -83,3 +83,7 @@ rationale so a maintainer can revisit the trade-off later.
 
 - **Context**: Real-world tracking APIs often return `null` for legitimately absent fields like `estimatedDeliveryDate` or `statusReason`.
 - **Decision**: Automatically normalize `null` to `undefined` at the Zod schema boundary for optional fields. This prevents valid but incomplete responses from being marked as `UNTRUSTED`, while still rejecting structural corruption (e.g. primitive where object expected).
+
+## 14. Skip Classification for Untrusted Enrichment
+
+- **Decision**: If enrichment is `UNTRUSTED`, the pipeline skips the LLM call entirely and immediately produces `HUMAN_REVIEW`. This avoids wasting tokens on data that cannot be trusted for escalation and ensures safety.

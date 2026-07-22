@@ -51,11 +51,25 @@ export class CandidateProcessor {
         enrichment,
         this.deps.clock.now(),
       );
-      const safeClassification = await this.deps.safeClassifier.classify(
-        evidence,
-        timeline,
-      );
-      const classification = safeClassification.classification;
+
+      let classification;
+      if (trust.kind === "UNTRUSTED") {
+        classification = {
+          category: "OTHER" as const,
+          severity: "MEDIUM" as const,
+          recommendedAction: "MANUAL_REVIEW" as const,
+          shouldEscalateToCarrier: true,
+          rationale: `Skipping Gemini classification due to untrusted enrichment: ${trust.reason}`,
+          evidenceEventIds: timeline.events.map((e) => e.eventId),
+          confidence: 1,
+        };
+      } else {
+        const safeClassification = await this.deps.safeClassifier.classify(
+          evidence,
+          timeline,
+        );
+        classification = safeClassification.classification;
+      }
 
       // 4. Disposition Resolution
       let finalDisposition = resolveDisposition(classification, trust);

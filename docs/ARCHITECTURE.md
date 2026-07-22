@@ -12,7 +12,7 @@ The agent triages carrier events to identify shipments requiring human intervent
 4. **Trigger**: Deterministic rules identify candidates.
 5. **Enrichment**: Call tracking API with retries and concurrency limits.
 6. **Trust**: Evaluate if enrichment data is usable (kind: TRUSTED | UNTRUSTED).
-7. **Safe Classification**: LLM interpretation bounded by safety policies and fallbacks.
+7. **Safe Classification**: LLM interpretation bounded by safety policies and fallbacks. For `UNTRUSTED` enrichment, classification is skipped and defaults to `HUMAN_REVIEW`.
 8. **Disposition**: Final decision (Monitor, Review, Escalate).
 9. **EDI 214**: Generate escalation message if applicable.
 
