@@ -13,6 +13,7 @@ import { DemoTrackingClient } from "tracking/demo-tracking-client";
 import { FakeClassifier } from "ai/classifier";
 import { GeminiClassifier } from "ai/providers/gemini";
 import { RateLimiter } from "ai/rate-limiter";
+import { ClassifierAvailabilityGate } from "ai/classifier-availability";
 import {
   TimestampControlNumberProvider,
   FixedControlNumberProvider,
@@ -95,11 +96,20 @@ function composeApplication(config: AppConfig) {
   const policyValidator = new PolicyValidator();
   const fallbackClassifier = new FallbackClassifier();
   const escalationFactory = new EscalationFactory();
-
+  // In LIVE mode, share a single availability gate so run-scoped
+  // provider outages fall back safely without every candidate
+  // rediscovering the same 429/auth failure.
+  const availability =
+    config.mode === "LIVE" ? new ClassifierAvailabilityGate() : undefined;
   const safeClassifier = new SafeClassifier(
     classifier,
     policyValidator,
     fallbackClassifier,
+    {
+      availability,
+      runId: config.runId,
+      model: config.ai.geminiModel,
+    },
   );
 
   const processor = new CandidateProcessor({
