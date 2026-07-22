@@ -1,0 +1,75 @@
+# Engineering Decisions
+
+Focused records of non-obvious choices. Each entry captures the context and the
+rationale so a maintainer can revisit the trade-off later.
+
+## 1. CLI as the primary interface
+
+- **Context**: The system is a batch-oriented triage pipeline over a JSONL feed.
+- **Decision**: Expose the workflow as a CLI (`src/cli.ts`) rather than an HTTP
+  service. A service layer can be added later without changing the domain.
+
+## 2. Deterministic triggers before LLM
+
+- **Context**: LLM calls are expensive and non-deterministic.
+- **Decision**: Only shipments matched by deterministic exception rules are
+  forwarded to the classifier. Non-candidates never leave the deterministic
+  pipeline.
+
+## 3. Zod at every external boundary
+
+- **Decision**: Parse JSONL input, tracking API responses, and LLM output with
+  Zod schemas. Domain code never sees unvalidated shapes.
+
+## 4. ESTE carrier timezone assumption
+
+- **Context**: ESTE events use local time strings without offsets.
+- **Decision**: Normalize ESTE timestamps as fixed Eastern Time (`-05:00`).
+  This assumption is documented in `docs/POLICIES.md` and is the only place
+  in the codebase where a carrier timezone is inferred.
+
+## 5. Unparseable timestamps stay unparseable
+
+- **Context**: Coercing unparseable timestamps to the Unix epoch would silently
+  corrupt time-based business rules.
+- **Decision**: `NormalizedEvent` is a discriminated union (`VALID` |
+  `UNPARSEABLE`). Only `VALID` events participate in ordering, staleness,
+  overdue and stalled rules. Malformed rows are retained for observability.
+
+## 6. Bounded concurrency for candidate processing
+
+- **Decision**: Enrichment and classification run through `p-limit` so a
+  burst of candidates cannot exhaust the tracking provider or the LLM quota.
+
+## 7. Deterministic jitter in retries
+
+- **Context**: `Math.random()` makes retry behavior untestable.
+- **Decision**: `RetryPolicy` accepts an injectable `RandomSource` so tests
+  can pin jitter to a known sequence.
+
+## 8. Demo mode is a first-class composition
+
+- **Context**: Live mode depends on an external tracking provider and an LLM.
+- **Decision**: `--demo` selects an in-process tracking adapter and a
+  deterministic fake classifier so the full pipeline can be exercised
+  offline with a fixed control number provider.
+
+## 9. Post-model policy is deterministic
+
+- **Decision**: All safety enforcement (evidence existence, escalation
+  eligibility, action compatibility) lives in `PolicyValidator` and runs
+  after the classifier. The prompt encodes the rules; the policy enforces
+  them.
+
+## 10. EDI 214 scope is deliberately narrow
+
+- **Decision**: The builder targets an X12 4010 compatibility subset with a
+  fixed status/reason mapping. Unsupported statuses fail closed. No claim of
+  partner certification is made; a partner implementation guide is required
+  before production use.
+
+## 11. Run-scoped output layout
+
+- **Decision**: Each run writes under `output/<runId>/` so re-runs never
+  overwrite prior artifacts and every escalation can be traced back to a
+  concrete input digest.
