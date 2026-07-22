@@ -114,9 +114,9 @@ describe("Live composition regression", () => {
 
     const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf-8"));
     expect(manifest.rulePolicy.rulePolicyVersion).toBe("v1");
-    expect(
-      manifest.rulePolicy.stalledPolicy.requiresMeaningfulProgress,
-    ).toBe(true);
+    expect(manifest.rulePolicy.stalledPolicy.requiresMeaningfulProgress).toBe(
+      true,
+    );
     expect(manifest.invariants.everyStalledHasMeaningfulProgress).toBe(true);
     expect(manifest.invariants.noExceptionOnlyIsStalled).toBe(true);
     expect(manifest.invariants.noTerminalIsStalled).toBe(true);

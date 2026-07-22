@@ -18,6 +18,7 @@
     "inspect": "tsx scripts/inspect-feed.ts",
     "analyze:rules": "tsx scripts/analyze-rules.ts",
     "probe:tracking": "tsx scripts/probe-tracking-api.ts",
+    "diagnose:gemini": "tsx scripts/diagnose-gemini.ts",
     "agent": "tsx src/cli.ts",
     "agent:demo": "tsx src/cli.ts --demo",
     "validate": "npm run format:check && npm run typecheck && npm run test && npm run build"

@@ -101,17 +101,13 @@ export function buildClassificationTiming(input: {
   const cooldownWaitMs =
     input.permitAcquiredAtMs !== undefined &&
     input.providerRequestStartedAtMs !== undefined
-      ? Math.max(
-          input.providerRequestStartedAtMs - input.permitAcquiredAtMs,
-          0,
-        )
+      ? Math.max(input.providerRequestStartedAtMs - input.permitAcquiredAtMs, 0)
       : 0;
   const providerLatencyMs =
     input.providerRequestStartedAtMs !== undefined &&
     input.providerResponseReceivedAtMs !== undefined
       ? Math.max(
-          input.providerResponseReceivedAtMs -
-            input.providerRequestStartedAtMs,
+          input.providerResponseReceivedAtMs - input.providerRequestStartedAtMs,
           0,
         )
       : undefined;
@@ -126,10 +122,7 @@ export function buildClassificationTiming(input: {
   const validationLatencyMs =
     input.parsingCompletedAtMs !== undefined &&
     input.validationCompletedAtMs !== undefined
-      ? Math.max(
-          input.validationCompletedAtMs - input.parsingCompletedAtMs,
-          0,
-        )
+      ? Math.max(input.validationCompletedAtMs - input.parsingCompletedAtMs, 0)
       : undefined;
 
   return {
