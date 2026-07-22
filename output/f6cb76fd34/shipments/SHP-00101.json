@@ -1,0 +1,246 @@
+{
+  "shipmentId": "SHP-00101",
+  "timeline": {
+    "shipmentId": "SHP-00101",
+    "carrier": "ESTE",
+    "events": [
+      {
+        "kind": "VALID",
+        "eventId": "35aa16c993931fc9",
+        "shipmentId": "SHP-00101",
+        "carrier": "ESTE",
+        "canonicalStatus": "EXCEPTION",
+        "phase": "AT_FACILITY",
+        "operationalCondition": "CONSIGNEE_UNAVAILABLE",
+        "rawStatus": "HELD - CONSIGNEE CLOSED",
+        "rawReason": "HELD - CONSIGNEE CLOSED",
+        "timestamp": "2026-06-28T20:00:00.000Z",
+        "location": {
+          "city": "Phoenix",
+          "state": "AZ"
+        },
+        "commitment": {
+          "source": "APPT",
+          "raw": "2026-06-28",
+          "resolvedAt": "2026-06-29T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 51,
+        "rawEvent": {
+          "pro_number": "SHP-00101",
+          "scac": "ESTE",
+          "status": "HELD - CONSIGNEE CLOSED",
+          "datetime": "06/28/2026 15:00",
+          "terminal": "Phoenix, AZ",
+          "appt": "2026-06-28",
+          "weight": 886,
+          "pieces": 11
+        },
+        "warnings": [],
+        "isMeaningfulProgress": false
+      },
+      {
+        "kind": "VALID",
+        "eventId": "dd189247d92a09b5",
+        "shipmentId": "SHP-00101",
+        "carrier": "ESTE",
+        "canonicalStatus": "EXCEPTION",
+        "phase": "AT_FACILITY",
+        "operationalCondition": "CONSIGNEE_UNAVAILABLE",
+        "rawStatus": "HELD - CONSIGNEE CLOSED",
+        "rawReason": "HELD - CONSIGNEE CLOSED",
+        "timestamp": "2026-06-28T20:00:00.000Z",
+        "location": {
+          "city": "Phoenix",
+          "state": "AZ"
+        },
+        "commitment": {
+          "source": "APPT",
+          "raw": "2026-06-28",
+          "resolvedAt": "2026-06-29T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 232,
+        "rawEvent": {
+          "pro_number": "SHP-00101",
+          "scac": "ESTE",
+          "status": "HELD - CONSIGNEE CLOSED",
+          "datetime": "06/28/2026 15:00",
+          "terminal": "Phoenix, AZ",
+          "appt": "2026-06-28",
+          "weight": 886,
+          "pieces": 11
+        },
+        "warnings": [],
+        "isMeaningfulProgress": false
+      }
+    ],
+    "validEvents": [
+      {
+        "kind": "VALID",
+        "eventId": "35aa16c993931fc9",
+        "shipmentId": "SHP-00101",
+        "carrier": "ESTE",
+        "canonicalStatus": "EXCEPTION",
+        "phase": "AT_FACILITY",
+        "operationalCondition": "CONSIGNEE_UNAVAILABLE",
+        "rawStatus": "HELD - CONSIGNEE CLOSED",
+        "rawReason": "HELD - CONSIGNEE CLOSED",
+        "timestamp": "2026-06-28T20:00:00.000Z",
+        "location": {
+          "city": "Phoenix",
+          "state": "AZ"
+        },
+        "commitment": {
+          "source": "APPT",
+          "raw": "2026-06-28",
+          "resolvedAt": "2026-06-29T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 51,
+        "rawEvent": {
+          "pro_number": "SHP-00101",
+          "scac": "ESTE",
+          "status": "HELD - CONSIGNEE CLOSED",
+          "datetime": "06/28/2026 15:00",
+          "terminal": "Phoenix, AZ",
+          "appt": "2026-06-28",
+          "weight": 886,
+          "pieces": 11
+        },
+        "warnings": [],
+        "isMeaningfulProgress": false
+      },
+      {
+        "kind": "VALID",
+        "eventId": "dd189247d92a09b5",
+        "shipmentId": "SHP-00101",
+        "carrier": "ESTE",
+        "canonicalStatus": "EXCEPTION",
+        "phase": "AT_FACILITY",
+        "operationalCondition": "CONSIGNEE_UNAVAILABLE",
+        "rawStatus": "HELD - CONSIGNEE CLOSED",
+        "rawReason": "HELD - CONSIGNEE CLOSED",
+        "timestamp": "2026-06-28T20:00:00.000Z",
+        "location": {
+          "city": "Phoenix",
+          "state": "AZ"
+        },
+        "commitment": {
+          "source": "APPT",
+          "raw": "2026-06-28",
+          "resolvedAt": "2026-06-29T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 232,
+        "rawEvent": {
+          "pro_number": "SHP-00101",
+          "scac": "ESTE",
+          "status": "HELD - CONSIGNEE CLOSED",
+          "datetime": "06/28/2026 15:00",
+          "terminal": "Phoenix, AZ",
+          "appt": "2026-06-28",
+          "weight": 886,
+          "pieces": 11
+        },
+        "warnings": [],
+        "isMeaningfulProgress": false
+      }
+    ],
+    "unparseableEvents": []
+  },
+  "enrichment": {
+    "kind": "TRUSTED",
+    "data": {
+      "shipmentId": "SHP-00101",
+      "scac": "ESTE",
+      "currentStatus": "HELD",
+      "statusReason": "CONSIGNEE_CLOSED",
+      "lastEventTime": "2026-06-28T15:00:00Z",
+      "promisedDeliveryDate": "2026-06-28",
+      "estimatedDeliveryDate": "2026-06-28",
+      "origin": {
+        "city": "Columbus",
+        "state": "OH"
+      },
+      "destination": {
+        "city": "Phoenix",
+        "state": "AZ"
+      },
+      "referenceNumbers": {
+        "orderId": "ORD-180938",
+        "poNumber": "PO-41857",
+        "bolNumber": "BOL-9909955"
+      },
+      "pieces": 11,
+      "weightLbs": 886,
+      "scanHistory": [
+        {
+          "time": "2026-06-27T21:00:00Z",
+          "status": "PICKED_UP",
+          "city": "Memphis",
+          "state": "TN"
+        },
+        {
+          "time": "2026-06-28T05:00:00Z",
+          "status": "IN_TRANSIT",
+          "city": "Tampa",
+          "state": "FL"
+        },
+        {
+          "time": "2026-06-28T11:00:00Z",
+          "status": "ARRIVED_FACILITY",
+          "city": "Newark",
+          "state": "NJ"
+        },
+        {
+          "time": "2026-06-28T15:00:00Z",
+          "status": "HELD",
+          "city": "Phoenix",
+          "state": "AZ"
+        }
+      ],
+      "exceptionNotes": "CONSIGNEE_CLOSED reported by carrier"
+    },
+    "attempts": [
+      {
+        "status": 500,
+        "latency": 0,
+        "timestamp": "2026-07-22T21:59:20.248Z"
+      },
+      {
+        "status": 504,
+        "latency": 0,
+        "timestamp": "2026-07-22T21:59:20.248Z"
+      },
+      {
+        "status": 200,
+        "latency": 0,
+        "timestamp": "2026-07-22T21:59:20.248Z"
+      }
+    ]
+  },
+  "trust": {
+    "kind": "TRUSTED",
+    "warnings": [
+      "Enrichment data is stale: 2026-06-28T15:00:00.000Z vs feed 2026-06-28T20:00:00.000Z"
+    ]
+  },
+  "classification": {
+    "category": "DELIVERY_EXCEPTION",
+    "severity": "HIGH",
+    "recommendedAction": "CONTACT_CUSTOMER",
+    "shouldEscalateToCarrier": false,
+    "rationale": "Shipment has been held since 2026-06-28 due to the consignee being closed. The delivery is significantly overdue by over 500 hours, requiring immediate customer outreach to coordinate a successful delivery attempt.",
+    "evidenceEventIds": [
+      "35aa16c993931fc9",
+      "dd189247d92a09b5"
+    ],
+    "confidence": 0.95
+  },
+  "finalDisposition": "MONITOR"
+}

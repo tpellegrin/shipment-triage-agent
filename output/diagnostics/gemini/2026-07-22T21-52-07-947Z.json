@@ -1,0 +1,108 @@
+{
+  "generatedAt": "2026-07-22T21:52:07.946Z",
+  "model": "gemini-3.1-flash-lite",
+  "gemini": {
+    "requestTimeoutMs": 45000,
+    "overallDeadlineMs": 120000,
+    "maxAttempts": 2
+  },
+  "scenarios": [
+    {
+      "scenarioId": "baseline",
+      "description": "Minimal structured-output baseline with one in-transit + one weather delay",
+      "status": "PASSED",
+      "model": "gemini-3.1-flash-lite",
+      "input": {
+        "shipment": {
+          "shipmentId": "SHP-DIAG-BASELINE",
+          "carrier": "FEDEX",
+          "events": [
+            {
+              "eventId": "e1",
+              "timestamp": "2026-07-20T08:00:00Z",
+              "status": "IN_TRANSIT",
+              "location": "Memphis, TN"
+            },
+            {
+              "eventId": "e2",
+              "timestamp": "2026-07-20T20:00:00Z",
+              "status": "EXCEPTION: WEATHER_DELAY",
+              "location": "Memphis, TN"
+            }
+          ],
+          "triggerReasons": [
+            {
+              "ruleCode": "EXPLICIT_EXCEPTION",
+              "description": "Weather delay logged by carrier"
+            }
+          ],
+          "enrichmentStatus": "UNAVAILABLE"
+        },
+        "context": {
+          "asOf": "2026-07-22T00:00:00Z"
+        }
+      },
+      "classification": {
+        "category": "DELAY",
+        "severity": "LOW",
+        "recommendedAction": "MONITOR",
+        "shouldEscalateToCarrier": false,
+        "rationale": "The shipment is currently delayed due to weather conditions reported by the carrier in Memphis, TN. As this is a standard weather-related delay, no immediate escalation is required; continued monitoring is recommended.",
+        "evidenceEventIds": [
+          "e2"
+        ],
+        "confidence": 0.95
+      },
+      "timings": [
+        {
+          "enqueuedAt": "2026-07-22T21:52:06.668Z",
+          "permitAcquiredAt": "2026-07-22T21:52:06.668Z",
+          "providerRequestStartedAt": "2026-07-22T21:52:06.669Z",
+          "providerResponseReceivedAt": "2026-07-22T21:52:07.945Z",
+          "parsingCompletedAt": "2026-07-22T21:52:07.945Z",
+          "validationCompletedAt": "2026-07-22T21:52:07.946Z",
+          "queueWaitMs": 0,
+          "cooldownWaitMs": 1,
+          "providerLatencyMs": 1276,
+          "parseLatencyMs": 0,
+          "validationLatencyMs": 1,
+          "totalLatencyMs": 1278,
+          "requestTimeoutMs": 45000,
+          "overallDeadlineMs": 120000,
+          "attempt": 1
+        }
+      ],
+      "assertions": [
+        {
+          "code": "SCHEMA_VALID",
+          "description": "Response satisfies ClassificationSchema (zod parse)",
+          "passed": true
+        },
+        {
+          "code": "POLICY_VALIDATION",
+          "description": "Deterministic policy validator has no violations",
+          "passed": true
+        },
+        {
+          "code": "EVIDENCE_IDS_FROM_SCENARIO",
+          "description": "All evidenceEventIds must exist in the supplied scenario",
+          "passed": true
+        },
+        {
+          "code": "RATIONALE_BOUNDED",
+          "description": "Rationale must fit the 300-char policy budget",
+          "passed": true
+        }
+      ],
+      "startedAt": "2026-07-22T21:52:06.667Z",
+      "finishedAt": "2026-07-22T21:52:07.946Z"
+    }
+  ],
+  "overall": {
+    "total": 1,
+    "passed": 1,
+    "failed": 0,
+    "timedOut": 0,
+    "skipped": 0
+  }
+}

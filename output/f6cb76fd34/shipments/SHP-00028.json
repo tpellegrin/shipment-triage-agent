@@ -1,0 +1,94 @@
+{
+  "shipmentId": "SHP-00028",
+  "timeline": {
+    "shipmentId": "SHP-00028",
+    "carrier": "ESTE",
+    "events": [
+      {
+        "kind": "VALID",
+        "eventId": "ce7a055cbecf76e8",
+        "shipmentId": "SHP-00028",
+        "carrier": "ESTE",
+        "canonicalStatus": "IN_TRANSIT",
+        "rawStatus": "IN TRANSIT",
+        "timestamp": "2026-06-29T04:00:00.000Z",
+        "location": {
+          "city": "Charlotte",
+          "state": "NC"
+        },
+        "sourceLine": 238,
+        "rawEvent": {
+          "pro_number": "SHP-00028",
+          "scac": "ESTE",
+          "status": "IN TRANSIT",
+          "datetime": "06/28/2026 23:00",
+          "terminal": "Charlotte, NC",
+          "weight": 137,
+          "pieces": 7
+        },
+        "warnings": []
+      }
+    ],
+    "validEvents": [
+      {
+        "kind": "VALID",
+        "eventId": "ce7a055cbecf76e8",
+        "shipmentId": "SHP-00028",
+        "carrier": "ESTE",
+        "canonicalStatus": "IN_TRANSIT",
+        "rawStatus": "IN TRANSIT",
+        "timestamp": "2026-06-29T04:00:00.000Z",
+        "location": {
+          "city": "Charlotte",
+          "state": "NC"
+        },
+        "sourceLine": 238,
+        "rawEvent": {
+          "pro_number": "SHP-00028",
+          "scac": "ESTE",
+          "status": "IN TRANSIT",
+          "datetime": "06/28/2026 23:00",
+          "terminal": "Charlotte, NC",
+          "weight": 137,
+          "pieces": 7
+        },
+        "warnings": []
+      }
+    ],
+    "unparseableEvents": []
+  },
+  "enrichment": {
+    "kind": "TRUSTED",
+    "data": {
+      "shipmentId": "SHP-00028",
+      "scac": "UPSN",
+      "currentStatus": "EXCEPTION",
+      "lastEventTime": "2026-07-22T20:24:24.301Z",
+      "origin": {
+        "city": "Demo City",
+        "state": "DS"
+      },
+      "destination": {
+        "city": "Target City",
+        "state": "TS"
+      }
+    },
+    "attempts": []
+  },
+  "trust": {
+    "kind": "TRUSTED",
+    "warnings": []
+  },
+  "classification": {
+    "category": "STALLED",
+    "severity": "MEDIUM",
+    "recommendedAction": "REQUEST_LOCATION_UPDATE",
+    "shouldEscalateToCarrier": false,
+    "rationale": "Shipment has not moved for a significant period.",
+    "evidenceEventIds": [
+      "ce7a055cbecf76e8"
+    ],
+    "confidence": 0.9
+  },
+  "finalDisposition": "MONITOR"
+}

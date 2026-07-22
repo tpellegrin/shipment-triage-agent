@@ -1,0 +1,157 @@
+{
+  "shipmentId": "SHP-00104",
+  "timeline": {
+    "shipmentId": "SHP-00104",
+    "carrier": "UPSN",
+    "events": [
+      {
+        "kind": "VALID",
+        "eventId": "4a6cfae4137b32eb",
+        "shipmentId": "SHP-00104",
+        "carrier": "UPSN",
+        "canonicalStatus": "IN_TRANSIT",
+        "phase": "IN_TRANSIT",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "In Transit",
+        "timestamp": "2026-06-28T21:00:00.000Z",
+        "location": {
+          "city": "Atlanta",
+          "state": "GA"
+        },
+        "commitment": {
+          "source": "PROMISED",
+          "raw": "2026-06-30",
+          "resolvedAt": "2026-07-01T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 94,
+        "rawEvent": {
+          "shipmentId": "SHP-00104",
+          "scac": "UPSN",
+          "statusCode": "IT",
+          "statusText": "In Transit",
+          "ts": "2026-06-28T21:00:00Z",
+          "city": "Atlanta",
+          "state": "GA",
+          "promisedDeliveryDate": "2026-06-30"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      }
+    ],
+    "validEvents": [
+      {
+        "kind": "VALID",
+        "eventId": "4a6cfae4137b32eb",
+        "shipmentId": "SHP-00104",
+        "carrier": "UPSN",
+        "canonicalStatus": "IN_TRANSIT",
+        "phase": "IN_TRANSIT",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "In Transit",
+        "timestamp": "2026-06-28T21:00:00.000Z",
+        "location": {
+          "city": "Atlanta",
+          "state": "GA"
+        },
+        "commitment": {
+          "source": "PROMISED",
+          "raw": "2026-06-30",
+          "resolvedAt": "2026-07-01T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 94,
+        "rawEvent": {
+          "shipmentId": "SHP-00104",
+          "scac": "UPSN",
+          "statusCode": "IT",
+          "statusText": "In Transit",
+          "ts": "2026-06-28T21:00:00Z",
+          "city": "Atlanta",
+          "state": "GA",
+          "promisedDeliveryDate": "2026-06-30"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      }
+    ],
+    "unparseableEvents": []
+  },
+  "enrichment": {
+    "kind": "TRUSTED",
+    "data": {
+      "shipmentId": "SHP-00104",
+      "scac": "UPSN",
+      "currentStatus": "IN_TRANSIT",
+      "lastEventTime": "2026-06-28T21:00:00Z",
+      "promisedDeliveryDate": "2026-06-30",
+      "estimatedDeliveryDate": "2026-06-30",
+      "origin": {
+        "city": "Reno",
+        "state": "NV"
+      },
+      "destination": {
+        "city": "Atlanta",
+        "state": "GA"
+      },
+      "referenceNumbers": {
+        "orderId": "ORD-811541",
+        "poNumber": "PO-27222",
+        "bolNumber": "BOL-7403741"
+      },
+      "pieces": 2,
+      "weightLbs": 1765,
+      "scanHistory": [
+        {
+          "time": "2026-06-28T03:00:00Z",
+          "status": "PICKED_UP",
+          "city": "Denver",
+          "state": "CO"
+        },
+        {
+          "time": "2026-06-28T13:00:00Z",
+          "status": "IN_TRANSIT",
+          "city": "Memphis",
+          "state": "TN"
+        },
+        {
+          "time": "2026-06-28T23:00:00Z",
+          "status": "ARRIVED_FACILITY",
+          "city": "Portland",
+          "state": "OR"
+        },
+        {
+          "time": "2026-06-28T21:00:00Z",
+          "status": "IN_TRANSIT",
+          "city": "Atlanta",
+          "state": "GA"
+        }
+      ]
+    },
+    "attempts": [
+      {
+        "status": 200,
+        "latency": 0,
+        "timestamp": "2026-07-22T21:59:20.248Z"
+      }
+    ]
+  },
+  "trust": {
+    "kind": "TRUSTED",
+    "warnings": []
+  },
+  "classification": {
+    "category": "STALLED",
+    "severity": "CRITICAL",
+    "recommendedAction": "START_LOSS_INVESTIGATION",
+    "shouldEscalateToCarrier": true,
+    "rationale": "Shipment has been inactive since 2026-06-28, exceeding the promised delivery date of 2026-06-30 by over 21 days. The lack of movement or scanning updates for this duration indicates a high probability of loss.",
+    "evidenceEventIds": [
+      "4a6cfae4137b32eb"
+    ],
+    "confidence": 0.95
+  },
+  "finalDisposition": "CARRIER_ESCALATION"
+}

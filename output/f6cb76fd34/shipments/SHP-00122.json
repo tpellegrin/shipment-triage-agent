@@ -1,0 +1,225 @@
+{
+  "shipmentId": "SHP-00122",
+  "timeline": {
+    "shipmentId": "SHP-00122",
+    "carrier": "UPSN",
+    "events": [
+      {
+        "kind": "VALID",
+        "eventId": "2f7e1a4bd581dd44",
+        "shipmentId": "SHP-00122",
+        "carrier": "UPSN",
+        "canonicalStatus": "IN_TRANSIT",
+        "phase": "IN_TRANSIT",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "In Transit",
+        "timestamp": "2026-06-29T01:00:00.000Z",
+        "location": {
+          "city": "Atlanta",
+          "state": "GA"
+        },
+        "sourceLine": 47,
+        "rawEvent": {
+          "shipmentId": "SHP-00122",
+          "scac": "UPSN",
+          "statusCode": "IT",
+          "statusText": "In Transit",
+          "ts": "2026-06-29T01:00:00Z",
+          "city": "Atlanta",
+          "state": "GA"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      },
+      {
+        "kind": "VALID",
+        "eventId": "f4152a55158b0518",
+        "shipmentId": "SHP-00122",
+        "carrier": "UPSN",
+        "canonicalStatus": "OUT_FOR_DELIVERY",
+        "phase": "OUT_FOR_DELIVERY",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "Out for Delivery",
+        "timestamp": "2026-06-29T04:00:00.000Z",
+        "location": {
+          "city": "Reno",
+          "state": "NV"
+        },
+        "commitment": {
+          "source": "PROMISED",
+          "raw": "2026-07-02",
+          "resolvedAt": "2026-07-03T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 39,
+        "rawEvent": {
+          "shipmentId": "SHP-00122",
+          "scac": "UPSN",
+          "statusCode": "OD",
+          "statusText": "Out for Delivery",
+          "ts": "2026-06-29T04:00:00Z",
+          "city": "Reno",
+          "state": "NV",
+          "promisedDeliveryDate": "2026-07-02"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      }
+    ],
+    "validEvents": [
+      {
+        "kind": "VALID",
+        "eventId": "2f7e1a4bd581dd44",
+        "shipmentId": "SHP-00122",
+        "carrier": "UPSN",
+        "canonicalStatus": "IN_TRANSIT",
+        "phase": "IN_TRANSIT",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "In Transit",
+        "timestamp": "2026-06-29T01:00:00.000Z",
+        "location": {
+          "city": "Atlanta",
+          "state": "GA"
+        },
+        "sourceLine": 47,
+        "rawEvent": {
+          "shipmentId": "SHP-00122",
+          "scac": "UPSN",
+          "statusCode": "IT",
+          "statusText": "In Transit",
+          "ts": "2026-06-29T01:00:00Z",
+          "city": "Atlanta",
+          "state": "GA"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      },
+      {
+        "kind": "VALID",
+        "eventId": "f4152a55158b0518",
+        "shipmentId": "SHP-00122",
+        "carrier": "UPSN",
+        "canonicalStatus": "OUT_FOR_DELIVERY",
+        "phase": "OUT_FOR_DELIVERY",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "Out for Delivery",
+        "timestamp": "2026-06-29T04:00:00.000Z",
+        "location": {
+          "city": "Reno",
+          "state": "NV"
+        },
+        "commitment": {
+          "source": "PROMISED",
+          "raw": "2026-07-02",
+          "resolvedAt": "2026-07-03T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 39,
+        "rawEvent": {
+          "shipmentId": "SHP-00122",
+          "scac": "UPSN",
+          "statusCode": "OD",
+          "statusText": "Out for Delivery",
+          "ts": "2026-06-29T04:00:00Z",
+          "city": "Reno",
+          "state": "NV",
+          "promisedDeliveryDate": "2026-07-02"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      }
+    ],
+    "unparseableEvents": []
+  },
+  "enrichment": {
+    "kind": "TRUSTED",
+    "data": {
+      "shipmentId": "SHP-00122",
+      "scac": "UPSN",
+      "currentStatus": "IN_TRANSIT",
+      "lastEventTime": "2026-06-29T01:00:00Z",
+      "promisedDeliveryDate": "2026-07-02",
+      "estimatedDeliveryDate": "2026-07-02",
+      "origin": {
+        "city": "Phoenix",
+        "state": "AZ"
+      },
+      "destination": {
+        "city": "Atlanta",
+        "state": "GA"
+      },
+      "referenceNumbers": {
+        "orderId": "ORD-422783",
+        "poNumber": "PO-63133",
+        "bolNumber": "BOL-7843802"
+      },
+      "pieces": 5,
+      "weightLbs": 1608,
+      "scanHistory": [
+        {
+          "time": "2026-06-27T19:00:00Z",
+          "status": "PICKED_UP",
+          "city": "Columbus",
+          "state": "OH"
+        },
+        {
+          "time": "2026-06-28T03:00:00Z",
+          "status": "IN_TRANSIT",
+          "city": "Reno",
+          "state": "NV"
+        },
+        {
+          "time": "2026-06-28T11:00:00Z",
+          "status": "ARRIVED_FACILITY",
+          "city": "Phoenix",
+          "state": "AZ"
+        },
+        {
+          "time": "2026-06-28T19:00:00Z",
+          "status": "DEPARTED_FACILITY",
+          "city": "Portland",
+          "state": "OR"
+        },
+        {
+          "time": "2026-06-29T04:00:00Z",
+          "status": "OUT_FOR_DELIVERY",
+          "city": "Reno",
+          "state": "NV"
+        },
+        {
+          "time": "2026-06-29T01:00:00Z",
+          "status": "IN_TRANSIT",
+          "city": "Atlanta",
+          "state": "GA"
+        }
+      ]
+    },
+    "attempts": [
+      {
+        "status": 200,
+        "latency": 0,
+        "timestamp": "2026-07-22T21:59:20.248Z"
+      }
+    ]
+  },
+  "trust": {
+    "kind": "TRUSTED",
+    "warnings": [
+      "Enrichment data is stale: 2026-06-29T01:00:00.000Z vs feed 2026-06-29T04:00:00.000Z"
+    ]
+  },
+  "classification": {
+    "category": "STALLED",
+    "severity": "CRITICAL",
+    "recommendedAction": "START_LOSS_INVESTIGATION",
+    "shouldEscalateToCarrier": true,
+    "rationale": "Shipment has been stalled for over 570 hours since the last 'Out for Delivery' scan on 2026-06-29. The delivery commitment date of 2026-07-02 has passed by nearly 20 days, indicating a high probability of loss.",
+    "evidenceEventIds": [
+      "f4152a55158b0518"
+    ],
+    "confidence": 0.95
+  },
+  "finalDisposition": "CARRIER_ESCALATION"
+}

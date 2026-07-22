@@ -1,0 +1,296 @@
+{
+  "shipmentId": "SHP-00110",
+  "timeline": {
+    "shipmentId": "SHP-00110",
+    "carrier": "ESTE",
+    "events": [
+      {
+        "kind": "VALID",
+        "eventId": "507ee002278308ac",
+        "shipmentId": "SHP-00110",
+        "carrier": "ESTE",
+        "canonicalStatus": "PICKED_UP",
+        "phase": "IN_POSSESSION",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "PICKED UP",
+        "timestamp": "2026-06-28T21:00:00.000Z",
+        "location": {
+          "city": "Newark",
+          "state": "NJ"
+        },
+        "commitment": {
+          "source": "APPT",
+          "raw": "2026-06-28",
+          "resolvedAt": "2026-06-29T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 68,
+        "rawEvent": {
+          "pro_number": "SHP-00110",
+          "scac": "ESTE",
+          "status": "PICKED UP",
+          "datetime": "06/28/2026 16:00",
+          "terminal": "Newark, NJ",
+          "appt": "2026-06-28",
+          "weight": 1389,
+          "pieces": 2
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      },
+      {
+        "kind": "VALID",
+        "eventId": "0f5df08abcb42798",
+        "shipmentId": "SHP-00110",
+        "carrier": "ESTE",
+        "canonicalStatus": "IN_TRANSIT",
+        "phase": "IN_TRANSIT",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "IN TRANSIT",
+        "timestamp": "2026-06-29T03:00:00.000Z",
+        "location": {
+          "city": "Memphis",
+          "state": "TN"
+        },
+        "commitment": {
+          "source": "APPT",
+          "raw": "2026-06-28",
+          "resolvedAt": "2026-06-29T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 15,
+        "rawEvent": {
+          "pro_number": "SHP-00110",
+          "scac": "ESTE",
+          "status": "IN TRANSIT",
+          "datetime": "06/28/2026 22:00",
+          "terminal": "Memphis, TN",
+          "appt": "2026-06-28",
+          "weight": 1389,
+          "pieces": 2
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      },
+      {
+        "kind": "VALID",
+        "eventId": "df1a7c1a08c7a196",
+        "shipmentId": "SHP-00110",
+        "carrier": "ESTE",
+        "canonicalStatus": "EXCEPTION",
+        "phase": "IN_TRANSIT",
+        "operationalCondition": "WEATHER_DELAY",
+        "rawStatus": "DELAYED - WEATHER",
+        "rawReason": "DELAYED - WEATHER",
+        "timestamp": "2026-06-29T09:00:00.000Z",
+        "location": {
+          "city": "Atlanta",
+          "state": "GA"
+        },
+        "commitment": {
+          "source": "APPT",
+          "raw": "2026-06-28",
+          "resolvedAt": "2026-06-29T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 110,
+        "rawEvent": {
+          "pro_number": "SHP-00110",
+          "scac": "ESTE",
+          "status": "DELAYED - WEATHER",
+          "datetime": "06/29/2026 04:00",
+          "terminal": "Atlanta, GA",
+          "appt": "2026-06-28",
+          "weight": 1389,
+          "pieces": 2
+        },
+        "warnings": [],
+        "isMeaningfulProgress": false
+      }
+    ],
+    "validEvents": [
+      {
+        "kind": "VALID",
+        "eventId": "507ee002278308ac",
+        "shipmentId": "SHP-00110",
+        "carrier": "ESTE",
+        "canonicalStatus": "PICKED_UP",
+        "phase": "IN_POSSESSION",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "PICKED UP",
+        "timestamp": "2026-06-28T21:00:00.000Z",
+        "location": {
+          "city": "Newark",
+          "state": "NJ"
+        },
+        "commitment": {
+          "source": "APPT",
+          "raw": "2026-06-28",
+          "resolvedAt": "2026-06-29T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 68,
+        "rawEvent": {
+          "pro_number": "SHP-00110",
+          "scac": "ESTE",
+          "status": "PICKED UP",
+          "datetime": "06/28/2026 16:00",
+          "terminal": "Newark, NJ",
+          "appt": "2026-06-28",
+          "weight": 1389,
+          "pieces": 2
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      },
+      {
+        "kind": "VALID",
+        "eventId": "0f5df08abcb42798",
+        "shipmentId": "SHP-00110",
+        "carrier": "ESTE",
+        "canonicalStatus": "IN_TRANSIT",
+        "phase": "IN_TRANSIT",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "IN TRANSIT",
+        "timestamp": "2026-06-29T03:00:00.000Z",
+        "location": {
+          "city": "Memphis",
+          "state": "TN"
+        },
+        "commitment": {
+          "source": "APPT",
+          "raw": "2026-06-28",
+          "resolvedAt": "2026-06-29T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 15,
+        "rawEvent": {
+          "pro_number": "SHP-00110",
+          "scac": "ESTE",
+          "status": "IN TRANSIT",
+          "datetime": "06/28/2026 22:00",
+          "terminal": "Memphis, TN",
+          "appt": "2026-06-28",
+          "weight": 1389,
+          "pieces": 2
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      },
+      {
+        "kind": "VALID",
+        "eventId": "df1a7c1a08c7a196",
+        "shipmentId": "SHP-00110",
+        "carrier": "ESTE",
+        "canonicalStatus": "EXCEPTION",
+        "phase": "IN_TRANSIT",
+        "operationalCondition": "WEATHER_DELAY",
+        "rawStatus": "DELAYED - WEATHER",
+        "rawReason": "DELAYED - WEATHER",
+        "timestamp": "2026-06-29T09:00:00.000Z",
+        "location": {
+          "city": "Atlanta",
+          "state": "GA"
+        },
+        "commitment": {
+          "source": "APPT",
+          "raw": "2026-06-28",
+          "resolvedAt": "2026-06-29T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 110,
+        "rawEvent": {
+          "pro_number": "SHP-00110",
+          "scac": "ESTE",
+          "status": "DELAYED - WEATHER",
+          "datetime": "06/29/2026 04:00",
+          "terminal": "Atlanta, GA",
+          "appt": "2026-06-28",
+          "weight": 1389,
+          "pieces": 2
+        },
+        "warnings": [],
+        "isMeaningfulProgress": false
+      }
+    ],
+    "unparseableEvents": []
+  },
+  "enrichment": {
+    "kind": "TRUSTED",
+    "data": {
+      "shipmentId": "SHP-00110",
+      "scac": "ESTE",
+      "currentStatus": "DELAYED",
+      "statusReason": "WEATHER",
+      "lastEventTime": "2026-06-29T04:00:00Z",
+      "promisedDeliveryDate": "2026-06-28",
+      "origin": {
+        "city": "Charlotte",
+        "state": "NC"
+      },
+      "destination": {
+        "city": "Atlanta",
+        "state": "GA"
+      },
+      "referenceNumbers": {
+        "orderId": "ORD-133652",
+        "poNumber": "PO-52366",
+        "bolNumber": "BOL-4820499"
+      },
+      "pieces": 2,
+      "weightLbs": 1389,
+      "scanHistory": [
+        {
+          "time": "2026-06-28T16:00:00Z",
+          "status": "PICKED_UP",
+          "city": "Newark",
+          "state": "NJ"
+        },
+        {
+          "time": "2026-06-28T22:00:00Z",
+          "status": "IN_TRANSIT",
+          "city": "Memphis",
+          "state": "TN"
+        },
+        {
+          "time": "2026-06-29T04:00:00Z",
+          "status": "DELAYED",
+          "city": "Atlanta",
+          "state": "GA"
+        }
+      ],
+      "exceptionNotes": "WEATHER reported by carrier"
+    },
+    "attempts": [
+      {
+        "status": 200,
+        "latency": 0,
+        "timestamp": "2026-07-22T21:59:20.248Z"
+      }
+    ]
+  },
+  "trust": {
+    "kind": "TRUSTED",
+    "warnings": [
+      "Enrichment data is stale: 2026-06-29T04:00:00.000Z vs feed 2026-06-29T09:00:00.000Z"
+    ]
+  },
+  "classification": {
+    "category": "STALLED",
+    "severity": "HIGH",
+    "recommendedAction": "VERIFY_WITH_CARRIER",
+    "shouldEscalateToCarrier": true,
+    "rationale": "Shipment has been stalled for over 571 hours since the last scan on 2026-06-29. Despite the initial weather delay report, the duration of inactivity significantly exceeds standard transit thresholds, necessitating carrier verification to confirm the shipment's current status and location.",
+    "evidenceEventIds": [
+      "df1a7c1a08c7a196"
+    ],
+    "confidence": 0.95
+  },
+  "finalDisposition": "CARRIER_ESCALATION"
+}

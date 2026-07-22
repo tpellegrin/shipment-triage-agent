@@ -1,0 +1,183 @@
+{
+  "shipmentId": "SHP-00063",
+  "timeline": {
+    "shipmentId": "SHP-00063",
+    "carrier": "UPSN",
+    "events": [
+      {
+        "kind": "VALID",
+        "eventId": "a6f90189eec5b142",
+        "shipmentId": "SHP-00063",
+        "carrier": "UPSN",
+        "canonicalStatus": "EXCEPTION",
+        "phase": "UNKNOWN",
+        "operationalCondition": "UNKNOWN_EXCEPTION",
+        "rawStatus": "Exception",
+        "rawReason": "Exception",
+        "timestamp": "2026-06-28T02:00:00.000Z",
+        "location": {
+          "city": "Denver",
+          "state": "CO"
+        },
+        "commitment": {
+          "source": "PROMISED",
+          "raw": "2026-06-24",
+          "resolvedAt": "2026-06-25T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 250,
+        "rawEvent": {
+          "shipmentId": "SHP-00063",
+          "scac": "UPSN",
+          "statusCode": "EX",
+          "statusText": "Exception",
+          "ts": "2026-06-28T02:00:00Z",
+          "city": "Denver",
+          "state": "CO",
+          "promisedDeliveryDate": "2026-06-24"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": false
+      },
+      {
+        "kind": "VALID",
+        "eventId": "66be8df8390a2e39",
+        "shipmentId": "SHP-00063",
+        "carrier": "UPSN",
+        "canonicalStatus": "OUT_FOR_DELIVERY",
+        "phase": "OUT_FOR_DELIVERY",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "Out for Delivery",
+        "timestamp": "2026-06-28T03:00:00.000Z",
+        "location": {
+          "city": "Phoenix",
+          "state": "AZ"
+        },
+        "commitment": {
+          "source": "PROMISED",
+          "raw": "2026-06-24",
+          "resolvedAt": "2026-06-25T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 128,
+        "rawEvent": {
+          "shipmentId": "SHP-00063",
+          "scac": "UPSN",
+          "statusCode": "OD",
+          "statusText": "Out for Delivery",
+          "ts": "2026-06-28T03:00:00Z",
+          "city": "Phoenix",
+          "state": "AZ",
+          "promisedDeliveryDate": "2026-06-24"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      }
+    ],
+    "validEvents": [
+      {
+        "kind": "VALID",
+        "eventId": "a6f90189eec5b142",
+        "shipmentId": "SHP-00063",
+        "carrier": "UPSN",
+        "canonicalStatus": "EXCEPTION",
+        "phase": "UNKNOWN",
+        "operationalCondition": "UNKNOWN_EXCEPTION",
+        "rawStatus": "Exception",
+        "rawReason": "Exception",
+        "timestamp": "2026-06-28T02:00:00.000Z",
+        "location": {
+          "city": "Denver",
+          "state": "CO"
+        },
+        "commitment": {
+          "source": "PROMISED",
+          "raw": "2026-06-24",
+          "resolvedAt": "2026-06-25T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 250,
+        "rawEvent": {
+          "shipmentId": "SHP-00063",
+          "scac": "UPSN",
+          "statusCode": "EX",
+          "statusText": "Exception",
+          "ts": "2026-06-28T02:00:00Z",
+          "city": "Denver",
+          "state": "CO",
+          "promisedDeliveryDate": "2026-06-24"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": false
+      },
+      {
+        "kind": "VALID",
+        "eventId": "66be8df8390a2e39",
+        "shipmentId": "SHP-00063",
+        "carrier": "UPSN",
+        "canonicalStatus": "OUT_FOR_DELIVERY",
+        "phase": "OUT_FOR_DELIVERY",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "Out for Delivery",
+        "timestamp": "2026-06-28T03:00:00.000Z",
+        "location": {
+          "city": "Phoenix",
+          "state": "AZ"
+        },
+        "commitment": {
+          "source": "PROMISED",
+          "raw": "2026-06-24",
+          "resolvedAt": "2026-06-25T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 128,
+        "rawEvent": {
+          "shipmentId": "SHP-00063",
+          "scac": "UPSN",
+          "statusCode": "OD",
+          "statusText": "Out for Delivery",
+          "ts": "2026-06-28T03:00:00Z",
+          "city": "Phoenix",
+          "state": "AZ",
+          "promisedDeliveryDate": "2026-06-24"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      }
+    ],
+    "unparseableEvents": []
+  },
+  "enrichment": {
+    "kind": "UNTRUSTED",
+    "reason": "Shipment ID mismatch: expected SHP-00063, got SHP-00064",
+    "attempts": [
+      {
+        "status": 200,
+        "latency": 0,
+        "timestamp": "2026-07-22T21:59:20.248Z"
+      }
+    ]
+  },
+  "trust": {
+    "kind": "UNTRUSTED",
+    "reason": "Shipment ID mismatch: expected SHP-00063, got SHP-00064",
+    "warnings": []
+  },
+  "classification": {
+    "category": "OTHER",
+    "severity": "MEDIUM",
+    "recommendedAction": "MANUAL_REVIEW",
+    "shouldEscalateToCarrier": true,
+    "rationale": "Skipping Gemini classification due to untrusted enrichment: Shipment ID mismatch: expected SHP-00063, got SHP-00064",
+    "evidenceEventIds": [
+      "a6f90189eec5b142",
+      "66be8df8390a2e39"
+    ],
+    "confidence": 1
+  },
+  "finalDisposition": "HUMAN_REVIEW"
+}

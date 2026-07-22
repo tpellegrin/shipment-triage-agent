@@ -1,0 +1,180 @@
+{
+  "shipmentId": "SHP-00094",
+  "timeline": {
+    "shipmentId": "SHP-00094",
+    "carrier": "FXFE",
+    "events": [
+      {
+        "kind": "VALID",
+        "eventId": "7d5aa1996be143cf",
+        "shipmentId": "SHP-00094",
+        "carrier": "FXFE",
+        "canonicalStatus": "EXCEPTION",
+        "phase": "IN_TRANSIT",
+        "operationalCondition": "WEATHER_DELAY",
+        "rawStatus": "Weather delay",
+        "rawReason": "Weather delay",
+        "timestamp": "2026-06-29T07:00:00.000Z",
+        "location": {
+          "city": "Charlotte",
+          "state": "NC"
+        },
+        "commitment": {
+          "source": "SLA",
+          "raw": "2026-06-26",
+          "resolvedAt": "2026-06-27T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 26,
+        "rawEvent": {
+          "tracking_number": "SHP-00094",
+          "carrier": "FXFE",
+          "event": {
+            "code": 950,
+            "description": "Weather delay"
+          },
+          "event_time": 1782716400000,
+          "location": {
+            "city": "Charlotte",
+            "region": "NC"
+          },
+          "sla_date": "2026-06-26"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": false
+      }
+    ],
+    "validEvents": [
+      {
+        "kind": "VALID",
+        "eventId": "7d5aa1996be143cf",
+        "shipmentId": "SHP-00094",
+        "carrier": "FXFE",
+        "canonicalStatus": "EXCEPTION",
+        "phase": "IN_TRANSIT",
+        "operationalCondition": "WEATHER_DELAY",
+        "rawStatus": "Weather delay",
+        "rawReason": "Weather delay",
+        "timestamp": "2026-06-29T07:00:00.000Z",
+        "location": {
+          "city": "Charlotte",
+          "state": "NC"
+        },
+        "commitment": {
+          "source": "SLA",
+          "raw": "2026-06-26",
+          "resolvedAt": "2026-06-27T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 26,
+        "rawEvent": {
+          "tracking_number": "SHP-00094",
+          "carrier": "FXFE",
+          "event": {
+            "code": 950,
+            "description": "Weather delay"
+          },
+          "event_time": 1782716400000,
+          "location": {
+            "city": "Charlotte",
+            "region": "NC"
+          },
+          "sla_date": "2026-06-26"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": false
+      }
+    ],
+    "unparseableEvents": []
+  },
+  "enrichment": {
+    "kind": "TRUSTED",
+    "data": {
+      "shipmentId": "SHP-00094",
+      "scac": "FXFE",
+      "currentStatus": "DELAYED",
+      "statusReason": "MECHANICAL",
+      "lastEventTime": "2026-06-29T07:00:00Z",
+      "promisedDeliveryDate": "2026-06-26",
+      "origin": {
+        "city": "Phoenix",
+        "state": "AZ"
+      },
+      "destination": {
+        "city": "Charlotte",
+        "state": "NC"
+      },
+      "referenceNumbers": {
+        "orderId": "ORD-950967",
+        "poNumber": "PO-70163",
+        "bolNumber": "BOL-1428557"
+      },
+      "pieces": 1,
+      "weightLbs": 604,
+      "scanHistory": [
+        {
+          "time": "2026-06-28T01:00:00Z",
+          "status": "PICKED_UP",
+          "city": "Reno",
+          "state": "NV"
+        },
+        {
+          "time": "2026-06-28T06:00:00Z",
+          "status": "IN_TRANSIT",
+          "city": "Portland",
+          "state": "OR"
+        },
+        {
+          "time": "2026-06-28T10:00:00Z",
+          "status": "ARRIVED_FACILITY",
+          "city": "Portland",
+          "state": "OR"
+        },
+        {
+          "time": "2026-06-28T15:00:00Z",
+          "status": "DEPARTED_FACILITY",
+          "city": "Atlanta",
+          "state": "GA"
+        },
+        {
+          "time": "2026-06-29T00:00:00Z",
+          "status": "OUT_FOR_DELIVERY",
+          "city": "Memphis",
+          "state": "TN"
+        },
+        {
+          "time": "2026-06-29T07:00:00Z",
+          "status": "DELAYED",
+          "city": "Charlotte",
+          "state": "NC"
+        }
+      ],
+      "exceptionNotes": "MECHANICAL reported by carrier"
+    },
+    "attempts": [
+      {
+        "status": 200,
+        "latency": 0,
+        "timestamp": "2026-07-22T21:59:20.248Z"
+      }
+    ]
+  },
+  "trust": {
+    "kind": "TRUSTED",
+    "warnings": []
+  },
+  "classification": {
+    "category": "STALLED",
+    "severity": "CRITICAL",
+    "recommendedAction": "START_LOSS_INVESTIGATION",
+    "shouldEscalateToCarrier": true,
+    "rationale": "Shipment has been stalled since 2026-06-29 with no updates for over 23 days. The carrier reported a mechanical delay, which contradicts the initial weather delay report. Given the significant duration past the delivery commitment, a loss investigation is required.",
+    "evidenceEventIds": [
+      "7d5aa1996be143cf"
+    ],
+    "confidence": 0.95
+  },
+  "finalDisposition": "CARRIER_ESCALATION"
+}

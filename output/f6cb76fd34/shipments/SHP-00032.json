@@ -1,0 +1,250 @@
+{
+  "shipmentId": "SHP-00032",
+  "timeline": {
+    "shipmentId": "SHP-00032",
+    "carrier": "FXFE",
+    "events": [
+      {
+        "kind": "VALID",
+        "eventId": "6bb674ed01354959",
+        "shipmentId": "SHP-00032",
+        "carrier": "FXFE",
+        "canonicalStatus": "IN_TRANSIT",
+        "phase": "IN_TRANSIT",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "Departed facility",
+        "timestamp": "2026-06-29T00:00:00.000Z",
+        "location": {
+          "city": "Reno",
+          "state": "NV"
+        },
+        "sourceLine": 3,
+        "rawEvent": {
+          "tracking_number": "SHP-00032",
+          "carrier": "FXFE",
+          "event": {
+            "code": 320,
+            "description": "Departed facility"
+          },
+          "event_time": 1782691200000,
+          "location": {
+            "city": "Reno",
+            "region": "NV"
+          }
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      },
+      {
+        "kind": "VALID",
+        "eventId": "1d48a29dcc040784",
+        "shipmentId": "SHP-00032",
+        "carrier": "FXFE",
+        "canonicalStatus": "OUT_FOR_DELIVERY",
+        "phase": "OUT_FOR_DELIVERY",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "Out for delivery",
+        "timestamp": "2026-06-29T07:00:00.000Z",
+        "location": {
+          "city": "Portland"
+        },
+        "commitment": {
+          "source": "SLA",
+          "raw": "2026-07-02",
+          "resolvedAt": "2026-07-03T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 159,
+        "rawEvent": {
+          "tracking_number": "SHP-00032",
+          "carrier": "FXFE",
+          "event": {
+            "code": 400,
+            "description": "Out for delivery"
+          },
+          "event_time": 1782716400000,
+          "location": {
+            "city": "Portland"
+          },
+          "sla_date": "2026-07-02"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      },
+      {
+        "kind": "VALID",
+        "eventId": "3247d661161370a7",
+        "shipmentId": "SHP-00032",
+        "carrier": "FXFE",
+        "canonicalStatus": "IN_TRANSIT",
+        "phase": "IN_TRANSIT",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "In transit",
+        "timestamp": "2026-06-29T10:00:00.000Z",
+        "location": {
+          "city": "Portland",
+          "state": "OR"
+        },
+        "sourceLine": 74,
+        "rawEvent": {
+          "tracking_number": "SHP-00032",
+          "carrier": "FXFE",
+          "event": {
+            "code": 200,
+            "description": "In transit"
+          },
+          "event_time": 1782727200000,
+          "location": {
+            "city": "Portland",
+            "region": "OR"
+          }
+        },
+        "warnings": [],
+        "isMeaningfulProgress": false
+      }
+    ],
+    "validEvents": [
+      {
+        "kind": "VALID",
+        "eventId": "6bb674ed01354959",
+        "shipmentId": "SHP-00032",
+        "carrier": "FXFE",
+        "canonicalStatus": "IN_TRANSIT",
+        "phase": "IN_TRANSIT",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "Departed facility",
+        "timestamp": "2026-06-29T00:00:00.000Z",
+        "location": {
+          "city": "Reno",
+          "state": "NV"
+        },
+        "sourceLine": 3,
+        "rawEvent": {
+          "tracking_number": "SHP-00032",
+          "carrier": "FXFE",
+          "event": {
+            "code": 320,
+            "description": "Departed facility"
+          },
+          "event_time": 1782691200000,
+          "location": {
+            "city": "Reno",
+            "region": "NV"
+          }
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      },
+      {
+        "kind": "VALID",
+        "eventId": "1d48a29dcc040784",
+        "shipmentId": "SHP-00032",
+        "carrier": "FXFE",
+        "canonicalStatus": "OUT_FOR_DELIVERY",
+        "phase": "OUT_FOR_DELIVERY",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "Out for delivery",
+        "timestamp": "2026-06-29T07:00:00.000Z",
+        "location": {
+          "city": "Portland"
+        },
+        "commitment": {
+          "source": "SLA",
+          "raw": "2026-07-02",
+          "resolvedAt": "2026-07-03T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 159,
+        "rawEvent": {
+          "tracking_number": "SHP-00032",
+          "carrier": "FXFE",
+          "event": {
+            "code": 400,
+            "description": "Out for delivery"
+          },
+          "event_time": 1782716400000,
+          "location": {
+            "city": "Portland"
+          },
+          "sla_date": "2026-07-02"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      },
+      {
+        "kind": "VALID",
+        "eventId": "3247d661161370a7",
+        "shipmentId": "SHP-00032",
+        "carrier": "FXFE",
+        "canonicalStatus": "IN_TRANSIT",
+        "phase": "IN_TRANSIT",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "In transit",
+        "timestamp": "2026-06-29T10:00:00.000Z",
+        "location": {
+          "city": "Portland",
+          "state": "OR"
+        },
+        "sourceLine": 74,
+        "rawEvent": {
+          "tracking_number": "SHP-00032",
+          "carrier": "FXFE",
+          "event": {
+            "code": 200,
+            "description": "In transit"
+          },
+          "event_time": 1782727200000,
+          "location": {
+            "city": "Portland",
+            "region": "OR"
+          }
+        },
+        "warnings": [],
+        "isMeaningfulProgress": false
+      }
+    ],
+    "unparseableEvents": []
+  },
+  "enrichment": {
+    "kind": "UNTRUSTED",
+    "reason": "Schema validation failed: [{\"path\":\"currentStatus\",\"message\":\"Required\",\"code\":\"invalid_type\"}]",
+    "attempts": [
+      {
+        "status": 504,
+        "latency": 0,
+        "timestamp": "2026-07-22T21:59:20.248Z"
+      },
+      {
+        "status": 504,
+        "latency": 0,
+        "timestamp": "2026-07-22T21:59:20.248Z"
+      },
+      {
+        "status": 200,
+        "latency": 0,
+        "timestamp": "2026-07-22T21:59:20.248Z"
+      }
+    ]
+  },
+  "trust": {
+    "kind": "UNTRUSTED",
+    "reason": "Schema validation failed: [{\"path\":\"currentStatus\",\"message\":\"Required\",\"code\":\"invalid_type\"}]",
+    "warnings": []
+  },
+  "classification": {
+    "category": "OTHER",
+    "severity": "MEDIUM",
+    "recommendedAction": "MANUAL_REVIEW",
+    "shouldEscalateToCarrier": true,
+    "rationale": "Skipping Gemini classification due to untrusted enrichment: Schema validation failed: [{\"path\":\"currentStatus\",\"message\":\"Required\",\"code\":\"invalid_type\"}]",
+    "evidenceEventIds": [
+      "6bb674ed01354959",
+      "1d48a29dcc040784",
+      "3247d661161370a7"
+    ],
+    "confidence": 1
+  },
+  "finalDisposition": "HUMAN_REVIEW"
+}

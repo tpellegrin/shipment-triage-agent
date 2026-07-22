@@ -1,0 +1,13 @@
+{
+  "shipmentId": "SHP-00122",
+  "runId": "f6cb76fd34",
+  "category": "STALLED",
+  "severity": "CRITICAL",
+  "action": "START_LOSS_INVESTIGATION",
+  "ediStatus": "SD",
+  "reasonCode": "BB",
+  "evidenceIds": [
+    "f4152a55158b0518"
+  ],
+  "timestamp": "2026-07-22T22:04:05.805Z"
+}

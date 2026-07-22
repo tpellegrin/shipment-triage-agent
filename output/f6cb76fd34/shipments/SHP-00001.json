@@ -1,0 +1,175 @@
+{
+  "shipmentId": "SHP-00001",
+  "timeline": {
+    "shipmentId": "SHP-00001",
+    "carrier": "ESTE",
+    "events": [
+      {
+        "kind": "VALID",
+        "eventId": "6c7b751b71fbfe39",
+        "shipmentId": "SHP-00001",
+        "carrier": "ESTE",
+        "canonicalStatus": "EXCEPTION",
+        "phase": "OUT_FOR_DELIVERY",
+        "operationalCondition": "MISSED_APPOINTMENT",
+        "rawStatus": "MISSED DELIVERY APPOINTMENT",
+        "rawReason": "MISSED DELIVERY APPOINTMENT",
+        "timestamp": "2026-06-28T16:00:00.000Z",
+        "location": {
+          "city": "Atlanta",
+          "state": "GA"
+        },
+        "commitment": {
+          "source": "APPT",
+          "raw": "2026-06-27",
+          "resolvedAt": "2026-06-28T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 65,
+        "rawEvent": {
+          "pro_number": "SHP-00001",
+          "scac": "ESTE",
+          "status": "MISSED DELIVERY APPOINTMENT",
+          "datetime": "06/28/2026 11:00",
+          "terminal": "Atlanta, GA",
+          "appt": "2026-06-27",
+          "weight": 1096,
+          "pieces": 3
+        },
+        "warnings": [],
+        "isMeaningfulProgress": false
+      }
+    ],
+    "validEvents": [
+      {
+        "kind": "VALID",
+        "eventId": "6c7b751b71fbfe39",
+        "shipmentId": "SHP-00001",
+        "carrier": "ESTE",
+        "canonicalStatus": "EXCEPTION",
+        "phase": "OUT_FOR_DELIVERY",
+        "operationalCondition": "MISSED_APPOINTMENT",
+        "rawStatus": "MISSED DELIVERY APPOINTMENT",
+        "rawReason": "MISSED DELIVERY APPOINTMENT",
+        "timestamp": "2026-06-28T16:00:00.000Z",
+        "location": {
+          "city": "Atlanta",
+          "state": "GA"
+        },
+        "commitment": {
+          "source": "APPT",
+          "raw": "2026-06-27",
+          "resolvedAt": "2026-06-28T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 65,
+        "rawEvent": {
+          "pro_number": "SHP-00001",
+          "scac": "ESTE",
+          "status": "MISSED DELIVERY APPOINTMENT",
+          "datetime": "06/28/2026 11:00",
+          "terminal": "Atlanta, GA",
+          "appt": "2026-06-27",
+          "weight": 1096,
+          "pieces": 3
+        },
+        "warnings": [],
+        "isMeaningfulProgress": false
+      }
+    ],
+    "unparseableEvents": []
+  },
+  "enrichment": {
+    "kind": "TRUSTED",
+    "data": {
+      "shipmentId": "SHP-00001",
+      "scac": "ESTE",
+      "currentStatus": "EXCEPTION",
+      "statusReason": "MISSED_APPOINTMENT",
+      "lastEventTime": "2026-06-28T11:00:00Z",
+      "promisedDeliveryDate": "2026-06-27",
+      "estimatedDeliveryDate": "2026-06-27",
+      "origin": {
+        "city": "Phoenix",
+        "state": "AZ"
+      },
+      "destination": {
+        "city": "Atlanta",
+        "state": "GA"
+      },
+      "referenceNumbers": {
+        "orderId": "ORD-345185",
+        "poNumber": "PO-28996",
+        "bolNumber": "BOL-8537091"
+      },
+      "pieces": 3,
+      "weightLbs": 1096,
+      "scanHistory": [
+        {
+          "time": "2026-06-27T05:00:00Z",
+          "status": "PICKED_UP",
+          "city": "Chicago",
+          "state": "IL"
+        },
+        {
+          "time": "2026-06-27T10:00:00Z",
+          "status": "IN_TRANSIT",
+          "city": "Atlanta",
+          "state": "GA"
+        },
+        {
+          "time": "2026-06-27T19:00:00Z",
+          "status": "ARRIVED_FACILITY",
+          "city": "Denver",
+          "state": "CO"
+        },
+        {
+          "time": "2026-06-27T23:00:00Z",
+          "status": "DEPARTED_FACILITY",
+          "city": "Memphis",
+          "state": "TN"
+        },
+        {
+          "time": "2026-06-28T03:00:00Z",
+          "status": "OUT_FOR_DELIVERY",
+          "city": "Newark",
+          "state": "NJ"
+        },
+        {
+          "time": "2026-06-28T11:00:00Z",
+          "status": "EXCEPTION",
+          "city": "Atlanta",
+          "state": "GA"
+        }
+      ],
+      "exceptionNotes": "MISSED_APPOINTMENT reported by carrier"
+    },
+    "attempts": [
+      {
+        "status": 200,
+        "latency": 0,
+        "timestamp": "2026-07-22T21:59:20.248Z"
+      }
+    ]
+  },
+  "trust": {
+    "kind": "TRUSTED",
+    "warnings": [
+      "Enrichment data is stale: 2026-06-28T11:00:00.000Z vs feed 2026-06-28T16:00:00.000Z"
+    ]
+  },
+  "classification": {
+    "category": "DELIVERY_EXCEPTION",
+    "severity": "HIGH",
+    "recommendedAction": "REQUEST_DELIVERY_REATTEMPT",
+    "shouldEscalateToCarrier": true,
+    "rationale": "The shipment has missed its delivery appointment and is significantly overdue by over 500 hours. The carrier explicitly reported a missed appointment in Atlanta, GA, which requires immediate re-scheduling to resolve the delivery failure.",
+    "evidenceEventIds": [
+      "6c7b751b71fbfe39"
+    ],
+    "confidence": 0.95
+  },
+  "finalDisposition": "CARRIER_ESCALATION"
+}

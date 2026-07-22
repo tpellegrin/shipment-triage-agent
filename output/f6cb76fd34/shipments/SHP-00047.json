@@ -1,0 +1,171 @@
+{
+  "shipmentId": "SHP-00047",
+  "timeline": {
+    "shipmentId": "SHP-00047",
+    "carrier": "UPSN",
+    "events": [
+      {
+        "kind": "VALID",
+        "eventId": "0155188f35e4d091",
+        "shipmentId": "SHP-00047",
+        "carrier": "UPSN",
+        "canonicalStatus": "IN_TRANSIT",
+        "phase": "IN_TRANSIT",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "In Transit",
+        "timestamp": "2026-06-29T04:00:00.000Z",
+        "location": {
+          "city": "Charlotte",
+          "state": "NC"
+        },
+        "commitment": {
+          "source": "PROMISED",
+          "raw": "2026-06-27",
+          "resolvedAt": "2026-06-28T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 175,
+        "rawEvent": {
+          "shipmentId": "SHP-00047",
+          "scac": "UPSN",
+          "statusCode": "IT",
+          "statusText": "In Transit",
+          "ts": "2026-06-29T04:00:00Z",
+          "city": "Charlotte",
+          "state": "NC",
+          "promisedDeliveryDate": "2026-06-27"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      },
+      {
+        "kind": "VALID",
+        "eventId": "5c627de96cf5c50c",
+        "shipmentId": "SHP-00047",
+        "carrier": "UPSN",
+        "canonicalStatus": "EXCEPTION",
+        "phase": "AT_FACILITY",
+        "operationalCondition": "HELD",
+        "rawStatus": "Held at Facility",
+        "rawReason": "Held at Facility",
+        "timestamp": "2026-06-29T08:00:00.000Z",
+        "commitment": {
+          "source": "PROMISED",
+          "raw": "2026-06-27",
+          "resolvedAt": "2026-06-28T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 107,
+        "rawEvent": {
+          "shipmentId": "SHP-00047",
+          "scac": "UPSN",
+          "statusCode": "HL",
+          "statusText": "Held at Facility",
+          "ts": "2026-06-29T08:00:00Z",
+          "promisedDeliveryDate": "2026-06-27"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": false
+      }
+    ],
+    "validEvents": [
+      {
+        "kind": "VALID",
+        "eventId": "0155188f35e4d091",
+        "shipmentId": "SHP-00047",
+        "carrier": "UPSN",
+        "canonicalStatus": "IN_TRANSIT",
+        "phase": "IN_TRANSIT",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "In Transit",
+        "timestamp": "2026-06-29T04:00:00.000Z",
+        "location": {
+          "city": "Charlotte",
+          "state": "NC"
+        },
+        "commitment": {
+          "source": "PROMISED",
+          "raw": "2026-06-27",
+          "resolvedAt": "2026-06-28T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 175,
+        "rawEvent": {
+          "shipmentId": "SHP-00047",
+          "scac": "UPSN",
+          "statusCode": "IT",
+          "statusText": "In Transit",
+          "ts": "2026-06-29T04:00:00Z",
+          "city": "Charlotte",
+          "state": "NC",
+          "promisedDeliveryDate": "2026-06-27"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      },
+      {
+        "kind": "VALID",
+        "eventId": "5c627de96cf5c50c",
+        "shipmentId": "SHP-00047",
+        "carrier": "UPSN",
+        "canonicalStatus": "EXCEPTION",
+        "phase": "AT_FACILITY",
+        "operationalCondition": "HELD",
+        "rawStatus": "Held at Facility",
+        "rawReason": "Held at Facility",
+        "timestamp": "2026-06-29T08:00:00.000Z",
+        "commitment": {
+          "source": "PROMISED",
+          "raw": "2026-06-27",
+          "resolvedAt": "2026-06-28T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 107,
+        "rawEvent": {
+          "shipmentId": "SHP-00047",
+          "scac": "UPSN",
+          "statusCode": "HL",
+          "statusText": "Held at Facility",
+          "ts": "2026-06-29T08:00:00Z",
+          "promisedDeliveryDate": "2026-06-27"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": false
+      }
+    ],
+    "unparseableEvents": []
+  },
+  "enrichment": {
+    "kind": "UNTRUSTED",
+    "reason": "Schema validation failed: [{\"path\":\"currentStatus\",\"message\":\"Expected string, received number\",\"code\":\"invalid_type\"},{\"path\":\"scanHistory\",\"message\":\"Expected array, received string\",\"code\":\"invalid_type\"}]",
+    "attempts": [
+      {
+        "status": 200,
+        "latency": 0,
+        "timestamp": "2026-07-22T21:59:20.248Z"
+      }
+    ]
+  },
+  "trust": {
+    "kind": "UNTRUSTED",
+    "reason": "Schema validation failed: [{\"path\":\"currentStatus\",\"message\":\"Expected string, received number\",\"code\":\"invalid_type\"},{\"path\":\"scanHistory\",\"message\":\"Expected array, received string\",\"code\":\"invalid_type\"}]",
+    "warnings": []
+  },
+  "classification": {
+    "category": "OTHER",
+    "severity": "MEDIUM",
+    "recommendedAction": "MANUAL_REVIEW",
+    "shouldEscalateToCarrier": true,
+    "rationale": "Skipping Gemini classification due to untrusted enrichment: Schema validation failed: [{\"path\":\"currentStatus\",\"message\":\"Expected string, received number\",\"code\":\"invalid_type\"},{\"path\":\"scanHistory\",\"message\":\"Expected array, received string\",\"code\":\"invalid_type\"}]",
+    "evidenceEventIds": [
+      "0155188f35e4d091",
+      "5c627de96cf5c50c"
+    ],
+    "confidence": 1
+  },
+  "finalDisposition": "HUMAN_REVIEW"
+}

@@ -1,0 +1,315 @@
+{
+  "shipmentId": "SHP-00061",
+  "timeline": {
+    "shipmentId": "SHP-00061",
+    "carrier": "ESTE",
+    "events": [
+      {
+        "kind": "VALID",
+        "eventId": "4aed06e8a8b45183",
+        "shipmentId": "SHP-00061",
+        "carrier": "ESTE",
+        "canonicalStatus": "IN_TRANSIT",
+        "phase": "IN_TRANSIT",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "DEPARTED TERMINAL",
+        "timestamp": "2026-06-28T08:00:00.000Z",
+        "location": {
+          "city": "Chicago",
+          "state": "IL"
+        },
+        "commitment": {
+          "source": "APPT",
+          "raw": "2026-06-26",
+          "resolvedAt": "2026-06-27T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 37,
+        "rawEvent": {
+          "pro_number": "SHP-00061",
+          "scac": "ESTE",
+          "status": "DEPARTED TERMINAL",
+          "datetime": "06/28/2026 03:00",
+          "terminal": "Chicago, IL",
+          "appt": "2026-06-26",
+          "weight": 1690,
+          "pieces": 4
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      },
+      {
+        "kind": "VALID",
+        "eventId": "bf6c4db4f0d55014",
+        "shipmentId": "SHP-00061",
+        "carrier": "ESTE",
+        "canonicalStatus": "OUT_FOR_DELIVERY",
+        "phase": "OUT_FOR_DELIVERY",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "OUT FOR DELIVERY",
+        "timestamp": "2026-06-28T18:00:00.000Z",
+        "location": {
+          "city": "Portland",
+          "state": "OR"
+        },
+        "commitment": {
+          "source": "APPT",
+          "raw": "2026-06-26",
+          "resolvedAt": "2026-06-27T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 25,
+        "rawEvent": {
+          "pro_number": "SHP-00061",
+          "scac": "ESTE",
+          "status": "OUT FOR DELIVERY",
+          "datetime": "06/28/2026 13:00",
+          "terminal": "Portland, OR",
+          "appt": "2026-06-26",
+          "weight": 1690,
+          "pieces": 4
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      },
+      {
+        "kind": "VALID",
+        "eventId": "e732540bb93ccddc",
+        "shipmentId": "SHP-00061",
+        "carrier": "ESTE",
+        "canonicalStatus": "EXCEPTION",
+        "phase": "AT_FACILITY",
+        "operationalCondition": "CONSIGNEE_UNAVAILABLE",
+        "rawStatus": "HELD - CONSIGNEE CLOSED",
+        "rawReason": "HELD - CONSIGNEE CLOSED",
+        "timestamp": "2026-06-28T20:00:00.000Z",
+        "location": {
+          "city": "Portland",
+          "state": "OR"
+        },
+        "commitment": {
+          "source": "APPT",
+          "raw": "2026-06-26",
+          "resolvedAt": "2026-06-27T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 55,
+        "rawEvent": {
+          "pro_number": "SHP-00061",
+          "scac": "ESTE",
+          "status": "HELD - CONSIGNEE CLOSED",
+          "datetime": "06/28/2026 15:00",
+          "terminal": "Portland, OR",
+          "appt": "2026-06-26",
+          "weight": 1690,
+          "pieces": 4
+        },
+        "warnings": [],
+        "isMeaningfulProgress": false
+      }
+    ],
+    "validEvents": [
+      {
+        "kind": "VALID",
+        "eventId": "4aed06e8a8b45183",
+        "shipmentId": "SHP-00061",
+        "carrier": "ESTE",
+        "canonicalStatus": "IN_TRANSIT",
+        "phase": "IN_TRANSIT",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "DEPARTED TERMINAL",
+        "timestamp": "2026-06-28T08:00:00.000Z",
+        "location": {
+          "city": "Chicago",
+          "state": "IL"
+        },
+        "commitment": {
+          "source": "APPT",
+          "raw": "2026-06-26",
+          "resolvedAt": "2026-06-27T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 37,
+        "rawEvent": {
+          "pro_number": "SHP-00061",
+          "scac": "ESTE",
+          "status": "DEPARTED TERMINAL",
+          "datetime": "06/28/2026 03:00",
+          "terminal": "Chicago, IL",
+          "appt": "2026-06-26",
+          "weight": 1690,
+          "pieces": 4
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      },
+      {
+        "kind": "VALID",
+        "eventId": "bf6c4db4f0d55014",
+        "shipmentId": "SHP-00061",
+        "carrier": "ESTE",
+        "canonicalStatus": "OUT_FOR_DELIVERY",
+        "phase": "OUT_FOR_DELIVERY",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "OUT FOR DELIVERY",
+        "timestamp": "2026-06-28T18:00:00.000Z",
+        "location": {
+          "city": "Portland",
+          "state": "OR"
+        },
+        "commitment": {
+          "source": "APPT",
+          "raw": "2026-06-26",
+          "resolvedAt": "2026-06-27T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 25,
+        "rawEvent": {
+          "pro_number": "SHP-00061",
+          "scac": "ESTE",
+          "status": "OUT FOR DELIVERY",
+          "datetime": "06/28/2026 13:00",
+          "terminal": "Portland, OR",
+          "appt": "2026-06-26",
+          "weight": 1690,
+          "pieces": 4
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      },
+      {
+        "kind": "VALID",
+        "eventId": "e732540bb93ccddc",
+        "shipmentId": "SHP-00061",
+        "carrier": "ESTE",
+        "canonicalStatus": "EXCEPTION",
+        "phase": "AT_FACILITY",
+        "operationalCondition": "CONSIGNEE_UNAVAILABLE",
+        "rawStatus": "HELD - CONSIGNEE CLOSED",
+        "rawReason": "HELD - CONSIGNEE CLOSED",
+        "timestamp": "2026-06-28T20:00:00.000Z",
+        "location": {
+          "city": "Portland",
+          "state": "OR"
+        },
+        "commitment": {
+          "source": "APPT",
+          "raw": "2026-06-26",
+          "resolvedAt": "2026-06-27T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 55,
+        "rawEvent": {
+          "pro_number": "SHP-00061",
+          "scac": "ESTE",
+          "status": "HELD - CONSIGNEE CLOSED",
+          "datetime": "06/28/2026 15:00",
+          "terminal": "Portland, OR",
+          "appt": "2026-06-26",
+          "weight": 1690,
+          "pieces": 4
+        },
+        "warnings": [],
+        "isMeaningfulProgress": false
+      }
+    ],
+    "unparseableEvents": []
+  },
+  "enrichment": {
+    "kind": "TRUSTED",
+    "data": {
+      "shipmentId": "SHP-00061",
+      "scac": "ESTE",
+      "currentStatus": "HELD",
+      "statusReason": "CONSIGNEE_CLOSED",
+      "lastEventTime": "2026-06-28T15:00:00Z",
+      "promisedDeliveryDate": "2026-06-26",
+      "estimatedDeliveryDate": "2026-06-26",
+      "origin": {
+        "city": "Dallas",
+        "state": "TX"
+      },
+      "destination": {
+        "city": "Portland",
+        "state": "OR"
+      },
+      "referenceNumbers": {
+        "orderId": "ORD-888652",
+        "poNumber": "PO-27062",
+        "bolNumber": "BOL-8599436"
+      },
+      "pieces": 4,
+      "weightLbs": 1690,
+      "scanHistory": [
+        {
+          "time": "2026-06-27T09:00:00Z",
+          "status": "PICKED_UP",
+          "city": "Tampa",
+          "state": "FL"
+        },
+        {
+          "time": "2026-06-27T13:00:00Z",
+          "status": "IN_TRANSIT",
+          "city": "Denver",
+          "state": "CO"
+        },
+        {
+          "time": "2026-06-27T21:00:00Z",
+          "status": "ARRIVED_FACILITY",
+          "city": "Reno",
+          "state": "NV"
+        },
+        {
+          "time": "2026-06-28T03:00:00Z",
+          "status": "DEPARTED_FACILITY",
+          "city": "Chicago",
+          "state": "IL"
+        },
+        {
+          "time": "2026-06-28T13:00:00Z",
+          "status": "OUT_FOR_DELIVERY",
+          "city": "Portland",
+          "state": "OR"
+        },
+        {
+          "time": "2026-06-28T15:00:00Z",
+          "status": "HELD",
+          "city": "Portland",
+          "state": "OR"
+        }
+      ],
+      "exceptionNotes": "CONSIGNEE_CLOSED reported by carrier"
+    },
+    "attempts": [
+      {
+        "status": 200,
+        "latency": 0,
+        "timestamp": "2026-07-22T21:59:20.248Z"
+      }
+    ]
+  },
+  "trust": {
+    "kind": "TRUSTED",
+    "warnings": [
+      "Enrichment data is stale: 2026-06-28T15:00:00.000Z vs feed 2026-06-28T20:00:00.000Z"
+    ]
+  },
+  "classification": {
+    "category": "DELIVERY_EXCEPTION",
+    "severity": "HIGH",
+    "recommendedAction": "CONTACT_CUSTOMER",
+    "shouldEscalateToCarrier": false,
+    "rationale": "The shipment has been stalled for over 580 hours following a 'Consignee Closed' exception. Given the significant delay beyond the delivery commitment, the customer must be contacted to verify availability or address issues before further carrier action.",
+    "evidenceEventIds": [
+      "e732540bb93ccddc"
+    ],
+    "confidence": 0.95
+  },
+  "finalDisposition": "MONITOR"
+}

@@ -1,0 +1,269 @@
+{
+  "shipmentId": "SHP-00024",
+  "timeline": {
+    "shipmentId": "SHP-00024",
+    "carrier": "ESTE",
+    "events": [
+      {
+        "kind": "VALID",
+        "eventId": "f250ecee8f770414",
+        "shipmentId": "SHP-00024",
+        "carrier": "ESTE",
+        "canonicalStatus": "IN_TRANSIT",
+        "phase": "IN_TRANSIT",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "IN TRANSIT",
+        "timestamp": "2026-06-28T12:00:00.000Z",
+        "location": {
+          "city": "Chicago",
+          "state": "IL"
+        },
+        "commitment": {
+          "source": "APPT",
+          "raw": "2026-07-03",
+          "resolvedAt": "2026-07-04T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 78,
+        "rawEvent": {
+          "pro_number": "SHP-00024",
+          "scac": "ESTE",
+          "status": "IN TRANSIT",
+          "datetime": "06/28/2026 07:00",
+          "terminal": "Chicago, IL",
+          "appt": "2026-07-03",
+          "weight": 1255,
+          "pieces": 2
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      },
+      {
+        "kind": "VALID",
+        "eventId": "26c2d021786f86b1",
+        "shipmentId": "SHP-00024",
+        "carrier": "ESTE",
+        "canonicalStatus": "AT_TERMINAL",
+        "phase": "AT_FACILITY",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "ARRIVED AT TERMINAL",
+        "timestamp": "2026-06-28T18:00:00.000Z",
+        "location": {
+          "city": "Tampa",
+          "state": "FL"
+        },
+        "sourceLine": 195,
+        "rawEvent": {
+          "pro_number": "SHP-00024",
+          "scac": "ESTE",
+          "status": "ARRIVED AT TERMINAL",
+          "datetime": "06/28/2026 13:00",
+          "terminal": "Tampa, FL",
+          "weight": 1255,
+          "pieces": 2
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      },
+      {
+        "kind": "VALID",
+        "eventId": "822af42cc089a76c",
+        "shipmentId": "SHP-00024",
+        "carrier": "ESTE",
+        "canonicalStatus": "IN_TRANSIT",
+        "phase": "IN_TRANSIT",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "IN TRANSIT",
+        "timestamp": "2026-06-29T00:00:00.000Z",
+        "location": {
+          "city": "Memphis",
+          "state": "TN"
+        },
+        "sourceLine": 183,
+        "rawEvent": {
+          "pro_number": "SHP-00024",
+          "scac": "ESTE",
+          "status": "IN TRANSIT",
+          "datetime": "06/28/2026 19:00",
+          "terminal": "Memphis, TN",
+          "weight": 1255,
+          "pieces": 2
+        },
+        "warnings": [],
+        "isMeaningfulProgress": false
+      }
+    ],
+    "validEvents": [
+      {
+        "kind": "VALID",
+        "eventId": "f250ecee8f770414",
+        "shipmentId": "SHP-00024",
+        "carrier": "ESTE",
+        "canonicalStatus": "IN_TRANSIT",
+        "phase": "IN_TRANSIT",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "IN TRANSIT",
+        "timestamp": "2026-06-28T12:00:00.000Z",
+        "location": {
+          "city": "Chicago",
+          "state": "IL"
+        },
+        "commitment": {
+          "source": "APPT",
+          "raw": "2026-07-03",
+          "resolvedAt": "2026-07-04T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 78,
+        "rawEvent": {
+          "pro_number": "SHP-00024",
+          "scac": "ESTE",
+          "status": "IN TRANSIT",
+          "datetime": "06/28/2026 07:00",
+          "terminal": "Chicago, IL",
+          "appt": "2026-07-03",
+          "weight": 1255,
+          "pieces": 2
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      },
+      {
+        "kind": "VALID",
+        "eventId": "26c2d021786f86b1",
+        "shipmentId": "SHP-00024",
+        "carrier": "ESTE",
+        "canonicalStatus": "AT_TERMINAL",
+        "phase": "AT_FACILITY",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "ARRIVED AT TERMINAL",
+        "timestamp": "2026-06-28T18:00:00.000Z",
+        "location": {
+          "city": "Tampa",
+          "state": "FL"
+        },
+        "sourceLine": 195,
+        "rawEvent": {
+          "pro_number": "SHP-00024",
+          "scac": "ESTE",
+          "status": "ARRIVED AT TERMINAL",
+          "datetime": "06/28/2026 13:00",
+          "terminal": "Tampa, FL",
+          "weight": 1255,
+          "pieces": 2
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      },
+      {
+        "kind": "VALID",
+        "eventId": "822af42cc089a76c",
+        "shipmentId": "SHP-00024",
+        "carrier": "ESTE",
+        "canonicalStatus": "IN_TRANSIT",
+        "phase": "IN_TRANSIT",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "IN TRANSIT",
+        "timestamp": "2026-06-29T00:00:00.000Z",
+        "location": {
+          "city": "Memphis",
+          "state": "TN"
+        },
+        "sourceLine": 183,
+        "rawEvent": {
+          "pro_number": "SHP-00024",
+          "scac": "ESTE",
+          "status": "IN TRANSIT",
+          "datetime": "06/28/2026 19:00",
+          "terminal": "Memphis, TN",
+          "weight": 1255,
+          "pieces": 2
+        },
+        "warnings": [],
+        "isMeaningfulProgress": false
+      }
+    ],
+    "unparseableEvents": []
+  },
+  "enrichment": {
+    "kind": "TRUSTED",
+    "data": {
+      "shipmentId": "SHP-00024",
+      "scac": "ESTE",
+      "currentStatus": "IN_TRANSIT",
+      "lastEventTime": "2026-06-28T19:00:00Z",
+      "promisedDeliveryDate": "2026-07-03",
+      "estimatedDeliveryDate": "2026-07-03",
+      "origin": {
+        "city": "Columbus",
+        "state": "OH"
+      },
+      "destination": {
+        "city": "Memphis",
+        "state": "TN"
+      },
+      "referenceNumbers": {
+        "orderId": "ORD-760990",
+        "poNumber": "PO-38303",
+        "bolNumber": "BOL-7384492"
+      },
+      "pieces": 2,
+      "weightLbs": 1255,
+      "scanHistory": [
+        {
+          "time": "2026-06-28T01:00:00Z",
+          "status": "PICKED_UP",
+          "city": "Memphis",
+          "state": "TN"
+        },
+        {
+          "time": "2026-06-28T07:00:00Z",
+          "status": "IN_TRANSIT",
+          "city": "Chicago",
+          "state": "IL"
+        },
+        {
+          "time": "2026-06-28T13:00:00Z",
+          "status": "ARRIVED_FACILITY",
+          "city": "Tampa",
+          "state": "FL"
+        },
+        {
+          "time": "2026-06-28T19:00:00Z",
+          "status": "IN_TRANSIT",
+          "city": "Memphis",
+          "state": "TN"
+        }
+      ]
+    },
+    "attempts": [
+      {
+        "status": 200,
+        "latency": 0,
+        "timestamp": "2026-07-22T21:59:20.248Z"
+      }
+    ]
+  },
+  "trust": {
+    "kind": "TRUSTED",
+    "warnings": [
+      "Enrichment data is stale: 2026-06-28T19:00:00.000Z vs feed 2026-06-29T00:00:00.000Z"
+    ]
+  },
+  "classification": {
+    "category": "STALLED",
+    "severity": "CRITICAL",
+    "recommendedAction": "START_LOSS_INVESTIGATION",
+    "shouldEscalateToCarrier": true,
+    "rationale": "Shipment has shown no tracking updates since 2026-06-28, exceeding the 72-hour stall threshold by over 500 hours. The delivery commitment date of 2026-07-03 has also passed, indicating a high risk of loss.",
+    "evidenceEventIds": [
+      "f250ecee8f770414",
+      "26c2d021786f86b1",
+      "822af42cc089a76c"
+    ],
+    "confidence": 0.95
+  },
+  "finalDisposition": "CARRIER_ESCALATION"
+}

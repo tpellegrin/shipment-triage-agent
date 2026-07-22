@@ -1,0 +1,12 @@
+{
+  "shipmentId": "SHP-00123",
+  "runId": "f6cb76fd34",
+  "category": "DELIVERY_EXCEPTION",
+  "severity": "HIGH",
+  "action": "VERIFY_WITH_CARRIER",
+  "ediStatus": "BE",
+  "evidenceIds": [
+    "bd315891e99c71a8"
+  ],
+  "timestamp": "2026-07-22T21:51:24.277Z"
+}

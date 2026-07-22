@@ -1,0 +1,176 @@
+{
+  "shipmentId": "SHP-00004",
+  "timeline": {
+    "shipmentId": "SHP-00004",
+    "carrier": "UPSN",
+    "events": [
+      {
+        "kind": "VALID",
+        "eventId": "743dfe528002e63b",
+        "shipmentId": "SHP-00004",
+        "carrier": "UPSN",
+        "canonicalStatus": "AT_TERMINAL",
+        "phase": "AT_FACILITY",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "Arrived at Facility",
+        "timestamp": "2026-06-28T05:00:00.000Z",
+        "location": {
+          "city": "Chicago",
+          "state": "IL"
+        },
+        "commitment": {
+          "source": "PROMISED",
+          "raw": "2026-06-24",
+          "resolvedAt": "2026-06-25T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 218,
+        "rawEvent": {
+          "shipmentId": "SHP-00004",
+          "scac": "UPSN",
+          "statusCode": "AR",
+          "statusText": "Arrived at Facility",
+          "ts": "2026-06-28T05:00:00Z",
+          "city": "Chicago",
+          "state": "IL",
+          "promisedDeliveryDate": "2026-06-24"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      },
+      {
+        "kind": "VALID",
+        "eventId": "4f6a3e877534816d",
+        "shipmentId": "SHP-00004",
+        "carrier": "UPSN",
+        "canonicalStatus": "EXCEPTION",
+        "phase": "OUT_FOR_DELIVERY",
+        "operationalCondition": "DELIVERY_EXCEPTION",
+        "rawStatus": "Delivery Exception",
+        "rawReason": "Delivery Exception",
+        "timestamp": "2026-06-28T08:00:00.000Z",
+        "location": {
+          "city": "Phoenix",
+          "state": "AZ"
+        },
+        "sourceLine": 101,
+        "rawEvent": {
+          "shipmentId": "SHP-00004",
+          "scac": "UPSN",
+          "statusCode": "DE",
+          "statusText": "Delivery Exception",
+          "ts": "2026-06-28T08:00:00Z",
+          "city": "Phoenix",
+          "state": "AZ"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": false
+      }
+    ],
+    "validEvents": [
+      {
+        "kind": "VALID",
+        "eventId": "743dfe528002e63b",
+        "shipmentId": "SHP-00004",
+        "carrier": "UPSN",
+        "canonicalStatus": "AT_TERMINAL",
+        "phase": "AT_FACILITY",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "Arrived at Facility",
+        "timestamp": "2026-06-28T05:00:00.000Z",
+        "location": {
+          "city": "Chicago",
+          "state": "IL"
+        },
+        "commitment": {
+          "source": "PROMISED",
+          "raw": "2026-06-24",
+          "resolvedAt": "2026-06-25T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 218,
+        "rawEvent": {
+          "shipmentId": "SHP-00004",
+          "scac": "UPSN",
+          "statusCode": "AR",
+          "statusText": "Arrived at Facility",
+          "ts": "2026-06-28T05:00:00Z",
+          "city": "Chicago",
+          "state": "IL",
+          "promisedDeliveryDate": "2026-06-24"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      },
+      {
+        "kind": "VALID",
+        "eventId": "4f6a3e877534816d",
+        "shipmentId": "SHP-00004",
+        "carrier": "UPSN",
+        "canonicalStatus": "EXCEPTION",
+        "phase": "OUT_FOR_DELIVERY",
+        "operationalCondition": "DELIVERY_EXCEPTION",
+        "rawStatus": "Delivery Exception",
+        "rawReason": "Delivery Exception",
+        "timestamp": "2026-06-28T08:00:00.000Z",
+        "location": {
+          "city": "Phoenix",
+          "state": "AZ"
+        },
+        "sourceLine": 101,
+        "rawEvent": {
+          "shipmentId": "SHP-00004",
+          "scac": "UPSN",
+          "statusCode": "DE",
+          "statusText": "Delivery Exception",
+          "ts": "2026-06-28T08:00:00Z",
+          "city": "Phoenix",
+          "state": "AZ"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": false
+      }
+    ],
+    "unparseableEvents": []
+  },
+  "enrichment": {
+    "kind": "TRUSTED",
+    "data": {
+      "shipmentId": "SHP-00004",
+      "scac": "UPSN",
+      "currentStatus": "DELAYED",
+      "destination": {
+        "city": "Phoenix",
+        "state": "AZ"
+      }
+    },
+    "attempts": [
+      {
+        "status": 200,
+        "latency": 0,
+        "timestamp": "2026-07-22T21:59:20.248Z"
+      }
+    ]
+  },
+  "trust": {
+    "kind": "TRUSTED",
+    "warnings": [
+      "Missing origin/destination cities"
+    ]
+  },
+  "classification": {
+    "category": "STALLED",
+    "severity": "CRITICAL",
+    "recommendedAction": "START_LOSS_INVESTIGATION",
+    "shouldEscalateToCarrier": true,
+    "rationale": "Shipment has been stalled at facility for over 593 hours, significantly exceeding the 72-hour threshold. The delivery commitment was missed by over 664 hours, and an unresolved delivery exception was reported on 2026-06-28.",
+    "evidenceEventIds": [
+      "743dfe528002e63b",
+      "4f6a3e877534816d"
+    ],
+    "confidence": 0.95
+  },
+  "finalDisposition": "CARRIER_ESCALATION"
+}

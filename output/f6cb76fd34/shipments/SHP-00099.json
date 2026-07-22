@@ -1,0 +1,238 @@
+{
+  "shipmentId": "SHP-00099",
+  "timeline": {
+    "shipmentId": "SHP-00099",
+    "carrier": "ESTE",
+    "events": [
+      {
+        "kind": "VALID",
+        "eventId": "9a2b6fa11c4c07ac",
+        "shipmentId": "SHP-00099",
+        "carrier": "ESTE",
+        "canonicalStatus": "IN_TRANSIT",
+        "phase": "IN_TRANSIT",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "DEPARTED TERMINAL",
+        "timestamp": "2026-06-28T17:00:00.000Z",
+        "location": {
+          "city": "Atlanta",
+          "state": "GA"
+        },
+        "sourceLine": 169,
+        "rawEvent": {
+          "pro_number": "SHP-00099",
+          "scac": "ESTE",
+          "status": "DEPARTED TERMINAL",
+          "datetime": "06/28/2026 12:00",
+          "terminal": "Atlanta, GA",
+          "weight": 599,
+          "pieces": 7
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      },
+      {
+        "kind": "VALID",
+        "eventId": "bea185525c8e1d4e",
+        "shipmentId": "SHP-00099",
+        "carrier": "ESTE",
+        "canonicalStatus": "EXCEPTION",
+        "phase": "IN_TRANSIT",
+        "operationalCondition": "MECHANICAL_DELAY",
+        "rawStatus": "DELAYED - MECHANICAL",
+        "rawReason": "DELAYED - MECHANICAL",
+        "timestamp": "2026-06-29T01:00:00.000Z",
+        "location": {
+          "city": "Columbus",
+          "state": "OH"
+        },
+        "commitment": {
+          "source": "APPT",
+          "raw": "2026-06-25",
+          "resolvedAt": "2026-06-26T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 225,
+        "rawEvent": {
+          "pro_number": "SHP-00099",
+          "scac": "ESTE",
+          "status": "DELAYED - MECHANICAL",
+          "datetime": "06/28/2026 20:00",
+          "terminal": "Columbus, OH",
+          "appt": "2026-06-25",
+          "weight": 599,
+          "pieces": 7
+        },
+        "warnings": [],
+        "isMeaningfulProgress": false
+      },
+      {
+        "kind": "VALID",
+        "eventId": "334b0fb69eab3dc0",
+        "shipmentId": "SHP-00099",
+        "carrier": "ESTE",
+        "canonicalStatus": "OUT_FOR_DELIVERY",
+        "phase": "OUT_FOR_DELIVERY",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "OUT FOR DELIVERY",
+        "timestamp": "2026-06-29T02:00:00.000Z",
+        "location": {
+          "city": "Denver",
+          "state": "CO"
+        },
+        "commitment": {
+          "source": "APPT",
+          "raw": "2026-06-25",
+          "resolvedAt": "2026-06-26T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 10,
+        "rawEvent": {
+          "pro_number": "SHP-00099",
+          "scac": "ESTE",
+          "status": "OUT FOR DELIVERY",
+          "datetime": "06/28/2026 21:00",
+          "terminal": "Denver, CO",
+          "appt": "2026-06-25",
+          "weight": 599,
+          "pieces": 7
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      }
+    ],
+    "validEvents": [
+      {
+        "kind": "VALID",
+        "eventId": "9a2b6fa11c4c07ac",
+        "shipmentId": "SHP-00099",
+        "carrier": "ESTE",
+        "canonicalStatus": "IN_TRANSIT",
+        "phase": "IN_TRANSIT",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "DEPARTED TERMINAL",
+        "timestamp": "2026-06-28T17:00:00.000Z",
+        "location": {
+          "city": "Atlanta",
+          "state": "GA"
+        },
+        "sourceLine": 169,
+        "rawEvent": {
+          "pro_number": "SHP-00099",
+          "scac": "ESTE",
+          "status": "DEPARTED TERMINAL",
+          "datetime": "06/28/2026 12:00",
+          "terminal": "Atlanta, GA",
+          "weight": 599,
+          "pieces": 7
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      },
+      {
+        "kind": "VALID",
+        "eventId": "bea185525c8e1d4e",
+        "shipmentId": "SHP-00099",
+        "carrier": "ESTE",
+        "canonicalStatus": "EXCEPTION",
+        "phase": "IN_TRANSIT",
+        "operationalCondition": "MECHANICAL_DELAY",
+        "rawStatus": "DELAYED - MECHANICAL",
+        "rawReason": "DELAYED - MECHANICAL",
+        "timestamp": "2026-06-29T01:00:00.000Z",
+        "location": {
+          "city": "Columbus",
+          "state": "OH"
+        },
+        "commitment": {
+          "source": "APPT",
+          "raw": "2026-06-25",
+          "resolvedAt": "2026-06-26T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 225,
+        "rawEvent": {
+          "pro_number": "SHP-00099",
+          "scac": "ESTE",
+          "status": "DELAYED - MECHANICAL",
+          "datetime": "06/28/2026 20:00",
+          "terminal": "Columbus, OH",
+          "appt": "2026-06-25",
+          "weight": 599,
+          "pieces": 7
+        },
+        "warnings": [],
+        "isMeaningfulProgress": false
+      },
+      {
+        "kind": "VALID",
+        "eventId": "334b0fb69eab3dc0",
+        "shipmentId": "SHP-00099",
+        "carrier": "ESTE",
+        "canonicalStatus": "OUT_FOR_DELIVERY",
+        "phase": "OUT_FOR_DELIVERY",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "OUT FOR DELIVERY",
+        "timestamp": "2026-06-29T02:00:00.000Z",
+        "location": {
+          "city": "Denver",
+          "state": "CO"
+        },
+        "commitment": {
+          "source": "APPT",
+          "raw": "2026-06-25",
+          "resolvedAt": "2026-06-26T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 10,
+        "rawEvent": {
+          "pro_number": "SHP-00099",
+          "scac": "ESTE",
+          "status": "OUT FOR DELIVERY",
+          "datetime": "06/28/2026 21:00",
+          "terminal": "Denver, CO",
+          "appt": "2026-06-25",
+          "weight": 599,
+          "pieces": 7
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      }
+    ],
+    "unparseableEvents": []
+  },
+  "enrichment": {
+    "kind": "UNTRUSTED",
+    "reason": "Shipment ID mismatch: expected SHP-00099, got SHP-00093",
+    "attempts": [
+      {
+        "status": 200,
+        "latency": 0,
+        "timestamp": "2026-07-22T21:59:20.248Z"
+      }
+    ]
+  },
+  "trust": {
+    "kind": "UNTRUSTED",
+    "reason": "Shipment ID mismatch: expected SHP-00099, got SHP-00093",
+    "warnings": []
+  },
+  "classification": {
+    "category": "OTHER",
+    "severity": "MEDIUM",
+    "recommendedAction": "MANUAL_REVIEW",
+    "shouldEscalateToCarrier": true,
+    "rationale": "Skipping Gemini classification due to untrusted enrichment: Shipment ID mismatch: expected SHP-00099, got SHP-00093",
+    "evidenceEventIds": [
+      "9a2b6fa11c4c07ac",
+      "bea185525c8e1d4e",
+      "334b0fb69eab3dc0"
+    ],
+    "confidence": 1
+  },
+  "finalDisposition": "HUMAN_REVIEW"
+}

@@ -1,0 +1,244 @@
+{
+  "shipmentId": "SHP-00117",
+  "timeline": {
+    "shipmentId": "SHP-00117",
+    "carrier": "FXFE",
+    "events": [
+      {
+        "kind": "VALID",
+        "eventId": "e547889448866532",
+        "shipmentId": "SHP-00117",
+        "carrier": "FXFE",
+        "canonicalStatus": "AT_TERMINAL",
+        "phase": "AT_FACILITY",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "Arrived at facility",
+        "timestamp": "2026-06-28T19:00:00.000Z",
+        "location": {
+          "city": "Chicago",
+          "state": "IL"
+        },
+        "commitment": {
+          "source": "SLA",
+          "raw": "2026-07-02",
+          "resolvedAt": "2026-07-03T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 32,
+        "rawEvent": {
+          "tracking_number": "SHP-00117",
+          "carrier": "FXFE",
+          "event": {
+            "code": 300,
+            "description": "Arrived at facility"
+          },
+          "event_time": 1782673200000,
+          "location": {
+            "city": "Chicago",
+            "region": "IL"
+          },
+          "sla_date": "2026-07-02"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      },
+      {
+        "kind": "VALID",
+        "eventId": "9814c36870e6f9b1",
+        "shipmentId": "SHP-00117",
+        "carrier": "FXFE",
+        "canonicalStatus": "IN_TRANSIT",
+        "phase": "IN_TRANSIT",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "In transit",
+        "timestamp": "2026-06-28T23:00:00.000Z",
+        "location": {
+          "city": "Columbus",
+          "state": "OH"
+        },
+        "commitment": {
+          "source": "SLA",
+          "raw": "2026-07-02",
+          "resolvedAt": "2026-07-03T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 135,
+        "rawEvent": {
+          "tracking_number": "SHP-00117",
+          "carrier": "FXFE",
+          "event": {
+            "code": 200,
+            "description": "In transit"
+          },
+          "event_time": 1782687600000,
+          "location": {
+            "city": "Columbus",
+            "region": "OH"
+          },
+          "sla_date": "2026-07-02"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": false
+      }
+    ],
+    "validEvents": [
+      {
+        "kind": "VALID",
+        "eventId": "e547889448866532",
+        "shipmentId": "SHP-00117",
+        "carrier": "FXFE",
+        "canonicalStatus": "AT_TERMINAL",
+        "phase": "AT_FACILITY",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "Arrived at facility",
+        "timestamp": "2026-06-28T19:00:00.000Z",
+        "location": {
+          "city": "Chicago",
+          "state": "IL"
+        },
+        "commitment": {
+          "source": "SLA",
+          "raw": "2026-07-02",
+          "resolvedAt": "2026-07-03T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 32,
+        "rawEvent": {
+          "tracking_number": "SHP-00117",
+          "carrier": "FXFE",
+          "event": {
+            "code": 300,
+            "description": "Arrived at facility"
+          },
+          "event_time": 1782673200000,
+          "location": {
+            "city": "Chicago",
+            "region": "IL"
+          },
+          "sla_date": "2026-07-02"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      },
+      {
+        "kind": "VALID",
+        "eventId": "9814c36870e6f9b1",
+        "shipmentId": "SHP-00117",
+        "carrier": "FXFE",
+        "canonicalStatus": "IN_TRANSIT",
+        "phase": "IN_TRANSIT",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "In transit",
+        "timestamp": "2026-06-28T23:00:00.000Z",
+        "location": {
+          "city": "Columbus",
+          "state": "OH"
+        },
+        "commitment": {
+          "source": "SLA",
+          "raw": "2026-07-02",
+          "resolvedAt": "2026-07-03T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 135,
+        "rawEvent": {
+          "tracking_number": "SHP-00117",
+          "carrier": "FXFE",
+          "event": {
+            "code": 200,
+            "description": "In transit"
+          },
+          "event_time": 1782687600000,
+          "location": {
+            "city": "Columbus",
+            "region": "OH"
+          },
+          "sla_date": "2026-07-02"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": false
+      }
+    ],
+    "unparseableEvents": []
+  },
+  "enrichment": {
+    "kind": "TRUSTED",
+    "data": {
+      "shipmentId": "SHP-00117",
+      "scac": "FXFE",
+      "currentStatus": "IN_TRANSIT",
+      "lastEventTime": "2026-06-28T23:00:00Z",
+      "promisedDeliveryDate": "2026-07-02",
+      "estimatedDeliveryDate": "2026-07-02",
+      "origin": {
+        "city": "Memphis",
+        "state": "TN"
+      },
+      "destination": {
+        "city": "Columbus",
+        "state": "OH"
+      },
+      "referenceNumbers": {
+        "orderId": "ORD-654656",
+        "poNumber": "PO-56449",
+        "bolNumber": "BOL-4633592"
+      },
+      "pieces": 1,
+      "weightLbs": 480,
+      "scanHistory": [
+        {
+          "time": "2026-06-28T05:00:00Z",
+          "status": "PICKED_UP",
+          "city": "Chicago",
+          "state": "IL"
+        },
+        {
+          "time": "2026-06-28T15:00:00Z",
+          "status": "IN_TRANSIT",
+          "city": "Tampa",
+          "state": "FL"
+        },
+        {
+          "time": "2026-06-28T19:00:00Z",
+          "status": "ARRIVED_FACILITY",
+          "city": "Chicago",
+          "state": "IL"
+        },
+        {
+          "time": "2026-06-28T23:00:00Z",
+          "status": "IN_TRANSIT",
+          "city": "Columbus",
+          "state": "OH"
+        }
+      ]
+    },
+    "attempts": [
+      {
+        "status": 200,
+        "latency": 0,
+        "timestamp": "2026-07-22T21:59:20.248Z"
+      }
+    ]
+  },
+  "trust": {
+    "kind": "TRUSTED",
+    "warnings": []
+  },
+  "classification": {
+    "category": "STALLED",
+    "severity": "CRITICAL",
+    "recommendedAction": "START_LOSS_INVESTIGATION",
+    "shouldEscalateToCarrier": true,
+    "rationale": "Shipment has shown no tracking updates for over 579 hours since the last scan on 2026-06-28, significantly exceeding the 72-hour stall threshold and the promised delivery date of 2026-07-02.",
+    "evidenceEventIds": [
+      "e547889448866532",
+      "9814c36870e6f9b1"
+    ],
+    "confidence": 0.95
+  },
+  "finalDisposition": "CARRIER_ESCALATION"
+}

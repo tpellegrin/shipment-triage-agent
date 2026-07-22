@@ -1,0 +1,209 @@
+{
+  "shipmentId": "SHP-00052",
+  "timeline": {
+    "shipmentId": "SHP-00052",
+    "carrier": "UPSN",
+    "events": [
+      {
+        "kind": "VALID",
+        "eventId": "b7ffcfc342272394",
+        "shipmentId": "SHP-00052",
+        "carrier": "UPSN",
+        "canonicalStatus": "IN_TRANSIT",
+        "phase": "IN_TRANSIT",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "In Transit",
+        "timestamp": "2026-06-28T03:00:00.000Z",
+        "location": {
+          "city": "Phoenix",
+          "state": "AZ"
+        },
+        "commitment": {
+          "source": "PROMISED",
+          "raw": "2026-06-25",
+          "resolvedAt": "2026-06-26T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 67,
+        "rawEvent": {
+          "shipmentId": "SHP-00052",
+          "scac": "UPSN",
+          "statusCode": "IT",
+          "statusText": "In Transit",
+          "ts": "2026-06-28T03:00:00Z",
+          "city": "Phoenix",
+          "state": "AZ",
+          "promisedDeliveryDate": "2026-06-25"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      },
+      {
+        "kind": "VALID",
+        "eventId": "8213edd41c851da9",
+        "shipmentId": "SHP-00052",
+        "carrier": "UPSN",
+        "canonicalStatus": "EXCEPTION",
+        "phase": "UNKNOWN",
+        "operationalCondition": "UNKNOWN_EXCEPTION",
+        "rawStatus": "Exception",
+        "rawReason": "Exception",
+        "timestamp": "2026-06-28T09:00:00.000Z",
+        "location": {
+          "city": "Chicago",
+          "state": "IL"
+        },
+        "sourceLine": 126,
+        "rawEvent": {
+          "shipmentId": "SHP-00052",
+          "scac": "UPSN",
+          "statusCode": "EX",
+          "statusText": "Exception",
+          "ts": "2026-06-28T09:00:00Z",
+          "city": "Chicago",
+          "state": "IL"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": false
+      }
+    ],
+    "validEvents": [
+      {
+        "kind": "VALID",
+        "eventId": "b7ffcfc342272394",
+        "shipmentId": "SHP-00052",
+        "carrier": "UPSN",
+        "canonicalStatus": "IN_TRANSIT",
+        "phase": "IN_TRANSIT",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "In Transit",
+        "timestamp": "2026-06-28T03:00:00.000Z",
+        "location": {
+          "city": "Phoenix",
+          "state": "AZ"
+        },
+        "commitment": {
+          "source": "PROMISED",
+          "raw": "2026-06-25",
+          "resolvedAt": "2026-06-26T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 67,
+        "rawEvent": {
+          "shipmentId": "SHP-00052",
+          "scac": "UPSN",
+          "statusCode": "IT",
+          "statusText": "In Transit",
+          "ts": "2026-06-28T03:00:00Z",
+          "city": "Phoenix",
+          "state": "AZ",
+          "promisedDeliveryDate": "2026-06-25"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      },
+      {
+        "kind": "VALID",
+        "eventId": "8213edd41c851da9",
+        "shipmentId": "SHP-00052",
+        "carrier": "UPSN",
+        "canonicalStatus": "EXCEPTION",
+        "phase": "UNKNOWN",
+        "operationalCondition": "UNKNOWN_EXCEPTION",
+        "rawStatus": "Exception",
+        "rawReason": "Exception",
+        "timestamp": "2026-06-28T09:00:00.000Z",
+        "location": {
+          "city": "Chicago",
+          "state": "IL"
+        },
+        "sourceLine": 126,
+        "rawEvent": {
+          "shipmentId": "SHP-00052",
+          "scac": "UPSN",
+          "statusCode": "EX",
+          "statusText": "Exception",
+          "ts": "2026-06-28T09:00:00Z",
+          "city": "Chicago",
+          "state": "IL"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": false
+      }
+    ],
+    "unparseableEvents": []
+  },
+  "enrichment": {
+    "kind": "TRUSTED",
+    "data": {
+      "shipmentId": "SHP-00052",
+      "scac": "UPSN",
+      "currentStatus": "EXCEPTION",
+      "statusReason": "DAMAGED",
+      "lastEventTime": "2026-06-28T09:00:00Z",
+      "promisedDeliveryDate": "2026-06-25",
+      "estimatedDeliveryDate": "2026-06-25",
+      "origin": {
+        "city": "Atlanta",
+        "state": "GA"
+      },
+      "destination": {
+        "city": "Chicago",
+        "state": "IL"
+      },
+      "referenceNumbers": {
+        "orderId": "ORD-505166",
+        "poNumber": "PO-87661",
+        "bolNumber": "BOL-7472632"
+      },
+      "pieces": 7,
+      "weightLbs": 223,
+      "scanHistory": [
+        {
+          "time": "2026-06-27T21:00:00Z",
+          "status": "PICKED_UP",
+          "city": "Columbus",
+          "state": "OH"
+        },
+        {
+          "time": "2026-06-28T03:00:00Z",
+          "status": "IN_TRANSIT",
+          "city": "Phoenix",
+          "state": "AZ"
+        },
+        {
+          "time": "2026-06-28T09:00:00Z",
+          "status": "EXCEPTION",
+          "city": "Chicago",
+          "state": "IL"
+        }
+      ],
+      "exceptionNotes": "DAMAGED reported by carrier"
+    },
+    "attempts": [
+      {
+        "status": 200,
+        "latency": 0,
+        "timestamp": "2026-07-22T21:59:20.248Z"
+      }
+    ]
+  },
+  "trust": {
+    "kind": "TRUSTED",
+    "warnings": []
+  },
+  "classification": {
+    "category": "DAMAGE",
+    "severity": "CRITICAL",
+    "recommendedAction": "START_DAMAGE_CLAIM",
+    "shouldEscalateToCarrier": true,
+    "rationale": "Shipment SHP-00052 has been stalled for over 595 hours and is explicitly marked as DAMAGED by the carrier in Chicago, IL. Given the significant delay and confirmed damage status, a damage claim must be initiated immediately.",
+    "evidenceEventIds": [
+      "8213edd41c851da9"
+    ],
+    "confidence": 0.95
+  },
+  "finalDisposition": "CARRIER_ESCALATION"
+}

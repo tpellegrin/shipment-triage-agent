@@ -1,0 +1,165 @@
+{
+  "shipmentId": "SHP-00109",
+  "timeline": {
+    "shipmentId": "SHP-00109",
+    "carrier": "ESTE",
+    "events": [
+      {
+        "kind": "VALID",
+        "eventId": "d994045e5e217a47",
+        "shipmentId": "SHP-00109",
+        "carrier": "ESTE",
+        "canonicalStatus": "IN_TRANSIT",
+        "phase": "IN_TRANSIT",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "IN TRANSIT",
+        "timestamp": "2026-06-29T01:00:00.000Z",
+        "location": {
+          "city": "Newark",
+          "state": "NJ"
+        },
+        "commitment": {
+          "source": "APPT",
+          "raw": "2026-07-02",
+          "resolvedAt": "2026-07-03T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 201,
+        "rawEvent": {
+          "pro_number": "SHP-00109",
+          "scac": "ESTE",
+          "status": "IN TRANSIT",
+          "datetime": "06/28/2026 20:00",
+          "terminal": "Newark, NJ",
+          "appt": "2026-07-02",
+          "weight": 860,
+          "pieces": 5
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      }
+    ],
+    "validEvents": [
+      {
+        "kind": "VALID",
+        "eventId": "d994045e5e217a47",
+        "shipmentId": "SHP-00109",
+        "carrier": "ESTE",
+        "canonicalStatus": "IN_TRANSIT",
+        "phase": "IN_TRANSIT",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "IN TRANSIT",
+        "timestamp": "2026-06-29T01:00:00.000Z",
+        "location": {
+          "city": "Newark",
+          "state": "NJ"
+        },
+        "commitment": {
+          "source": "APPT",
+          "raw": "2026-07-02",
+          "resolvedAt": "2026-07-03T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 201,
+        "rawEvent": {
+          "pro_number": "SHP-00109",
+          "scac": "ESTE",
+          "status": "IN TRANSIT",
+          "datetime": "06/28/2026 20:00",
+          "terminal": "Newark, NJ",
+          "appt": "2026-07-02",
+          "weight": 860,
+          "pieces": 5
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      }
+    ],
+    "unparseableEvents": []
+  },
+  "enrichment": {
+    "kind": "TRUSTED",
+    "data": {
+      "shipmentId": "SHP-00109",
+      "scac": "ESTE",
+      "currentStatus": "IN_TRANSIT",
+      "lastEventTime": "2026-06-28T20:00:00Z",
+      "promisedDeliveryDate": "2026-07-02",
+      "estimatedDeliveryDate": "2026-07-02",
+      "origin": {
+        "city": "Atlanta",
+        "state": "GA"
+      },
+      "destination": {
+        "city": "Newark",
+        "state": "NJ"
+      },
+      "referenceNumbers": {
+        "orderId": "ORD-227961",
+        "poNumber": "PO-55728",
+        "bolNumber": "BOL-7777572"
+      },
+      "pieces": 5,
+      "weightLbs": 860,
+      "scanHistory": [
+        {
+          "time": "2026-06-27T20:00:00Z",
+          "status": "PICKED_UP",
+          "city": "Charlotte",
+          "state": "NC"
+        },
+        {
+          "time": "2026-06-28T05:00:00Z",
+          "status": "IN_TRANSIT",
+          "city": "Newark",
+          "state": "NJ"
+        },
+        {
+          "time": "2026-06-28T09:00:00Z",
+          "status": "ARRIVED_FACILITY",
+          "city": "Reno",
+          "state": "NV"
+        },
+        {
+          "time": "2026-06-28T16:00:00Z",
+          "status": "DEPARTED_FACILITY",
+          "city": "Reno",
+          "state": "NV"
+        },
+        {
+          "time": "2026-06-28T20:00:00Z",
+          "status": "IN_TRANSIT",
+          "city": "Newark",
+          "state": "NJ"
+        }
+      ]
+    },
+    "attempts": [
+      {
+        "status": 200,
+        "latency": 0,
+        "timestamp": "2026-07-22T21:59:20.248Z"
+      }
+    ]
+  },
+  "trust": {
+    "kind": "TRUSTED",
+    "warnings": [
+      "Enrichment data is stale: 2026-06-28T20:00:00.000Z vs feed 2026-06-29T01:00:00.000Z"
+    ]
+  },
+  "classification": {
+    "category": "STALLED",
+    "severity": "CRITICAL",
+    "recommendedAction": "START_LOSS_INVESTIGATION",
+    "shouldEscalateToCarrier": true,
+    "rationale": "Shipment has had no tracking updates since 2026-06-28 and is now 472 hours past the promised delivery date of 2026-07-02. The lack of movement for over three weeks indicates a high probability of loss.",
+    "evidenceEventIds": [
+      "d994045e5e217a47"
+    ],
+    "confidence": 0.95
+  },
+  "finalDisposition": "CARRIER_ESCALATION"
+}

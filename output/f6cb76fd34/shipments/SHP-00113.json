@@ -1,0 +1,216 @@
+{
+  "shipmentId": "SHP-00113",
+  "timeline": {
+    "shipmentId": "SHP-00113",
+    "carrier": "ESTE",
+    "events": [
+      {
+        "kind": "VALID",
+        "eventId": "ad6cc8b7795f9e21",
+        "shipmentId": "SHP-00113",
+        "carrier": "ESTE",
+        "canonicalStatus": "IN_TRANSIT",
+        "phase": "IN_TRANSIT",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "DAMAGED IN TRANSIT",
+        "timestamp": "2026-06-28T19:00:00.000Z",
+        "location": {
+          "city": "Columbus",
+          "state": "OH"
+        },
+        "sourceLine": 149,
+        "rawEvent": {
+          "pro_number": "SHP-00113",
+          "scac": "ESTE",
+          "status": "DAMAGED IN TRANSIT",
+          "datetime": "06/28/2026 14:00",
+          "terminal": "Columbus, OH",
+          "weight": 1594,
+          "pieces": 10
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      },
+      {
+        "kind": "VALID",
+        "eventId": "7596e872f711b690",
+        "shipmentId": "SHP-00113",
+        "carrier": "ESTE",
+        "canonicalStatus": "IN_TRANSIT",
+        "phase": "IN_TRANSIT",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "DAMAGED IN TRANSIT",
+        "timestamp": "2026-06-28T19:00:00.000Z",
+        "location": {
+          "city": "Columbus",
+          "state": "OH"
+        },
+        "commitment": {
+          "source": "APPT",
+          "raw": "2026-06-24",
+          "resolvedAt": "2026-06-25T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 202,
+        "rawEvent": {
+          "pro_number": "SHP-00113",
+          "scac": "ESTE",
+          "status": "DAMAGED IN TRANSIT",
+          "datetime": "06/28/2026 14:00",
+          "terminal": "Columbus, OH",
+          "appt": "2026-06-24",
+          "weight": 1594,
+          "pieces": 10
+        },
+        "warnings": [],
+        "isMeaningfulProgress": false
+      }
+    ],
+    "validEvents": [
+      {
+        "kind": "VALID",
+        "eventId": "ad6cc8b7795f9e21",
+        "shipmentId": "SHP-00113",
+        "carrier": "ESTE",
+        "canonicalStatus": "IN_TRANSIT",
+        "phase": "IN_TRANSIT",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "DAMAGED IN TRANSIT",
+        "timestamp": "2026-06-28T19:00:00.000Z",
+        "location": {
+          "city": "Columbus",
+          "state": "OH"
+        },
+        "sourceLine": 149,
+        "rawEvent": {
+          "pro_number": "SHP-00113",
+          "scac": "ESTE",
+          "status": "DAMAGED IN TRANSIT",
+          "datetime": "06/28/2026 14:00",
+          "terminal": "Columbus, OH",
+          "weight": 1594,
+          "pieces": 10
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      },
+      {
+        "kind": "VALID",
+        "eventId": "7596e872f711b690",
+        "shipmentId": "SHP-00113",
+        "carrier": "ESTE",
+        "canonicalStatus": "IN_TRANSIT",
+        "phase": "IN_TRANSIT",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "DAMAGED IN TRANSIT",
+        "timestamp": "2026-06-28T19:00:00.000Z",
+        "location": {
+          "city": "Columbus",
+          "state": "OH"
+        },
+        "commitment": {
+          "source": "APPT",
+          "raw": "2026-06-24",
+          "resolvedAt": "2026-06-25T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 202,
+        "rawEvent": {
+          "pro_number": "SHP-00113",
+          "scac": "ESTE",
+          "status": "DAMAGED IN TRANSIT",
+          "datetime": "06/28/2026 14:00",
+          "terminal": "Columbus, OH",
+          "appt": "2026-06-24",
+          "weight": 1594,
+          "pieces": 10
+        },
+        "warnings": [],
+        "isMeaningfulProgress": false
+      }
+    ],
+    "unparseableEvents": []
+  },
+  "enrichment": {
+    "kind": "TRUSTED",
+    "data": {
+      "shipmentId": "SHP-00113",
+      "scac": "ESTE",
+      "currentStatus": "EXCEPTION",
+      "statusReason": "DAMAGED",
+      "lastEventTime": "2026-06-28T14:00:00Z",
+      "promisedDeliveryDate": "2026-06-24",
+      "estimatedDeliveryDate": "2026-06-24",
+      "origin": {
+        "city": "Dallas",
+        "state": "TX"
+      },
+      "destination": {
+        "city": "Columbus",
+        "state": "OH"
+      },
+      "referenceNumbers": {
+        "orderId": "ORD-938169",
+        "poNumber": "PO-71662",
+        "bolNumber": "BOL-8374933"
+      },
+      "pieces": 10,
+      "weightLbs": 1594,
+      "scanHistory": [
+        {
+          "time": "2026-06-27T20:00:00Z",
+          "status": "PICKED_UP",
+          "city": "Portland",
+          "state": "OR"
+        },
+        {
+          "time": "2026-06-28T06:00:00Z",
+          "status": "IN_TRANSIT",
+          "city": "Newark",
+          "state": "NJ"
+        },
+        {
+          "time": "2026-06-28T14:00:00Z",
+          "status": "ARRIVED_FACILITY",
+          "city": "Chicago",
+          "state": "IL"
+        },
+        {
+          "time": "2026-06-28T14:00:00Z",
+          "status": "EXCEPTION",
+          "city": "Columbus",
+          "state": "OH"
+        }
+      ],
+      "exceptionNotes": "DAMAGED reported by carrier"
+    },
+    "attempts": [
+      {
+        "status": 200,
+        "latency": 0,
+        "timestamp": "2026-07-22T21:59:20.248Z"
+      }
+    ]
+  },
+  "trust": {
+    "kind": "TRUSTED",
+    "warnings": [
+      "Enrichment data is stale: 2026-06-28T14:00:00.000Z vs feed 2026-06-28T19:00:00.000Z"
+    ]
+  },
+  "classification": {
+    "category": "DAMAGE",
+    "severity": "CRITICAL",
+    "recommendedAction": "START_DAMAGE_CLAIM",
+    "shouldEscalateToCarrier": true,
+    "rationale": "Shipment SHP-00113 is confirmed damaged in transit as of 2026-06-28. The shipment is significantly overdue and has been stalled for over 500 hours, necessitating an immediate damage claim process.",
+    "evidenceEventIds": [
+      "ad6cc8b7795f9e21",
+      "7596e872f711b690"
+    ],
+    "confidence": 0.95
+  },
+  "finalDisposition": "CARRIER_ESCALATION"
+}

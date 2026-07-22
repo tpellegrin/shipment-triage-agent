@@ -1,0 +1,217 @@
+{
+  "shipmentId": "SHP-00023",
+  "timeline": {
+    "shipmentId": "SHP-00023",
+    "carrier": "ESTE",
+    "events": [
+      {
+        "kind": "VALID",
+        "eventId": "13d777d36c9794e6",
+        "shipmentId": "SHP-00023",
+        "carrier": "ESTE",
+        "canonicalStatus": "AT_TERMINAL",
+        "phase": "AT_FACILITY",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "ARRIVED AT TERMINAL",
+        "timestamp": "2026-06-28T00:00:00.000Z",
+        "location": {
+          "city": "Charlotte",
+          "state": "NC"
+        },
+        "sourceLine": 64,
+        "rawEvent": {
+          "pro_number": "SHP-00023",
+          "scac": "ESTE",
+          "status": "ARRIVED AT TERMINAL",
+          "datetime": "06/27/2026 19:00",
+          "terminal": "Charlotte, NC",
+          "weight": 505,
+          "pieces": 10
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      },
+      {
+        "kind": "VALID",
+        "eventId": "8f7019db4b0401af",
+        "shipmentId": "SHP-00023",
+        "carrier": "ESTE",
+        "canonicalStatus": "EXCEPTION",
+        "phase": "IN_TRANSIT",
+        "operationalCondition": "MECHANICAL_DELAY",
+        "rawStatus": "DELAYED - MECHANICAL",
+        "rawReason": "DELAYED - MECHANICAL",
+        "timestamp": "2026-06-28T06:00:00.000Z",
+        "location": {
+          "city": "Charlotte",
+          "state": "NC"
+        },
+        "commitment": {
+          "source": "APPT",
+          "raw": "2026-06-26",
+          "resolvedAt": "2026-06-27T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 21,
+        "rawEvent": {
+          "pro_number": "SHP-00023",
+          "scac": "ESTE",
+          "status": "DELAYED - MECHANICAL",
+          "datetime": "06/28/2026 01:00",
+          "terminal": "Charlotte, NC",
+          "appt": "2026-06-26",
+          "weight": 505,
+          "pieces": 10
+        },
+        "warnings": [],
+        "isMeaningfulProgress": false
+      }
+    ],
+    "validEvents": [
+      {
+        "kind": "VALID",
+        "eventId": "13d777d36c9794e6",
+        "shipmentId": "SHP-00023",
+        "carrier": "ESTE",
+        "canonicalStatus": "AT_TERMINAL",
+        "phase": "AT_FACILITY",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "ARRIVED AT TERMINAL",
+        "timestamp": "2026-06-28T00:00:00.000Z",
+        "location": {
+          "city": "Charlotte",
+          "state": "NC"
+        },
+        "sourceLine": 64,
+        "rawEvent": {
+          "pro_number": "SHP-00023",
+          "scac": "ESTE",
+          "status": "ARRIVED AT TERMINAL",
+          "datetime": "06/27/2026 19:00",
+          "terminal": "Charlotte, NC",
+          "weight": 505,
+          "pieces": 10
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      },
+      {
+        "kind": "VALID",
+        "eventId": "8f7019db4b0401af",
+        "shipmentId": "SHP-00023",
+        "carrier": "ESTE",
+        "canonicalStatus": "EXCEPTION",
+        "phase": "IN_TRANSIT",
+        "operationalCondition": "MECHANICAL_DELAY",
+        "rawStatus": "DELAYED - MECHANICAL",
+        "rawReason": "DELAYED - MECHANICAL",
+        "timestamp": "2026-06-28T06:00:00.000Z",
+        "location": {
+          "city": "Charlotte",
+          "state": "NC"
+        },
+        "commitment": {
+          "source": "APPT",
+          "raw": "2026-06-26",
+          "resolvedAt": "2026-06-27T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 21,
+        "rawEvent": {
+          "pro_number": "SHP-00023",
+          "scac": "ESTE",
+          "status": "DELAYED - MECHANICAL",
+          "datetime": "06/28/2026 01:00",
+          "terminal": "Charlotte, NC",
+          "appt": "2026-06-26",
+          "weight": 505,
+          "pieces": 10
+        },
+        "warnings": [],
+        "isMeaningfulProgress": false
+      }
+    ],
+    "unparseableEvents": []
+  },
+  "enrichment": {
+    "kind": "TRUSTED",
+    "data": {
+      "shipmentId": "SHP-00023",
+      "scac": "ESTE",
+      "currentStatus": "DELAYED",
+      "statusReason": "MECHANICAL",
+      "lastEventTime": "2026-06-28T01:00:00Z",
+      "promisedDeliveryDate": "2026-06-26",
+      "origin": {
+        "city": "Denver",
+        "state": "CO"
+      },
+      "destination": {
+        "city": "Charlotte",
+        "state": "NC"
+      },
+      "referenceNumbers": {
+        "orderId": "ORD-647865",
+        "poNumber": "PO-94832",
+        "bolNumber": "BOL-1006200"
+      },
+      "pieces": 10,
+      "weightLbs": 505,
+      "scanHistory": [
+        {
+          "time": "2026-06-27T07:00:00Z",
+          "status": "PICKED_UP",
+          "city": "Tampa",
+          "state": "FL"
+        },
+        {
+          "time": "2026-06-27T14:00:00Z",
+          "status": "IN_TRANSIT",
+          "city": "Portland",
+          "state": "OR"
+        },
+        {
+          "time": "2026-06-27T19:00:00Z",
+          "status": "ARRIVED_FACILITY",
+          "city": "Charlotte",
+          "state": "NC"
+        },
+        {
+          "time": "2026-06-28T01:00:00Z",
+          "status": "DELAYED",
+          "city": "Charlotte",
+          "state": "NC"
+        }
+      ],
+      "exceptionNotes": "MECHANICAL reported by carrier"
+    },
+    "attempts": [
+      {
+        "status": 200,
+        "latency": 0,
+        "timestamp": "2026-07-22T21:59:20.248Z"
+      }
+    ]
+  },
+  "trust": {
+    "kind": "TRUSTED",
+    "warnings": [
+      "Enrichment data is stale: 2026-06-28T01:00:00.000Z vs feed 2026-06-28T06:00:00.000Z"
+    ]
+  },
+  "classification": {
+    "category": "STALLED",
+    "severity": "CRITICAL",
+    "recommendedAction": "VERIFY_WITH_CARRIER",
+    "shouldEscalateToCarrier": true,
+    "rationale": "Shipment has been stalled at the Charlotte terminal for over 598 hours due to a reported mechanical delay. The delivery commitment date of 2026-06-26 has been missed by over 25 days, indicating a severe service failure requiring immediate carrier intervention.",
+    "evidenceEventIds": [
+      "13d777d36c9794e6",
+      "8f7019db4b0401af"
+    ],
+    "confidence": 0.95
+  },
+  "finalDisposition": "CARRIER_ESCALATION"
+}

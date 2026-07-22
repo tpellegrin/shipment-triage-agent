@@ -1,0 +1,151 @@
+{
+  "shipmentId": "SHP-00011",
+  "timeline": {
+    "shipmentId": "SHP-00011",
+    "carrier": "UPSN",
+    "events": [
+      {
+        "kind": "VALID",
+        "eventId": "0eef810878d2ea3e",
+        "shipmentId": "SHP-00011",
+        "carrier": "UPSN",
+        "canonicalStatus": "IN_TRANSIT",
+        "phase": "IN_TRANSIT",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "In Transit",
+        "timestamp": "2026-06-29T10:00:00.000Z",
+        "location": {
+          "city": "Portland",
+          "state": "OR"
+        },
+        "commitment": {
+          "source": "PROMISED",
+          "raw": "2026-07-01",
+          "resolvedAt": "2026-07-02T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 208,
+        "rawEvent": {
+          "shipmentId": "SHP-00011",
+          "scac": "UPSN",
+          "statusCode": "IT",
+          "statusText": "In Transit",
+          "ts": "2026-06-29T10:00:00Z",
+          "city": "Portland",
+          "state": "OR",
+          "promisedDeliveryDate": "2026-07-01"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      }
+    ],
+    "validEvents": [
+      {
+        "kind": "VALID",
+        "eventId": "0eef810878d2ea3e",
+        "shipmentId": "SHP-00011",
+        "carrier": "UPSN",
+        "canonicalStatus": "IN_TRANSIT",
+        "phase": "IN_TRANSIT",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "In Transit",
+        "timestamp": "2026-06-29T10:00:00.000Z",
+        "location": {
+          "city": "Portland",
+          "state": "OR"
+        },
+        "commitment": {
+          "source": "PROMISED",
+          "raw": "2026-07-01",
+          "resolvedAt": "2026-07-02T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 208,
+        "rawEvent": {
+          "shipmentId": "SHP-00011",
+          "scac": "UPSN",
+          "statusCode": "IT",
+          "statusText": "In Transit",
+          "ts": "2026-06-29T10:00:00Z",
+          "city": "Portland",
+          "state": "OR",
+          "promisedDeliveryDate": "2026-07-01"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      }
+    ],
+    "unparseableEvents": []
+  },
+  "enrichment": {
+    "kind": "TRUSTED",
+    "data": {
+      "shipmentId": "SHP-00011",
+      "scac": "UPSN",
+      "currentStatus": "IN_TRANSIT",
+      "lastEventTime": "2026-06-29T10:00:00Z",
+      "promisedDeliveryDate": "2026-07-01",
+      "estimatedDeliveryDate": "2026-07-01",
+      "origin": {
+        "city": "Tampa",
+        "state": "FL"
+      },
+      "destination": {
+        "city": "Portland",
+        "state": "OR"
+      },
+      "referenceNumbers": {
+        "orderId": "ORD-723965",
+        "poNumber": "PO-26969",
+        "bolNumber": "BOL-7612273"
+      },
+      "pieces": 8,
+      "weightLbs": 345,
+      "scanHistory": [
+        {
+          "time": "2026-06-28T22:00:00Z",
+          "status": "PICKED_UP",
+          "city": "Charlotte",
+          "state": "NC"
+        },
+        {
+          "time": "2026-06-29T04:00:00Z",
+          "status": "IN_TRANSIT",
+          "city": "Denver",
+          "state": "CO"
+        },
+        {
+          "time": "2026-06-29T10:00:00Z",
+          "status": "IN_TRANSIT",
+          "city": "Portland",
+          "state": "OR"
+        }
+      ]
+    },
+    "attempts": [
+      {
+        "status": 200,
+        "latency": 0,
+        "timestamp": "2026-07-22T21:59:20.248Z"
+      }
+    ]
+  },
+  "trust": {
+    "kind": "TRUSTED",
+    "warnings": []
+  },
+  "classification": {
+    "category": "STALLED",
+    "severity": "CRITICAL",
+    "recommendedAction": "START_LOSS_INVESTIGATION",
+    "shouldEscalateToCarrier": true,
+    "rationale": "Shipment has had no tracking updates since 2026-06-29 and is now over 20 days past the promised delivery date of 2026-07-01. The lack of movement for this duration indicates a high probability of loss.",
+    "evidenceEventIds": [
+      "0eef810878d2ea3e"
+    ],
+    "confidence": 0.95
+  },
+  "finalDisposition": "CARRIER_ESCALATION"
+}

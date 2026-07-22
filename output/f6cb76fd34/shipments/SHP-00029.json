@@ -1,0 +1,237 @@
+{
+  "shipmentId": "SHP-00029",
+  "timeline": {
+    "shipmentId": "SHP-00029",
+    "carrier": "FXFE",
+    "events": [
+      {
+        "kind": "VALID",
+        "eventId": "925d49bd57a6b2ef",
+        "shipmentId": "SHP-00029",
+        "carrier": "FXFE",
+        "canonicalStatus": "OUT_FOR_DELIVERY",
+        "phase": "OUT_FOR_DELIVERY",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "Out for delivery",
+        "timestamp": "2026-06-22T05:00:00.000Z",
+        "location": {
+          "city": "Dallas"
+        },
+        "commitment": {
+          "source": "SLA",
+          "raw": "2026-06-30",
+          "resolvedAt": "2026-07-01T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 14,
+        "rawEvent": {
+          "tracking_number": "SHP-00029",
+          "carrier": "FXFE",
+          "event": {
+            "code": 400,
+            "description": "Out for delivery"
+          },
+          "event_time": 1782104400000,
+          "location": {
+            "city": "Dallas"
+          },
+          "sla_date": "2026-06-30"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      },
+      {
+        "kind": "VALID",
+        "eventId": "f8ccb3817c796086",
+        "shipmentId": "SHP-00029",
+        "carrier": "FXFE",
+        "canonicalStatus": "IN_TRANSIT",
+        "phase": "IN_TRANSIT",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "In transit",
+        "timestamp": "2026-06-22T12:00:00.000Z",
+        "location": {
+          "city": "Reno",
+          "state": "NV"
+        },
+        "sourceLine": 204,
+        "rawEvent": {
+          "tracking_number": "SHP-00029",
+          "carrier": "FXFE",
+          "event": {
+            "code": 200,
+            "description": "In transit"
+          },
+          "event_time": 1782129600000,
+          "location": {
+            "city": "Reno",
+            "region": "NV"
+          }
+        },
+        "warnings": [],
+        "isMeaningfulProgress": false
+      }
+    ],
+    "validEvents": [
+      {
+        "kind": "VALID",
+        "eventId": "925d49bd57a6b2ef",
+        "shipmentId": "SHP-00029",
+        "carrier": "FXFE",
+        "canonicalStatus": "OUT_FOR_DELIVERY",
+        "phase": "OUT_FOR_DELIVERY",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "Out for delivery",
+        "timestamp": "2026-06-22T05:00:00.000Z",
+        "location": {
+          "city": "Dallas"
+        },
+        "commitment": {
+          "source": "SLA",
+          "raw": "2026-06-30",
+          "resolvedAt": "2026-07-01T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 14,
+        "rawEvent": {
+          "tracking_number": "SHP-00029",
+          "carrier": "FXFE",
+          "event": {
+            "code": 400,
+            "description": "Out for delivery"
+          },
+          "event_time": 1782104400000,
+          "location": {
+            "city": "Dallas"
+          },
+          "sla_date": "2026-06-30"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      },
+      {
+        "kind": "VALID",
+        "eventId": "f8ccb3817c796086",
+        "shipmentId": "SHP-00029",
+        "carrier": "FXFE",
+        "canonicalStatus": "IN_TRANSIT",
+        "phase": "IN_TRANSIT",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "In transit",
+        "timestamp": "2026-06-22T12:00:00.000Z",
+        "location": {
+          "city": "Reno",
+          "state": "NV"
+        },
+        "sourceLine": 204,
+        "rawEvent": {
+          "tracking_number": "SHP-00029",
+          "carrier": "FXFE",
+          "event": {
+            "code": 200,
+            "description": "In transit"
+          },
+          "event_time": 1782129600000,
+          "location": {
+            "city": "Reno",
+            "region": "NV"
+          }
+        },
+        "warnings": [],
+        "isMeaningfulProgress": false
+      }
+    ],
+    "unparseableEvents": []
+  },
+  "enrichment": {
+    "kind": "TRUSTED",
+    "data": {
+      "shipmentId": "SHP-00029",
+      "scac": "FXFE",
+      "currentStatus": "IN_TRANSIT",
+      "statusReason": "NO_RECENT_SCAN",
+      "lastEventTime": "2026-06-22T12:00:00Z",
+      "promisedDeliveryDate": "2026-06-30",
+      "origin": {
+        "city": "Newark",
+        "state": "NJ"
+      },
+      "destination": {
+        "city": "Reno",
+        "state": "NV"
+      },
+      "referenceNumbers": {
+        "orderId": "ORD-844694",
+        "poNumber": "PO-41733",
+        "bolNumber": "BOL-9501412"
+      },
+      "pieces": 8,
+      "weightLbs": 1139,
+      "scanHistory": [
+        {
+          "time": "2026-06-21T06:00:00Z",
+          "status": "PICKED_UP",
+          "city": "Atlanta",
+          "state": "GA"
+        },
+        {
+          "time": "2026-06-21T10:00:00Z",
+          "status": "IN_TRANSIT",
+          "city": "Memphis",
+          "state": "TN"
+        },
+        {
+          "time": "2026-06-21T14:00:00Z",
+          "status": "ARRIVED_FACILITY",
+          "city": "Dallas",
+          "state": "TX"
+        },
+        {
+          "time": "2026-06-21T21:00:00Z",
+          "status": "DEPARTED_FACILITY",
+          "city": "Newark",
+          "state": "NJ"
+        },
+        {
+          "time": "2026-06-22T05:00:00Z",
+          "status": "OUT_FOR_DELIVERY",
+          "city": "Dallas",
+          "state": "TX"
+        },
+        {
+          "time": "2026-06-22T12:00:00Z",
+          "status": "IN_TRANSIT",
+          "city": "Reno",
+          "state": "NV"
+        }
+      ],
+      "exceptionNotes": "NO_RECENT_SCAN reported by carrier"
+    },
+    "attempts": [
+      {
+        "status": 200,
+        "latency": 0,
+        "timestamp": "2026-07-22T21:59:20.248Z"
+      }
+    ]
+  },
+  "trust": {
+    "kind": "TRUSTED",
+    "warnings": []
+  },
+  "classification": {
+    "category": "STALLED",
+    "severity": "CRITICAL",
+    "recommendedAction": "START_LOSS_INVESTIGATION",
+    "shouldEscalateToCarrier": true,
+    "rationale": "Shipment has been stalled for over 737 hours since the last scan on 2026-06-22. It is significantly past the promised delivery date of 2026-06-30, indicating a high probability of loss.",
+    "evidenceEventIds": [
+      "925d49bd57a6b2ef",
+      "f8ccb3817c796086"
+    ],
+    "confidence": 0.95
+  },
+  "finalDisposition": "CARRIER_ESCALATION"
+}

@@ -1,0 +1,141 @@
+{
+  "shipmentId": "SHP-00015",
+  "timeline": {
+    "shipmentId": "SHP-00015",
+    "carrier": "ESTE",
+    "events": [
+      {
+        "kind": "VALID",
+        "eventId": "7a30006efb683da5",
+        "shipmentId": "SHP-00015",
+        "carrier": "ESTE",
+        "canonicalStatus": "EXCEPTION",
+        "phase": "OUT_FOR_DELIVERY",
+        "operationalCondition": "MISSED_APPOINTMENT",
+        "rawStatus": "MISSED DELIVERY APPOINTMENT",
+        "rawReason": "MISSED DELIVERY APPOINTMENT",
+        "timestamp": "2026-06-28T06:00:00.000Z",
+        "location": {
+          "city": "Tampa",
+          "state": "FL"
+        },
+        "sourceLine": 35,
+        "rawEvent": {
+          "pro_number": "SHP-00015",
+          "scac": "ESTE",
+          "status": "MISSED DELIVERY APPOINTMENT",
+          "datetime": "06/28/2026 01:00",
+          "terminal": "Tampa, FL",
+          "weight": 658,
+          "pieces": 1
+        },
+        "warnings": [],
+        "isMeaningfulProgress": false
+      }
+    ],
+    "validEvents": [
+      {
+        "kind": "VALID",
+        "eventId": "7a30006efb683da5",
+        "shipmentId": "SHP-00015",
+        "carrier": "ESTE",
+        "canonicalStatus": "EXCEPTION",
+        "phase": "OUT_FOR_DELIVERY",
+        "operationalCondition": "MISSED_APPOINTMENT",
+        "rawStatus": "MISSED DELIVERY APPOINTMENT",
+        "rawReason": "MISSED DELIVERY APPOINTMENT",
+        "timestamp": "2026-06-28T06:00:00.000Z",
+        "location": {
+          "city": "Tampa",
+          "state": "FL"
+        },
+        "sourceLine": 35,
+        "rawEvent": {
+          "pro_number": "SHP-00015",
+          "scac": "ESTE",
+          "status": "MISSED DELIVERY APPOINTMENT",
+          "datetime": "06/28/2026 01:00",
+          "terminal": "Tampa, FL",
+          "weight": 658,
+          "pieces": 1
+        },
+        "warnings": [],
+        "isMeaningfulProgress": false
+      }
+    ],
+    "unparseableEvents": []
+  },
+  "enrichment": {
+    "kind": "TRUSTED",
+    "data": {
+      "shipmentId": "SHP-00015",
+      "scac": "ESTE",
+      "currentStatus": "EXCEPTION",
+      "statusReason": "MISSED_APPOINTMENT",
+      "lastEventTime": "2026-06-28T01:00:00Z",
+      "promisedDeliveryDate": "2026-06-26",
+      "estimatedDeliveryDate": "2026-06-26",
+      "origin": {
+        "city": "Denver",
+        "state": "CO"
+      },
+      "destination": {
+        "city": "Tampa",
+        "state": "FL"
+      },
+      "referenceNumbers": {
+        "orderId": "ORD-828278",
+        "poNumber": "PO-66811",
+        "bolNumber": "BOL-9317022"
+      },
+      "pieces": 1,
+      "weightLbs": 658,
+      "scanHistory": [
+        {
+          "time": "2026-06-27T13:00:00Z",
+          "status": "PICKED_UP",
+          "city": "Reno",
+          "state": "NV"
+        },
+        {
+          "time": "2026-06-27T19:00:00Z",
+          "status": "IN_TRANSIT",
+          "city": "Memphis",
+          "state": "TN"
+        },
+        {
+          "time": "2026-06-28T01:00:00Z",
+          "status": "EXCEPTION",
+          "city": "Tampa",
+          "state": "FL"
+        }
+      ],
+      "exceptionNotes": "MISSED_APPOINTMENT reported by carrier"
+    },
+    "attempts": [
+      {
+        "status": 200,
+        "latency": 0,
+        "timestamp": "2026-07-22T21:59:20.248Z"
+      }
+    ]
+  },
+  "trust": {
+    "kind": "TRUSTED",
+    "warnings": [
+      "Enrichment data is stale: 2026-06-28T01:00:00.000Z vs feed 2026-06-28T06:00:00.000Z"
+    ]
+  },
+  "classification": {
+    "category": "DELIVERY_EXCEPTION",
+    "severity": "MEDIUM",
+    "recommendedAction": "REQUEST_DELIVERY_REATTEMPT",
+    "shouldEscalateToCarrier": true,
+    "rationale": "The shipment missed its scheduled delivery appointment on 2026-06-28 in Tampa, FL. As the delivery date has passed, a reattempt must be coordinated with the carrier to resolve the exception.",
+    "evidenceEventIds": [
+      "7a30006efb683da5"
+    ],
+    "confidence": 0.95
+  },
+  "finalDisposition": "CARRIER_ESCALATION"
+}

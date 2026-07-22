@@ -1,0 +1,219 @@
+{
+  "shipmentId": "SHP-00114",
+  "timeline": {
+    "shipmentId": "SHP-00114",
+    "carrier": "UPSN",
+    "events": [
+      {
+        "kind": "VALID",
+        "eventId": "4df0826cbf9d55e8",
+        "shipmentId": "SHP-00114",
+        "carrier": "UPSN",
+        "canonicalStatus": "IN_TRANSIT",
+        "phase": "IN_TRANSIT",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "Departed Facility",
+        "timestamp": "2026-06-24T06:00:00.000Z",
+        "location": {
+          "city": "Charlotte",
+          "state": "NC"
+        },
+        "sourceLine": 181,
+        "rawEvent": {
+          "shipmentId": "SHP-00114",
+          "scac": "UPSN",
+          "statusCode": "DP",
+          "statusText": "Departed Facility",
+          "ts": "2026-06-24T06:00:00Z",
+          "city": "Charlotte",
+          "state": "NC"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      },
+      {
+        "kind": "VALID",
+        "eventId": "35f26f61151f70a8",
+        "shipmentId": "SHP-00114",
+        "carrier": "UPSN",
+        "canonicalStatus": "IN_TRANSIT",
+        "phase": "IN_TRANSIT",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "In Transit",
+        "timestamp": "2026-06-24T12:00:00.000Z",
+        "location": {
+          "city": "Dallas",
+          "state": "TX"
+        },
+        "commitment": {
+          "source": "PROMISED",
+          "raw": "2026-07-01",
+          "resolvedAt": "2026-07-02T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 136,
+        "rawEvent": {
+          "shipmentId": "SHP-00114",
+          "scac": "UPSN",
+          "statusCode": "IT",
+          "statusText": "In Transit",
+          "ts": "2026-06-24T12:00:00Z",
+          "city": "Dallas",
+          "state": "TX",
+          "promisedDeliveryDate": "2026-07-01"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      }
+    ],
+    "validEvents": [
+      {
+        "kind": "VALID",
+        "eventId": "4df0826cbf9d55e8",
+        "shipmentId": "SHP-00114",
+        "carrier": "UPSN",
+        "canonicalStatus": "IN_TRANSIT",
+        "phase": "IN_TRANSIT",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "Departed Facility",
+        "timestamp": "2026-06-24T06:00:00.000Z",
+        "location": {
+          "city": "Charlotte",
+          "state": "NC"
+        },
+        "sourceLine": 181,
+        "rawEvent": {
+          "shipmentId": "SHP-00114",
+          "scac": "UPSN",
+          "statusCode": "DP",
+          "statusText": "Departed Facility",
+          "ts": "2026-06-24T06:00:00Z",
+          "city": "Charlotte",
+          "state": "NC"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      },
+      {
+        "kind": "VALID",
+        "eventId": "35f26f61151f70a8",
+        "shipmentId": "SHP-00114",
+        "carrier": "UPSN",
+        "canonicalStatus": "IN_TRANSIT",
+        "phase": "IN_TRANSIT",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "In Transit",
+        "timestamp": "2026-06-24T12:00:00.000Z",
+        "location": {
+          "city": "Dallas",
+          "state": "TX"
+        },
+        "commitment": {
+          "source": "PROMISED",
+          "raw": "2026-07-01",
+          "resolvedAt": "2026-07-02T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 136,
+        "rawEvent": {
+          "shipmentId": "SHP-00114",
+          "scac": "UPSN",
+          "statusCode": "IT",
+          "statusText": "In Transit",
+          "ts": "2026-06-24T12:00:00Z",
+          "city": "Dallas",
+          "state": "TX",
+          "promisedDeliveryDate": "2026-07-01"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      }
+    ],
+    "unparseableEvents": []
+  },
+  "enrichment": {
+    "kind": "TRUSTED",
+    "data": {
+      "shipmentId": "SHP-00114",
+      "scac": "UPSN",
+      "currentStatus": "IN_TRANSIT",
+      "statusReason": "NO_RECENT_SCAN",
+      "lastEventTime": "2026-06-24T12:00:00Z",
+      "promisedDeliveryDate": "2026-07-01",
+      "origin": {
+        "city": "Atlanta",
+        "state": "GA"
+      },
+      "destination": {
+        "city": "Dallas",
+        "state": "TX"
+      },
+      "referenceNumbers": {
+        "orderId": "ORD-744332",
+        "poNumber": "PO-82917",
+        "bolNumber": "BOL-3289382"
+      },
+      "pieces": 12,
+      "weightLbs": 783,
+      "scanHistory": [
+        {
+          "time": "2026-06-23T12:00:00Z",
+          "status": "PICKED_UP",
+          "city": "Dallas",
+          "state": "TX"
+        },
+        {
+          "time": "2026-06-23T17:00:00Z",
+          "status": "IN_TRANSIT",
+          "city": "Tampa",
+          "state": "FL"
+        },
+        {
+          "time": "2026-06-24T00:00:00Z",
+          "status": "ARRIVED_FACILITY",
+          "city": "Newark",
+          "state": "NJ"
+        },
+        {
+          "time": "2026-06-24T06:00:00Z",
+          "status": "DEPARTED_FACILITY",
+          "city": "Charlotte",
+          "state": "NC"
+        },
+        {
+          "time": "2026-06-24T12:00:00Z",
+          "status": "IN_TRANSIT",
+          "city": "Dallas",
+          "state": "TX"
+        }
+      ],
+      "exceptionNotes": "NO_RECENT_SCAN reported by carrier"
+    },
+    "attempts": [
+      {
+        "status": 200,
+        "latency": 0,
+        "timestamp": "2026-07-22T21:59:20.248Z"
+      }
+    ]
+  },
+  "trust": {
+    "kind": "TRUSTED",
+    "warnings": []
+  },
+  "classification": {
+    "category": "STALLED",
+    "severity": "CRITICAL",
+    "recommendedAction": "START_LOSS_INVESTIGATION",
+    "shouldEscalateToCarrier": true,
+    "rationale": "Shipment has had no tracking updates for over 682 hours since the last scan on 2026-06-24, significantly exceeding the 72-hour stall threshold and the promised delivery date of 2026-07-01. The package is effectively lost in the network.",
+    "evidenceEventIds": [
+      "4df0826cbf9d55e8",
+      "35f26f61151f70a8"
+    ],
+    "confidence": 0.95
+  },
+  "finalDisposition": "CARRIER_ESCALATION"
+}

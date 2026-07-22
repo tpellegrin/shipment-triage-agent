@@ -1,0 +1,116 @@
+{
+  "generatedAt": "2026-07-22T21:52:19.892Z",
+  "model": "gemini-3.1-flash-lite",
+  "gemini": {
+    "requestTimeoutMs": 45000,
+    "overallDeadlineMs": 120000,
+    "maxAttempts": 2
+  },
+  "scenarios": [
+    {
+      "scenarioId": "real-evidence",
+      "description": "Representative real shipment SHP-00003 from fixture",
+      "status": "PASSED",
+      "model": "gemini-3.1-flash-lite",
+      "input": {
+        "shipment": {
+          "shipmentId": "SHP-00003",
+          "carrier": "ESTE",
+          "events": [
+            {
+              "eventId": "9e740b5996b46045",
+              "timestamp": "2026-06-28T20:00:00.000Z",
+              "status": "DEPARTED TERMINAL",
+              "location": "Dallas, TX"
+            },
+            {
+              "eventId": "d64bba7df450aac8",
+              "timestamp": "2026-06-29T01:00:00.000Z",
+              "status": "OUT FOR DELIVERY",
+              "location": "Reno, NV"
+            },
+            {
+              "eventId": "bce2dbfbff723425",
+              "timestamp": "2026-06-29T09:00:00.000Z",
+              "status": "DELAYED - WEATHER",
+              "location": "Charlotte, NC"
+            }
+          ],
+          "triggerReasons": [
+            {
+              "ruleCode": "DIAGNOSTIC",
+              "description": "diagnose:gemini representative evidence"
+            }
+          ],
+          "enrichmentStatus": "UNAVAILABLE"
+        },
+        "context": {
+          "asOf": "2026-07-22T21:52:18.449Z"
+        }
+      },
+      "classification": {
+        "category": "DATA_CONFLICT",
+        "severity": "MEDIUM",
+        "recommendedAction": "MANUAL_REVIEW",
+        "shouldEscalateToCarrier": false,
+        "rationale": "The shipment history shows geographically impossible transitions, moving from Dallas to Reno and then to Charlotte within a short timeframe, indicating a data integrity issue or incorrect tracking updates.",
+        "evidenceEventIds": [
+          "9e740b5996b46045",
+          "d64bba7df450aac8",
+          "bce2dbfbff723425"
+        ],
+        "confidence": 0.95
+      },
+      "timings": [
+        {
+          "enqueuedAt": "2026-07-22T21:52:18.451Z",
+          "permitAcquiredAt": "2026-07-22T21:52:18.451Z",
+          "providerRequestStartedAt": "2026-07-22T21:52:18.451Z",
+          "providerResponseReceivedAt": "2026-07-22T21:52:19.890Z",
+          "parsingCompletedAt": "2026-07-22T21:52:19.890Z",
+          "validationCompletedAt": "2026-07-22T21:52:19.891Z",
+          "queueWaitMs": 0,
+          "cooldownWaitMs": 0,
+          "providerLatencyMs": 1439,
+          "parseLatencyMs": 0,
+          "validationLatencyMs": 1,
+          "totalLatencyMs": 1440,
+          "requestTimeoutMs": 45000,
+          "overallDeadlineMs": 120000,
+          "attempt": 1
+        }
+      ],
+      "assertions": [
+        {
+          "code": "SCHEMA_VALID",
+          "description": "Response satisfies ClassificationSchema (zod parse)",
+          "passed": true
+        },
+        {
+          "code": "POLICY_VALIDATION",
+          "description": "Deterministic policy validator has no violations",
+          "passed": true
+        },
+        {
+          "code": "EVIDENCE_IDS_FROM_SCENARIO",
+          "description": "All evidenceEventIds must exist in the supplied scenario",
+          "passed": true
+        },
+        {
+          "code": "REASONABLE_LATENCY",
+          "description": "Provider latency should stay within the configured request budget",
+          "passed": true
+        }
+      ],
+      "startedAt": "2026-07-22T21:52:18.450Z",
+      "finishedAt": "2026-07-22T21:52:19.892Z"
+    }
+  ],
+  "overall": {
+    "total": 1,
+    "passed": 1,
+    "failed": 0,
+    "timedOut": 0,
+    "skipped": 0
+  }
+}

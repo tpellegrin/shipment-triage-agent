@@ -1,0 +1,282 @@
+{
+  "shipmentId": "SHP-00119",
+  "timeline": {
+    "shipmentId": "SHP-00119",
+    "carrier": "UPSN",
+    "events": [
+      {
+        "kind": "VALID",
+        "eventId": "552c967c11e54e85",
+        "shipmentId": "SHP-00119",
+        "carrier": "UPSN",
+        "canonicalStatus": "IN_TRANSIT",
+        "phase": "IN_TRANSIT",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "In Transit",
+        "timestamp": "2026-06-25T13:00:00.000Z",
+        "location": {
+          "city": "Newark",
+          "state": "NJ"
+        },
+        "commitment": {
+          "source": "PROMISED",
+          "raw": "2026-06-26",
+          "resolvedAt": "2026-06-27T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 81,
+        "rawEvent": {
+          "shipmentId": "SHP-00119",
+          "scac": "UPSN",
+          "statusCode": "IT",
+          "statusText": "In Transit",
+          "ts": "2026-06-25T13:00:00Z",
+          "city": "Newark",
+          "state": "NJ",
+          "promisedDeliveryDate": "2026-06-26"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      },
+      {
+        "kind": "VALID",
+        "eventId": "47e0066a19e250e5",
+        "shipmentId": "SHP-00119",
+        "carrier": "UPSN",
+        "canonicalStatus": "DELIVERED",
+        "phase": "DELIVERED",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "Delivered",
+        "timestamp": "2026-06-25T21:00:00.000Z",
+        "location": {
+          "city": "Columbus",
+          "state": "OH"
+        },
+        "commitment": {
+          "source": "PROMISED",
+          "raw": "2026-06-26",
+          "resolvedAt": "2026-06-27T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 41,
+        "rawEvent": {
+          "shipmentId": "SHP-00119",
+          "scac": "UPSN",
+          "statusCode": "DL",
+          "statusText": "Delivered",
+          "ts": "2026-06-25T21:00:00Z",
+          "city": "Columbus",
+          "state": "OH",
+          "promisedDeliveryDate": "2026-06-26"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      },
+      {
+        "kind": "VALID",
+        "eventId": "1081ec18c0947169",
+        "shipmentId": "SHP-00119",
+        "carrier": "UPSN",
+        "canonicalStatus": "AT_TERMINAL",
+        "phase": "AT_FACILITY",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "Arrived at Facility",
+        "timestamp": "2026-06-25T21:00:00.000Z",
+        "location": {
+          "city": "Reno",
+          "state": "NV"
+        },
+        "sourceLine": 162,
+        "rawEvent": {
+          "shipmentId": "SHP-00119",
+          "scac": "UPSN",
+          "statusCode": "AR",
+          "statusText": "Arrived at Facility",
+          "ts": "2026-06-25T21:00:00Z",
+          "city": "Reno",
+          "state": "NV"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": false
+      }
+    ],
+    "validEvents": [
+      {
+        "kind": "VALID",
+        "eventId": "552c967c11e54e85",
+        "shipmentId": "SHP-00119",
+        "carrier": "UPSN",
+        "canonicalStatus": "IN_TRANSIT",
+        "phase": "IN_TRANSIT",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "In Transit",
+        "timestamp": "2026-06-25T13:00:00.000Z",
+        "location": {
+          "city": "Newark",
+          "state": "NJ"
+        },
+        "commitment": {
+          "source": "PROMISED",
+          "raw": "2026-06-26",
+          "resolvedAt": "2026-06-27T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 81,
+        "rawEvent": {
+          "shipmentId": "SHP-00119",
+          "scac": "UPSN",
+          "statusCode": "IT",
+          "statusText": "In Transit",
+          "ts": "2026-06-25T13:00:00Z",
+          "city": "Newark",
+          "state": "NJ",
+          "promisedDeliveryDate": "2026-06-26"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      },
+      {
+        "kind": "VALID",
+        "eventId": "47e0066a19e250e5",
+        "shipmentId": "SHP-00119",
+        "carrier": "UPSN",
+        "canonicalStatus": "DELIVERED",
+        "phase": "DELIVERED",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "Delivered",
+        "timestamp": "2026-06-25T21:00:00.000Z",
+        "location": {
+          "city": "Columbus",
+          "state": "OH"
+        },
+        "commitment": {
+          "source": "PROMISED",
+          "raw": "2026-06-26",
+          "resolvedAt": "2026-06-27T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 41,
+        "rawEvent": {
+          "shipmentId": "SHP-00119",
+          "scac": "UPSN",
+          "statusCode": "DL",
+          "statusText": "Delivered",
+          "ts": "2026-06-25T21:00:00Z",
+          "city": "Columbus",
+          "state": "OH",
+          "promisedDeliveryDate": "2026-06-26"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      },
+      {
+        "kind": "VALID",
+        "eventId": "1081ec18c0947169",
+        "shipmentId": "SHP-00119",
+        "carrier": "UPSN",
+        "canonicalStatus": "AT_TERMINAL",
+        "phase": "AT_FACILITY",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "Arrived at Facility",
+        "timestamp": "2026-06-25T21:00:00.000Z",
+        "location": {
+          "city": "Reno",
+          "state": "NV"
+        },
+        "sourceLine": 162,
+        "rawEvent": {
+          "shipmentId": "SHP-00119",
+          "scac": "UPSN",
+          "statusCode": "AR",
+          "statusText": "Arrived at Facility",
+          "ts": "2026-06-25T21:00:00Z",
+          "city": "Reno",
+          "state": "NV"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": false
+      }
+    ],
+    "unparseableEvents": []
+  },
+  "enrichment": {
+    "kind": "TRUSTED",
+    "data": {
+      "shipmentId": "SHP-00119",
+      "scac": "UPSN",
+      "currentStatus": "DELIVERED",
+      "lastEventTime": "2026-06-25T21:00:00Z",
+      "promisedDeliveryDate": "2026-06-26",
+      "estimatedDeliveryDate": "2026-06-26",
+      "origin": {
+        "city": "Atlanta",
+        "state": "GA"
+      },
+      "destination": {
+        "city": "Columbus",
+        "state": "OH"
+      },
+      "referenceNumbers": {
+        "orderId": "ORD-428032",
+        "poNumber": "PO-91773",
+        "bolNumber": "BOL-6255224"
+      },
+      "pieces": 10,
+      "weightLbs": 362,
+      "scanHistory": [
+        {
+          "time": "2026-06-25T03:00:00Z",
+          "status": "PICKED_UP",
+          "city": "Newark",
+          "state": "NJ"
+        },
+        {
+          "time": "2026-06-25T13:00:00Z",
+          "status": "IN_TRANSIT",
+          "city": "Newark",
+          "state": "NJ"
+        },
+        {
+          "time": "2026-06-25T21:00:00Z",
+          "status": "ARRIVED_FACILITY",
+          "city": "Reno",
+          "state": "NV"
+        },
+        {
+          "time": "2026-06-25T21:00:00Z",
+          "status": "DELIVERED",
+          "city": "Columbus",
+          "state": "OH"
+        }
+      ]
+    },
+    "attempts": [
+      {
+        "status": 200,
+        "latency": 0,
+        "timestamp": "2026-07-22T21:59:20.248Z"
+      }
+    ]
+  },
+  "trust": {
+    "kind": "TRUSTED",
+    "warnings": []
+  },
+  "classification": {
+    "category": "DATA_CONFLICT",
+    "severity": "MEDIUM",
+    "recommendedAction": "MANUAL_REVIEW",
+    "shouldEscalateToCarrier": false,
+    "rationale": "The shipment shows a 'Delivered' status in Columbus, OH, while simultaneously recording an 'Arrived at Facility' scan in Reno, NV at the exact same timestamp. This geographical and status contradiction requires manual verification.",
+    "evidenceEventIds": [
+      "47e0066a19e250e5",
+      "1081ec18c0947169"
+    ],
+    "confidence": 0.95
+  },
+  "finalDisposition": "HUMAN_REVIEW"
+}

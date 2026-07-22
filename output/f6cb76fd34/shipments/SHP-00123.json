@@ -1,0 +1,114 @@
+{
+  "shipmentId": "SHP-00123",
+  "timeline": {
+    "shipmentId": "SHP-00123",
+    "carrier": "FXFE",
+    "events": [
+      {
+        "kind": "VALID",
+        "eventId": "bd315891e99c71a8",
+        "shipmentId": "SHP-00123",
+        "carrier": "FXFE",
+        "canonicalStatus": "EXCEPTION",
+        "phase": "IN_TRANSIT",
+        "operationalCondition": "WEATHER_DELAY",
+        "rawStatus": "Weather delay",
+        "rawReason": "Weather delay",
+        "timestamp": "2026-06-29T04:00:00.000Z",
+        "location": {
+          "city": "Memphis",
+          "state": "TN"
+        },
+        "sourceLine": 7,
+        "rawEvent": {
+          "tracking_number": "SHP-00123",
+          "carrier": "FXFE",
+          "event": {
+            "code": 950,
+            "description": "Weather delay"
+          },
+          "event_time": 1782705600000,
+          "location": {
+            "city": "Memphis",
+            "region": "TN"
+          }
+        },
+        "warnings": [],
+        "isMeaningfulProgress": false
+      }
+    ],
+    "validEvents": [
+      {
+        "kind": "VALID",
+        "eventId": "bd315891e99c71a8",
+        "shipmentId": "SHP-00123",
+        "carrier": "FXFE",
+        "canonicalStatus": "EXCEPTION",
+        "phase": "IN_TRANSIT",
+        "operationalCondition": "WEATHER_DELAY",
+        "rawStatus": "Weather delay",
+        "rawReason": "Weather delay",
+        "timestamp": "2026-06-29T04:00:00.000Z",
+        "location": {
+          "city": "Memphis",
+          "state": "TN"
+        },
+        "sourceLine": 7,
+        "rawEvent": {
+          "tracking_number": "SHP-00123",
+          "carrier": "FXFE",
+          "event": {
+            "code": 950,
+            "description": "Weather delay"
+          },
+          "event_time": 1782705600000,
+          "location": {
+            "city": "Memphis",
+            "region": "TN"
+          }
+        },
+        "warnings": [],
+        "isMeaningfulProgress": false
+      }
+    ],
+    "unparseableEvents": []
+  },
+  "enrichment": {
+    "kind": "UNAVAILABLE",
+    "reason": "Permanent HTTP error or retries exhausted: 504",
+    "attempts": [
+      {
+        "status": 504,
+        "latency": 0,
+        "timestamp": "2026-07-22T21:59:20.248Z"
+      },
+      {
+        "status": 504,
+        "latency": 0,
+        "timestamp": "2026-07-22T21:59:20.248Z"
+      },
+      {
+        "status": 504,
+        "latency": 0,
+        "timestamp": "2026-07-22T21:59:20.248Z"
+      }
+    ]
+  },
+  "trust": {
+    "kind": "UNTRUSTED",
+    "reason": "Permanent HTTP error or retries exhausted: 504",
+    "warnings": []
+  },
+  "classification": {
+    "category": "OTHER",
+    "severity": "MEDIUM",
+    "recommendedAction": "MANUAL_REVIEW",
+    "shouldEscalateToCarrier": true,
+    "rationale": "Skipping Gemini classification due to untrusted enrichment: Permanent HTTP error or retries exhausted: 504",
+    "evidenceEventIds": [
+      "bd315891e99c71a8"
+    ],
+    "confidence": 1
+  },
+  "finalDisposition": "HUMAN_REVIEW"
+}

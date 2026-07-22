@@ -1,0 +1,248 @@
+{
+  "shipmentId": "SHP-00059",
+  "timeline": {
+    "shipmentId": "SHP-00059",
+    "carrier": "UPSN",
+    "events": [
+      {
+        "kind": "VALID",
+        "eventId": "5b2b9f419f5b1565",
+        "shipmentId": "SHP-00059",
+        "carrier": "UPSN",
+        "canonicalStatus": "IN_TRANSIT",
+        "phase": "IN_TRANSIT",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "Departed Facility",
+        "timestamp": "2026-06-28T06:00:00.000Z",
+        "location": {
+          "city": "Memphis",
+          "state": "TN"
+        },
+        "commitment": {
+          "source": "PROMISED",
+          "raw": "2026-06-26",
+          "resolvedAt": "2026-06-27T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 121,
+        "rawEvent": {
+          "shipmentId": "SHP-00059",
+          "scac": "UPSN",
+          "statusCode": "DP",
+          "statusText": "Departed Facility",
+          "ts": "2026-06-28T06:00:00Z",
+          "city": "Memphis",
+          "state": "TN",
+          "promisedDeliveryDate": "2026-06-26"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      },
+      {
+        "kind": "VALID",
+        "eventId": "ee8672578f90dbc7",
+        "shipmentId": "SHP-00059",
+        "carrier": "UPSN",
+        "canonicalStatus": "OUT_FOR_DELIVERY",
+        "phase": "OUT_FOR_DELIVERY",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "Out for Delivery",
+        "timestamp": "2026-06-28T16:00:00.000Z",
+        "location": {
+          "city": "Phoenix",
+          "state": "AZ"
+        },
+        "commitment": {
+          "source": "PROMISED",
+          "raw": "2026-06-26",
+          "resolvedAt": "2026-06-27T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 60,
+        "rawEvent": {
+          "shipmentId": "SHP-00059",
+          "scac": "UPSN",
+          "statusCode": "OD",
+          "statusText": "Out for Delivery",
+          "ts": "2026-06-28T16:00:00Z",
+          "city": "Phoenix",
+          "state": "AZ",
+          "promisedDeliveryDate": "2026-06-26"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      },
+      {
+        "kind": "VALID",
+        "eventId": "a6f84a80fa927a5e",
+        "shipmentId": "SHP-00059",
+        "carrier": "UPSN",
+        "canonicalStatus": "EXCEPTION",
+        "phase": "UNKNOWN",
+        "operationalCondition": "UNKNOWN_EXCEPTION",
+        "rawStatus": "Exception",
+        "rawReason": "Exception",
+        "timestamp": "2026-06-28T18:00:00.000Z",
+        "location": {
+          "city": "Memphis",
+          "state": "TN"
+        },
+        "sourceLine": 199,
+        "rawEvent": {
+          "shipmentId": "SHP-00059",
+          "scac": "UPSN",
+          "statusCode": "EX",
+          "statusText": "Exception",
+          "ts": "2026-06-28T18:00:00Z",
+          "city": "Memphis",
+          "state": "TN"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": false
+      }
+    ],
+    "validEvents": [
+      {
+        "kind": "VALID",
+        "eventId": "5b2b9f419f5b1565",
+        "shipmentId": "SHP-00059",
+        "carrier": "UPSN",
+        "canonicalStatus": "IN_TRANSIT",
+        "phase": "IN_TRANSIT",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "Departed Facility",
+        "timestamp": "2026-06-28T06:00:00.000Z",
+        "location": {
+          "city": "Memphis",
+          "state": "TN"
+        },
+        "commitment": {
+          "source": "PROMISED",
+          "raw": "2026-06-26",
+          "resolvedAt": "2026-06-27T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 121,
+        "rawEvent": {
+          "shipmentId": "SHP-00059",
+          "scac": "UPSN",
+          "statusCode": "DP",
+          "statusText": "Departed Facility",
+          "ts": "2026-06-28T06:00:00Z",
+          "city": "Memphis",
+          "state": "TN",
+          "promisedDeliveryDate": "2026-06-26"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      },
+      {
+        "kind": "VALID",
+        "eventId": "ee8672578f90dbc7",
+        "shipmentId": "SHP-00059",
+        "carrier": "UPSN",
+        "canonicalStatus": "OUT_FOR_DELIVERY",
+        "phase": "OUT_FOR_DELIVERY",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "Out for Delivery",
+        "timestamp": "2026-06-28T16:00:00.000Z",
+        "location": {
+          "city": "Phoenix",
+          "state": "AZ"
+        },
+        "commitment": {
+          "source": "PROMISED",
+          "raw": "2026-06-26",
+          "resolvedAt": "2026-06-27T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 60,
+        "rawEvent": {
+          "shipmentId": "SHP-00059",
+          "scac": "UPSN",
+          "statusCode": "OD",
+          "statusText": "Out for Delivery",
+          "ts": "2026-06-28T16:00:00Z",
+          "city": "Phoenix",
+          "state": "AZ",
+          "promisedDeliveryDate": "2026-06-26"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      },
+      {
+        "kind": "VALID",
+        "eventId": "a6f84a80fa927a5e",
+        "shipmentId": "SHP-00059",
+        "carrier": "UPSN",
+        "canonicalStatus": "EXCEPTION",
+        "phase": "UNKNOWN",
+        "operationalCondition": "UNKNOWN_EXCEPTION",
+        "rawStatus": "Exception",
+        "rawReason": "Exception",
+        "timestamp": "2026-06-28T18:00:00.000Z",
+        "location": {
+          "city": "Memphis",
+          "state": "TN"
+        },
+        "sourceLine": 199,
+        "rawEvent": {
+          "shipmentId": "SHP-00059",
+          "scac": "UPSN",
+          "statusCode": "EX",
+          "statusText": "Exception",
+          "ts": "2026-06-28T18:00:00Z",
+          "city": "Memphis",
+          "state": "TN"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": false
+      }
+    ],
+    "unparseableEvents": []
+  },
+  "enrichment": {
+    "kind": "UNAVAILABLE",
+    "reason": "Permanent HTTP error or retries exhausted: 504",
+    "attempts": [
+      {
+        "status": 504,
+        "latency": 0,
+        "timestamp": "2026-07-22T21:59:20.248Z"
+      },
+      {
+        "status": 500,
+        "latency": 0,
+        "timestamp": "2026-07-22T21:59:20.248Z"
+      },
+      {
+        "status": 504,
+        "latency": 0,
+        "timestamp": "2026-07-22T21:59:20.248Z"
+      }
+    ]
+  },
+  "trust": {
+    "kind": "UNTRUSTED",
+    "reason": "Permanent HTTP error or retries exhausted: 504",
+    "warnings": []
+  },
+  "classification": {
+    "category": "OTHER",
+    "severity": "MEDIUM",
+    "recommendedAction": "MANUAL_REVIEW",
+    "shouldEscalateToCarrier": true,
+    "rationale": "Skipping Gemini classification due to untrusted enrichment: Permanent HTTP error or retries exhausted: 504",
+    "evidenceEventIds": [
+      "5b2b9f419f5b1565",
+      "ee8672578f90dbc7",
+      "a6f84a80fa927a5e"
+    ],
+    "confidence": 1
+  },
+  "finalDisposition": "HUMAN_REVIEW"
+}

@@ -1,0 +1,14 @@
+{
+  "shipmentId": "SHP-00089",
+  "runId": "f6cb76fd34",
+  "category": "STALLED",
+  "severity": "HIGH",
+  "action": "VERIFY_WITH_CARRIER",
+  "ediStatus": "SD",
+  "reasonCode": "BB",
+  "evidenceIds": [
+    "8053ebb405b2b939",
+    "19009e61711b4e61"
+  ],
+  "timestamp": "2026-07-22T22:02:32.561Z"
+}

@@ -1,0 +1,106 @@
+{
+  "shipmentId": "SHP-00040",
+  "timeline": {
+    "shipmentId": "SHP-00040",
+    "carrier": "UPSN",
+    "events": [
+      {
+        "kind": "VALID",
+        "eventId": "ea6c7a652f492322",
+        "shipmentId": "SHP-00040",
+        "carrier": "UPSN",
+        "canonicalStatus": "EXCEPTION",
+        "phase": "OUT_FOR_DELIVERY",
+        "operationalCondition": "DELIVERY_EXCEPTION",
+        "rawStatus": "Delivery Exception",
+        "rawReason": "Delivery Exception",
+        "timestamp": "2026-06-28T11:00:00.000Z",
+        "commitment": {
+          "source": "PROMISED",
+          "raw": "2026-06-28",
+          "resolvedAt": "2026-06-29T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 142,
+        "rawEvent": {
+          "shipmentId": "SHP-00040",
+          "scac": "UPSN",
+          "statusCode": "DE",
+          "statusText": "Delivery Exception",
+          "ts": "2026-06-28T11:00:00Z",
+          "promisedDeliveryDate": "2026-06-28"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": false
+      }
+    ],
+    "validEvents": [
+      {
+        "kind": "VALID",
+        "eventId": "ea6c7a652f492322",
+        "shipmentId": "SHP-00040",
+        "carrier": "UPSN",
+        "canonicalStatus": "EXCEPTION",
+        "phase": "OUT_FOR_DELIVERY",
+        "operationalCondition": "DELIVERY_EXCEPTION",
+        "rawStatus": "Delivery Exception",
+        "rawReason": "Delivery Exception",
+        "timestamp": "2026-06-28T11:00:00.000Z",
+        "commitment": {
+          "source": "PROMISED",
+          "raw": "2026-06-28",
+          "resolvedAt": "2026-06-29T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 142,
+        "rawEvent": {
+          "shipmentId": "SHP-00040",
+          "scac": "UPSN",
+          "statusCode": "DE",
+          "statusText": "Delivery Exception",
+          "ts": "2026-06-28T11:00:00Z",
+          "promisedDeliveryDate": "2026-06-28"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": false
+      }
+    ],
+    "unparseableEvents": []
+  },
+  "enrichment": {
+    "kind": "TRUSTED",
+    "data": {
+      "shipmentId": "SHP-00040",
+      "scac": "UPSN",
+      "currentStatus": "DELAYED",
+      "lastEventTime": "2026-06-28T11:00:00Z"
+    },
+    "attempts": [
+      {
+        "status": 200,
+        "latency": 0,
+        "timestamp": "2026-07-22T21:59:20.248Z"
+      }
+    ]
+  },
+  "trust": {
+    "kind": "TRUSTED",
+    "warnings": [
+      "Missing origin/destination cities"
+    ]
+  },
+  "classification": {
+    "category": "DELIVERY_EXCEPTION",
+    "severity": "HIGH",
+    "recommendedAction": "VERIFY_WITH_CARRIER",
+    "shouldEscalateToCarrier": true,
+    "rationale": "Shipment has been stalled since 2026-06-28 with an unresolved delivery exception reported by the carrier. The delivery commitment has been missed by over 500 hours, indicating a significant service failure requiring immediate carrier intervention.",
+    "evidenceEventIds": [
+      "ea6c7a652f492322"
+    ],
+    "confidence": 0.95
+  },
+  "finalDisposition": "CARRIER_ESCALATION"
+}

@@ -1,0 +1,246 @@
+{
+  "shipmentId": "SHP-00027",
+  "timeline": {
+    "shipmentId": "SHP-00027",
+    "carrier": "FXFE",
+    "events": [
+      {
+        "kind": "VALID",
+        "eventId": "2d1a6227418745e4",
+        "shipmentId": "SHP-00027",
+        "carrier": "FXFE",
+        "canonicalStatus": "DELIVERED",
+        "phase": "DELIVERED",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "Delivered",
+        "timestamp": "2026-06-27T17:00:00.000Z",
+        "location": {
+          "city": "Reno",
+          "state": "NV"
+        },
+        "commitment": {
+          "source": "SLA",
+          "raw": "2026-06-28",
+          "resolvedAt": "2026-06-29T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 210,
+        "rawEvent": {
+          "tracking_number": "SHP-00027",
+          "carrier": "FXFE",
+          "event": {
+            "code": 500,
+            "description": "Delivered"
+          },
+          "event_time": 1782579600000,
+          "location": {
+            "city": "Reno",
+            "region": "NV"
+          },
+          "sla_date": "2026-06-28"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      },
+      {
+        "kind": "VALID",
+        "eventId": "b9fece2de7381897",
+        "shipmentId": "SHP-00027",
+        "carrier": "FXFE",
+        "canonicalStatus": "AT_TERMINAL",
+        "phase": "AT_FACILITY",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "Arrived at facility",
+        "timestamp": "2026-06-27T18:00:00.000Z",
+        "location": {
+          "city": "Dallas",
+          "state": "TX"
+        },
+        "commitment": {
+          "source": "SLA",
+          "raw": "2026-06-28",
+          "resolvedAt": "2026-06-29T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 184,
+        "rawEvent": {
+          "tracking_number": "SHP-00027",
+          "carrier": "FXFE",
+          "event": {
+            "code": 300,
+            "description": "Arrived at facility"
+          },
+          "event_time": 1782583200000,
+          "location": {
+            "city": "Dallas",
+            "region": "TX"
+          },
+          "sla_date": "2026-06-28"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": false
+      }
+    ],
+    "validEvents": [
+      {
+        "kind": "VALID",
+        "eventId": "2d1a6227418745e4",
+        "shipmentId": "SHP-00027",
+        "carrier": "FXFE",
+        "canonicalStatus": "DELIVERED",
+        "phase": "DELIVERED",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "Delivered",
+        "timestamp": "2026-06-27T17:00:00.000Z",
+        "location": {
+          "city": "Reno",
+          "state": "NV"
+        },
+        "commitment": {
+          "source": "SLA",
+          "raw": "2026-06-28",
+          "resolvedAt": "2026-06-29T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 210,
+        "rawEvent": {
+          "tracking_number": "SHP-00027",
+          "carrier": "FXFE",
+          "event": {
+            "code": 500,
+            "description": "Delivered"
+          },
+          "event_time": 1782579600000,
+          "location": {
+            "city": "Reno",
+            "region": "NV"
+          },
+          "sla_date": "2026-06-28"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      },
+      {
+        "kind": "VALID",
+        "eventId": "b9fece2de7381897",
+        "shipmentId": "SHP-00027",
+        "carrier": "FXFE",
+        "canonicalStatus": "AT_TERMINAL",
+        "phase": "AT_FACILITY",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "Arrived at facility",
+        "timestamp": "2026-06-27T18:00:00.000Z",
+        "location": {
+          "city": "Dallas",
+          "state": "TX"
+        },
+        "commitment": {
+          "source": "SLA",
+          "raw": "2026-06-28",
+          "resolvedAt": "2026-06-29T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 184,
+        "rawEvent": {
+          "tracking_number": "SHP-00027",
+          "carrier": "FXFE",
+          "event": {
+            "code": 300,
+            "description": "Arrived at facility"
+          },
+          "event_time": 1782583200000,
+          "location": {
+            "city": "Dallas",
+            "region": "TX"
+          },
+          "sla_date": "2026-06-28"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": false
+      }
+    ],
+    "unparseableEvents": []
+  },
+  "enrichment": {
+    "kind": "TRUSTED",
+    "data": {
+      "shipmentId": "SHP-00027",
+      "scac": "FXFE",
+      "currentStatus": "DELIVERED",
+      "lastEventTime": "2026-06-27T17:00:00Z",
+      "promisedDeliveryDate": "2026-06-28",
+      "estimatedDeliveryDate": "2026-06-28",
+      "origin": {
+        "city": "Dallas",
+        "state": "TX"
+      },
+      "destination": {
+        "city": "Reno",
+        "state": "NV"
+      },
+      "referenceNumbers": {
+        "orderId": "ORD-695724",
+        "poNumber": "PO-50307",
+        "bolNumber": "BOL-7632706"
+      },
+      "pieces": 4,
+      "weightLbs": 868,
+      "scanHistory": [
+        {
+          "time": "2026-06-26T23:00:00Z",
+          "status": "PICKED_UP",
+          "city": "Chicago",
+          "state": "IL"
+        },
+        {
+          "time": "2026-06-27T09:00:00Z",
+          "status": "IN_TRANSIT",
+          "city": "Tampa",
+          "state": "FL"
+        },
+        {
+          "time": "2026-06-27T18:00:00Z",
+          "status": "ARRIVED_FACILITY",
+          "city": "Dallas",
+          "state": "TX"
+        },
+        {
+          "time": "2026-06-27T17:00:00Z",
+          "status": "DELIVERED",
+          "city": "Reno",
+          "state": "NV"
+        }
+      ]
+    },
+    "attempts": [
+      {
+        "status": 200,
+        "latency": 0,
+        "timestamp": "2026-07-22T21:59:20.248Z"
+      }
+    ]
+  },
+  "trust": {
+    "kind": "TRUSTED",
+    "warnings": [
+      "Enrichment data is stale: 2026-06-27T17:00:00.000Z vs feed 2026-06-27T18:00:00.000Z"
+    ]
+  },
+  "classification": {
+    "category": "DATA_CONFLICT",
+    "severity": "MEDIUM",
+    "recommendedAction": "MANUAL_REVIEW",
+    "shouldEscalateToCarrier": false,
+    "rationale": "The shipment shows a 'Delivered' status in Reno, NV at 17:00, followed by an 'Arrived at facility' scan in Dallas, TX at 18:00 on the same day. This chronological and geographical inconsistency requires manual verification to confirm the actual delivery status.",
+    "evidenceEventIds": [
+      "2d1a6227418745e4",
+      "b9fece2de7381897"
+    ],
+    "confidence": 0.95
+  },
+  "finalDisposition": "HUMAN_REVIEW"
+}

@@ -1,0 +1,41 @@
+{
+  "runId": "f6cb76fd34",
+  "timestamp": "2026-07-22T22:04:05.806Z",
+  "status": "COMPLETED",
+  "totalDuration": 285557,
+  "rulePolicy": {
+    "rulePolicyVersion": "v1",
+    "stalledPolicy": {
+      "requiresMeaningfulProgress": true,
+      "inTransitThresholdHours": 72,
+      "outForDeliveryThresholdHours": 24,
+      "exceptionOnlyCountsAsStalled": false
+    },
+    "overduePolicy": {
+      "gracePeriodHours": 12,
+      "fallbackTimezoneLabel": "US/Central (fallback)"
+    },
+    "historicalFeedWarnAgeHours": 96
+  },
+  "counts": {
+    "linesRead": 260,
+    "validEvents": 260,
+    "invalidLines": 0,
+    "totalShipments": 125,
+    "candidatesDetected": 82,
+    "candidatesStarted": 82,
+    "candidatesCompleted": 82,
+    "candidatesRemaining": 0,
+    "candidates": 82,
+    "escalations": 58,
+    "humanReviews": 20,
+    "monitored": 4,
+    "candidatesByRule": {
+      "OVERDUE": 64,
+      "EXPLICIT_EXCEPTION": 34,
+      "STALLED": 54,
+      "CONTRADICTORY_TIMELINE": 5
+    },
+    "candidatesByRuleAreOverlapping": true
+  }
+}

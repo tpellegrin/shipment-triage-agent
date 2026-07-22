@@ -1,0 +1,207 @@
+{
+  "shipmentId": "SHP-00038",
+  "timeline": {
+    "shipmentId": "SHP-00038",
+    "carrier": "FXFE",
+    "events": [
+      {
+        "kind": "VALID",
+        "eventId": "b55a1e3e88bf5f8c",
+        "shipmentId": "SHP-00038",
+        "carrier": "FXFE",
+        "canonicalStatus": "IN_TRANSIT",
+        "phase": "IN_TRANSIT",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "In transit",
+        "timestamp": "2026-06-26T12:00:00.000Z",
+        "location": {
+          "city": "Memphis",
+          "state": "TN"
+        },
+        "sourceLine": 120,
+        "rawEvent": {
+          "tracking_number": "SHP-00038",
+          "carrier": "FXFE",
+          "event": {
+            "code": 200,
+            "description": "In transit"
+          },
+          "event_time": 1782475200000,
+          "location": {
+            "city": "Memphis",
+            "region": "TN"
+          }
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      },
+      {
+        "kind": "VALID",
+        "eventId": "d5ece0355c88b03d",
+        "shipmentId": "SHP-00038",
+        "carrier": "FXFE",
+        "canonicalStatus": "IN_TRANSIT",
+        "phase": "IN_TRANSIT",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "In transit",
+        "timestamp": "2026-06-26T12:00:00.000Z",
+        "location": {
+          "city": "Memphis",
+          "state": "TN"
+        },
+        "sourceLine": 244,
+        "rawEvent": {
+          "tracking_number": "SHP-00038",
+          "carrier": "FXFE",
+          "event": {
+            "code": 200,
+            "description": "In transit"
+          },
+          "event_time": 1782475200000,
+          "location": {
+            "city": "Memphis",
+            "region": "TN"
+          }
+        },
+        "warnings": [],
+        "isMeaningfulProgress": false
+      }
+    ],
+    "validEvents": [
+      {
+        "kind": "VALID",
+        "eventId": "b55a1e3e88bf5f8c",
+        "shipmentId": "SHP-00038",
+        "carrier": "FXFE",
+        "canonicalStatus": "IN_TRANSIT",
+        "phase": "IN_TRANSIT",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "In transit",
+        "timestamp": "2026-06-26T12:00:00.000Z",
+        "location": {
+          "city": "Memphis",
+          "state": "TN"
+        },
+        "sourceLine": 120,
+        "rawEvent": {
+          "tracking_number": "SHP-00038",
+          "carrier": "FXFE",
+          "event": {
+            "code": 200,
+            "description": "In transit"
+          },
+          "event_time": 1782475200000,
+          "location": {
+            "city": "Memphis",
+            "region": "TN"
+          }
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      },
+      {
+        "kind": "VALID",
+        "eventId": "d5ece0355c88b03d",
+        "shipmentId": "SHP-00038",
+        "carrier": "FXFE",
+        "canonicalStatus": "IN_TRANSIT",
+        "phase": "IN_TRANSIT",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "In transit",
+        "timestamp": "2026-06-26T12:00:00.000Z",
+        "location": {
+          "city": "Memphis",
+          "state": "TN"
+        },
+        "sourceLine": 244,
+        "rawEvent": {
+          "tracking_number": "SHP-00038",
+          "carrier": "FXFE",
+          "event": {
+            "code": 200,
+            "description": "In transit"
+          },
+          "event_time": 1782475200000,
+          "location": {
+            "city": "Memphis",
+            "region": "TN"
+          }
+        },
+        "warnings": [],
+        "isMeaningfulProgress": false
+      }
+    ],
+    "unparseableEvents": []
+  },
+  "enrichment": {
+    "kind": "TRUSTED",
+    "data": {
+      "shipmentId": "SHP-00038",
+      "scac": "FXFE",
+      "currentStatus": "IN_TRANSIT",
+      "statusReason": "NO_RECENT_SCAN",
+      "lastEventTime": "2026-06-26T12:00:00Z",
+      "promisedDeliveryDate": "2026-06-29",
+      "origin": {
+        "city": "Charlotte",
+        "state": "NC"
+      },
+      "destination": {
+        "city": "Memphis",
+        "state": "TN"
+      },
+      "referenceNumbers": {
+        "orderId": "ORD-962297",
+        "poNumber": "PO-91682",
+        "bolNumber": "BOL-3576841"
+      },
+      "pieces": 7,
+      "weightLbs": 869,
+      "scanHistory": [
+        {
+          "time": "2026-06-26T00:00:00Z",
+          "status": "PICKED_UP",
+          "city": "Portland",
+          "state": "OR"
+        },
+        {
+          "time": "2026-06-26T10:00:00Z",
+          "status": "IN_TRANSIT",
+          "city": "Reno",
+          "state": "NV"
+        },
+        {
+          "time": "2026-06-26T12:00:00Z",
+          "status": "IN_TRANSIT",
+          "city": "Memphis",
+          "state": "TN"
+        }
+      ],
+      "exceptionNotes": "NO_RECENT_SCAN reported by carrier"
+    },
+    "attempts": [
+      {
+        "status": 200,
+        "latency": 0,
+        "timestamp": "2026-07-22T21:59:20.248Z"
+      }
+    ]
+  },
+  "trust": {
+    "kind": "TRUSTED",
+    "warnings": []
+  },
+  "classification": {
+    "category": "STALLED",
+    "severity": "HIGH",
+    "recommendedAction": "VERIFY_WITH_CARRIER",
+    "shouldEscalateToCarrier": true,
+    "rationale": "Shipment has been in transit status with no updates for over 600 hours, significantly exceeding the 72-hour threshold. Last scan occurred on 2026-06-26 in Memphis, TN, and the shipment is currently considered stalled.",
+    "evidenceEventIds": [
+      "b55a1e3e88bf5f8c",
+      "d5ece0355c88b03d"
+    ],
+    "confidence": 0.95
+  },
+  "finalDisposition": "CARRIER_ESCALATION"
+}

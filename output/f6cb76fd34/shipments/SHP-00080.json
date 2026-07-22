@@ -1,0 +1,94 @@
+{
+  "shipmentId": "SHP-00080",
+  "timeline": {
+    "shipmentId": "SHP-00080",
+    "carrier": "UPSN",
+    "events": [
+      {
+        "kind": "VALID",
+        "eventId": "99c67546e667887c",
+        "shipmentId": "SHP-00080",
+        "carrier": "UPSN",
+        "canonicalStatus": "IN_TRANSIT",
+        "rawStatus": "In Transit",
+        "timestamp": "2026-06-25T12:00:00.000Z",
+        "location": {
+          "city": "Denver",
+          "state": "CO"
+        },
+        "sourceLine": 154,
+        "rawEvent": {
+          "shipmentId": "SHP-00080",
+          "scac": "UPSN",
+          "statusCode": "IT",
+          "statusText": "In Transit",
+          "ts": "2026-06-25T12:00:00Z",
+          "city": "Denver",
+          "state": "CO"
+        },
+        "warnings": []
+      }
+    ],
+    "validEvents": [
+      {
+        "kind": "VALID",
+        "eventId": "99c67546e667887c",
+        "shipmentId": "SHP-00080",
+        "carrier": "UPSN",
+        "canonicalStatus": "IN_TRANSIT",
+        "rawStatus": "In Transit",
+        "timestamp": "2026-06-25T12:00:00.000Z",
+        "location": {
+          "city": "Denver",
+          "state": "CO"
+        },
+        "sourceLine": 154,
+        "rawEvent": {
+          "shipmentId": "SHP-00080",
+          "scac": "UPSN",
+          "statusCode": "IT",
+          "statusText": "In Transit",
+          "ts": "2026-06-25T12:00:00Z",
+          "city": "Denver",
+          "state": "CO"
+        },
+        "warnings": []
+      }
+    ],
+    "unparseableEvents": []
+  },
+  "enrichment": {
+    "kind": "TRUSTED",
+    "data": {
+      "shipmentId": "SHP-00080",
+      "scac": "UPSN",
+      "currentStatus": "EXCEPTION",
+      "lastEventTime": "2026-07-22T20:24:24.302Z",
+      "origin": {
+        "city": "Demo City",
+        "state": "DS"
+      },
+      "destination": {
+        "city": "Target City",
+        "state": "TS"
+      }
+    },
+    "attempts": []
+  },
+  "trust": {
+    "kind": "TRUSTED",
+    "warnings": []
+  },
+  "classification": {
+    "category": "STALLED",
+    "severity": "MEDIUM",
+    "recommendedAction": "REQUEST_LOCATION_UPDATE",
+    "shouldEscalateToCarrier": false,
+    "rationale": "Shipment has not moved for a significant period.",
+    "evidenceEventIds": [
+      "99c67546e667887c"
+    ],
+    "confidence": 0.9
+  },
+  "finalDisposition": "MONITOR"
+}

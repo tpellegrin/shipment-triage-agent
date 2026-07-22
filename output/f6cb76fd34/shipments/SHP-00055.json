@@ -1,0 +1,167 @@
+{
+  "shipmentId": "SHP-00055",
+  "timeline": {
+    "shipmentId": "SHP-00055",
+    "carrier": "UPSN",
+    "events": [
+      {
+        "kind": "VALID",
+        "eventId": "5f87c3aa2465fb8f",
+        "shipmentId": "SHP-00055",
+        "carrier": "UPSN",
+        "canonicalStatus": "AT_TERMINAL",
+        "phase": "AT_FACILITY",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "Arrived at Facility",
+        "timestamp": "2026-06-28T00:00:00.000Z",
+        "location": {
+          "city": "Atlanta",
+          "state": "GA"
+        },
+        "sourceLine": 20,
+        "rawEvent": {
+          "shipmentId": "SHP-00055",
+          "scac": "UPSN",
+          "statusCode": "AR",
+          "statusText": "Arrived at Facility",
+          "ts": "2026-06-28T00:00:00Z",
+          "city": "Atlanta",
+          "state": "GA"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      },
+      {
+        "kind": "VALID",
+        "eventId": "48f3a400a31f6c56",
+        "shipmentId": "SHP-00055",
+        "carrier": "UPSN",
+        "canonicalStatus": "EXCEPTION",
+        "phase": "UNKNOWN",
+        "operationalCondition": "UNKNOWN_EXCEPTION",
+        "rawStatus": "Exception",
+        "rawReason": "Exception",
+        "timestamp": "2026-06-28T05:00:00.000Z",
+        "location": {
+          "city": "Tampa",
+          "state": "FL"
+        },
+        "commitment": {
+          "source": "PROMISED",
+          "raw": "2026-06-26",
+          "resolvedAt": "2026-06-27T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 29,
+        "rawEvent": {
+          "shipmentId": "SHP-00055",
+          "scac": "UPSN",
+          "statusCode": "EX",
+          "statusText": "Exception",
+          "ts": "2026-06-28T05:00:00Z",
+          "city": "Tampa",
+          "state": "FL",
+          "promisedDeliveryDate": "2026-06-26"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": false
+      }
+    ],
+    "validEvents": [
+      {
+        "kind": "VALID",
+        "eventId": "5f87c3aa2465fb8f",
+        "shipmentId": "SHP-00055",
+        "carrier": "UPSN",
+        "canonicalStatus": "AT_TERMINAL",
+        "phase": "AT_FACILITY",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "Arrived at Facility",
+        "timestamp": "2026-06-28T00:00:00.000Z",
+        "location": {
+          "city": "Atlanta",
+          "state": "GA"
+        },
+        "sourceLine": 20,
+        "rawEvent": {
+          "shipmentId": "SHP-00055",
+          "scac": "UPSN",
+          "statusCode": "AR",
+          "statusText": "Arrived at Facility",
+          "ts": "2026-06-28T00:00:00Z",
+          "city": "Atlanta",
+          "state": "GA"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      },
+      {
+        "kind": "VALID",
+        "eventId": "48f3a400a31f6c56",
+        "shipmentId": "SHP-00055",
+        "carrier": "UPSN",
+        "canonicalStatus": "EXCEPTION",
+        "phase": "UNKNOWN",
+        "operationalCondition": "UNKNOWN_EXCEPTION",
+        "rawStatus": "Exception",
+        "rawReason": "Exception",
+        "timestamp": "2026-06-28T05:00:00.000Z",
+        "location": {
+          "city": "Tampa",
+          "state": "FL"
+        },
+        "commitment": {
+          "source": "PROMISED",
+          "raw": "2026-06-26",
+          "resolvedAt": "2026-06-27T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 29,
+        "rawEvent": {
+          "shipmentId": "SHP-00055",
+          "scac": "UPSN",
+          "statusCode": "EX",
+          "statusText": "Exception",
+          "ts": "2026-06-28T05:00:00Z",
+          "city": "Tampa",
+          "state": "FL",
+          "promisedDeliveryDate": "2026-06-26"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": false
+      }
+    ],
+    "unparseableEvents": []
+  },
+  "enrichment": {
+    "kind": "UNTRUSTED",
+    "reason": "Shipment ID mismatch: expected SHP-00055, got SHP-00064",
+    "attempts": [
+      {
+        "status": 200,
+        "latency": 0,
+        "timestamp": "2026-07-22T21:59:20.248Z"
+      }
+    ]
+  },
+  "trust": {
+    "kind": "UNTRUSTED",
+    "reason": "Shipment ID mismatch: expected SHP-00055, got SHP-00064",
+    "warnings": []
+  },
+  "classification": {
+    "category": "OTHER",
+    "severity": "MEDIUM",
+    "recommendedAction": "MANUAL_REVIEW",
+    "shouldEscalateToCarrier": true,
+    "rationale": "Skipping Gemini classification due to untrusted enrichment: Shipment ID mismatch: expected SHP-00055, got SHP-00064",
+    "evidenceEventIds": [
+      "5f87c3aa2465fb8f",
+      "48f3a400a31f6c56"
+    ],
+    "confidence": 1
+  },
+  "finalDisposition": "HUMAN_REVIEW"
+}

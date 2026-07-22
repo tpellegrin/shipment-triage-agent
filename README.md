@@ -9,6 +9,52 @@ over throughput. Production deployment would additionally require partner
 certification, secret management, and a persistent run store — see
 [docs/DECISIONS.md](./docs/DECISIONS.md).
 
+## Latest live run
+
+Snapshot of the most recent end-to-end run against the live tracking
+provider and Gemini, kept here for quick reference alongside the full
+artifacts under `output/<runId>/`.
+
+- **Run ID:** `f6cb76fd34`
+- **Timestamp (UTC):** 2026-07-22T22:04:05.806Z
+- **Status:** `COMPLETED`
+- **Wall-clock duration:** ~4m 45s (285,557 ms)
+- **Rule policy:** `v1` — stalled thresholds 72h (in-transit) / 24h
+  (out-for-delivery) with meaningful-progress required; overdue grace
+  12h with `US/Central (fallback)`; historical feed warn age 96h.
+
+Counts:
+
+| Metric               | Value |
+|----------------------|------:|
+| Lines read           |   260 |
+| Valid events         |   260 |
+| Invalid lines        |     0 |
+| Total shipments      |   125 |
+| Candidates detected  |    82 |
+| Candidates started   |    82 |
+| Candidates completed |    82 |
+| Candidates remaining |     0 |
+| Auto-escalations     |    58 |
+| Human reviews        |    20 |
+| Monitored            |     4 |
+
+Candidates by rule (non-additive — a shipment may match several rules;
+`candidatesByRuleAreOverlapping: true`):
+
+| Rule                    | Count |
+| ----------------------- | ----: |
+| OVERDUE                 |    64 |
+| STALLED                 |    54 |
+| EXPLICIT_EXCEPTION      |    34 |
+| CONTRADICTORY_TIMELINE  |     5 |
+
+Reconciliation: 58 escalations + 20 human reviews + 4 monitored = 82
+candidates completed, matching `candidatesDetected` and
+`candidatesStarted` with 0 remaining. The full artifact (including
+per-shipment audit trails and EDI 214 envelopes) is emitted under
+`output/<runId>/` as described in [Outputs](#outputs).
+
 ## Documentation
 
 - [Architecture](./docs/ARCHITECTURE.md)

@@ -1,0 +1,213 @@
+{
+  "shipmentId": "SHP-00014",
+  "timeline": {
+    "shipmentId": "SHP-00014",
+    "carrier": "FXFE",
+    "events": [
+      {
+        "kind": "VALID",
+        "eventId": "77e4c6c4f4952ab7",
+        "shipmentId": "SHP-00014",
+        "carrier": "FXFE",
+        "canonicalStatus": "IN_TRANSIT",
+        "phase": "IN_TRANSIT",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "Departed facility",
+        "timestamp": "2026-06-28T19:00:00.000Z",
+        "location": {
+          "city": "Portland"
+        },
+        "sourceLine": 242,
+        "rawEvent": {
+          "tracking_number": "SHP-00014",
+          "carrier": "FXFE",
+          "event": {
+            "code": 320,
+            "description": "Departed facility"
+          },
+          "event_time": 1782673200000,
+          "location": {
+            "city": "Portland"
+          }
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      },
+      {
+        "kind": "VALID",
+        "eventId": "fa8db4dd1b7d9d8c",
+        "shipmentId": "SHP-00014",
+        "carrier": "FXFE",
+        "canonicalStatus": "IN_TRANSIT",
+        "phase": "IN_TRANSIT",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "In transit",
+        "timestamp": "2026-06-28T23:00:00.000Z",
+        "location": {
+          "city": "Chicago",
+          "state": "IL"
+        },
+        "sourceLine": 258,
+        "rawEvent": {
+          "tracking_number": "SHP-00014",
+          "carrier": "FXFE",
+          "event": {
+            "code": 200,
+            "description": "In transit"
+          },
+          "event_time": 1782687600000,
+          "location": {
+            "city": "Chicago",
+            "region": "IL"
+          }
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      }
+    ],
+    "validEvents": [
+      {
+        "kind": "VALID",
+        "eventId": "77e4c6c4f4952ab7",
+        "shipmentId": "SHP-00014",
+        "carrier": "FXFE",
+        "canonicalStatus": "IN_TRANSIT",
+        "phase": "IN_TRANSIT",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "Departed facility",
+        "timestamp": "2026-06-28T19:00:00.000Z",
+        "location": {
+          "city": "Portland"
+        },
+        "sourceLine": 242,
+        "rawEvent": {
+          "tracking_number": "SHP-00014",
+          "carrier": "FXFE",
+          "event": {
+            "code": 320,
+            "description": "Departed facility"
+          },
+          "event_time": 1782673200000,
+          "location": {
+            "city": "Portland"
+          }
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      },
+      {
+        "kind": "VALID",
+        "eventId": "fa8db4dd1b7d9d8c",
+        "shipmentId": "SHP-00014",
+        "carrier": "FXFE",
+        "canonicalStatus": "IN_TRANSIT",
+        "phase": "IN_TRANSIT",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "In transit",
+        "timestamp": "2026-06-28T23:00:00.000Z",
+        "location": {
+          "city": "Chicago",
+          "state": "IL"
+        },
+        "sourceLine": 258,
+        "rawEvent": {
+          "tracking_number": "SHP-00014",
+          "carrier": "FXFE",
+          "event": {
+            "code": 200,
+            "description": "In transit"
+          },
+          "event_time": 1782687600000,
+          "location": {
+            "city": "Chicago",
+            "region": "IL"
+          }
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      }
+    ],
+    "unparseableEvents": []
+  },
+  "enrichment": {
+    "kind": "TRUSTED",
+    "data": {
+      "shipmentId": "SHP-00014",
+      "scac": "FXFE",
+      "currentStatus": "IN_TRANSIT",
+      "lastEventTime": "2026-06-28T23:00:00Z",
+      "promisedDeliveryDate": "2026-06-30",
+      "estimatedDeliveryDate": "2026-06-30",
+      "origin": {
+        "city": "Phoenix",
+        "state": "AZ"
+      },
+      "destination": {
+        "city": "Chicago",
+        "state": "IL"
+      },
+      "referenceNumbers": {
+        "orderId": "ORD-524574",
+        "poNumber": "PO-62357",
+        "bolNumber": "BOL-5647034"
+      },
+      "pieces": 5,
+      "weightLbs": 748,
+      "scanHistory": [
+        {
+          "time": "2026-06-27T23:00:00Z",
+          "status": "PICKED_UP",
+          "city": "Tampa",
+          "state": "FL"
+        },
+        {
+          "time": "2026-06-28T04:00:00Z",
+          "status": "IN_TRANSIT",
+          "city": "Phoenix",
+          "state": "AZ"
+        },
+        {
+          "time": "2026-06-28T10:00:00Z",
+          "status": "ARRIVED_FACILITY",
+          "city": "Columbus",
+          "state": "OH"
+        },
+        {
+          "time": "2026-06-28T19:00:00Z",
+          "status": "DEPARTED_FACILITY",
+          "city": "Portland",
+          "state": "OR"
+        },
+        {
+          "time": "2026-06-28T23:00:00Z",
+          "status": "IN_TRANSIT",
+          "city": "Chicago",
+          "state": "IL"
+        }
+      ]
+    },
+    "attempts": [
+      {
+        "status": 200,
+        "latency": 0,
+        "timestamp": "2026-07-22T21:59:20.248Z"
+      }
+    ]
+  },
+  "trust": {
+    "kind": "TRUSTED",
+    "warnings": []
+  },
+  "classification": {
+    "category": "STALLED",
+    "severity": "CRITICAL",
+    "recommendedAction": "START_LOSS_INVESTIGATION",
+    "shouldEscalateToCarrier": true,
+    "rationale": "Shipment has had no tracking updates since 2026-06-28, exceeding the 72-hour threshold by over 500 hours. Given the significant duration of inactivity, the shipment is considered at high risk of loss.",
+    "evidenceEventIds": [
+      "fa8db4dd1b7d9d8c"
+    ],
+    "confidence": 0.95
+  },
+  "finalDisposition": "CARRIER_ESCALATION"
+}

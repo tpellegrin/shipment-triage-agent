@@ -1,0 +1,243 @@
+{
+  "shipmentId": "SHP-00044",
+  "timeline": {
+    "shipmentId": "SHP-00044",
+    "carrier": "ESTE",
+    "events": [
+      {
+        "kind": "VALID",
+        "eventId": "a777e74df6fa1d9d",
+        "shipmentId": "SHP-00044",
+        "carrier": "ESTE",
+        "canonicalStatus": "IN_TRANSIT",
+        "phase": "IN_TRANSIT",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "DAMAGED IN TRANSIT",
+        "timestamp": "2026-06-28T19:00:00.000Z",
+        "location": {
+          "city": "Reno",
+          "state": "NV"
+        },
+        "commitment": {
+          "source": "APPT",
+          "raw": "2026-06-24",
+          "resolvedAt": "2026-06-25T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 40,
+        "rawEvent": {
+          "pro_number": "SHP-00044",
+          "scac": "ESTE",
+          "status": "DAMAGED IN TRANSIT",
+          "datetime": "06/28/2026 14:00",
+          "terminal": "Reno, NV",
+          "appt": "2026-06-24",
+          "weight": 162,
+          "pieces": 2
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      },
+      {
+        "kind": "VALID",
+        "eventId": "a501244927f7a678",
+        "shipmentId": "SHP-00044",
+        "carrier": "ESTE",
+        "canonicalStatus": "OUT_FOR_DELIVERY",
+        "phase": "OUT_FOR_DELIVERY",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "OUT FOR DELIVERY",
+        "timestamp": "2026-06-28T21:00:00.000Z",
+        "location": {
+          "city": "Memphis",
+          "state": "TN"
+        },
+        "commitment": {
+          "source": "APPT",
+          "raw": "2026-06-24",
+          "resolvedAt": "2026-06-25T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 114,
+        "rawEvent": {
+          "pro_number": "SHP-00044",
+          "scac": "ESTE",
+          "status": "OUT FOR DELIVERY",
+          "datetime": "06/28/2026 16:00",
+          "terminal": "Memphis, TN",
+          "appt": "2026-06-24",
+          "weight": 162,
+          "pieces": 2
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      }
+    ],
+    "validEvents": [
+      {
+        "kind": "VALID",
+        "eventId": "a777e74df6fa1d9d",
+        "shipmentId": "SHP-00044",
+        "carrier": "ESTE",
+        "canonicalStatus": "IN_TRANSIT",
+        "phase": "IN_TRANSIT",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "DAMAGED IN TRANSIT",
+        "timestamp": "2026-06-28T19:00:00.000Z",
+        "location": {
+          "city": "Reno",
+          "state": "NV"
+        },
+        "commitment": {
+          "source": "APPT",
+          "raw": "2026-06-24",
+          "resolvedAt": "2026-06-25T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 40,
+        "rawEvent": {
+          "pro_number": "SHP-00044",
+          "scac": "ESTE",
+          "status": "DAMAGED IN TRANSIT",
+          "datetime": "06/28/2026 14:00",
+          "terminal": "Reno, NV",
+          "appt": "2026-06-24",
+          "weight": 162,
+          "pieces": 2
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      },
+      {
+        "kind": "VALID",
+        "eventId": "a501244927f7a678",
+        "shipmentId": "SHP-00044",
+        "carrier": "ESTE",
+        "canonicalStatus": "OUT_FOR_DELIVERY",
+        "phase": "OUT_FOR_DELIVERY",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "OUT FOR DELIVERY",
+        "timestamp": "2026-06-28T21:00:00.000Z",
+        "location": {
+          "city": "Memphis",
+          "state": "TN"
+        },
+        "commitment": {
+          "source": "APPT",
+          "raw": "2026-06-24",
+          "resolvedAt": "2026-06-25T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 114,
+        "rawEvent": {
+          "pro_number": "SHP-00044",
+          "scac": "ESTE",
+          "status": "OUT FOR DELIVERY",
+          "datetime": "06/28/2026 16:00",
+          "terminal": "Memphis, TN",
+          "appt": "2026-06-24",
+          "weight": 162,
+          "pieces": 2
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      }
+    ],
+    "unparseableEvents": []
+  },
+  "enrichment": {
+    "kind": "TRUSTED",
+    "data": {
+      "shipmentId": "SHP-00044",
+      "scac": "ESTE",
+      "currentStatus": "EXCEPTION",
+      "statusReason": "DAMAGED",
+      "lastEventTime": "2026-06-28T14:00:00Z",
+      "promisedDeliveryDate": "2026-06-24",
+      "estimatedDeliveryDate": "2026-06-24",
+      "origin": {
+        "city": "Columbus",
+        "state": "OH"
+      },
+      "destination": {
+        "city": "Reno",
+        "state": "NV"
+      },
+      "referenceNumbers": {
+        "orderId": "ORD-877760",
+        "poNumber": "PO-19861",
+        "bolNumber": "BOL-7082986"
+      },
+      "pieces": 2,
+      "weightLbs": 162,
+      "scanHistory": [
+        {
+          "time": "2026-06-27T08:00:00Z",
+          "status": "PICKED_UP",
+          "city": "Memphis",
+          "state": "TN"
+        },
+        {
+          "time": "2026-06-27T14:00:00Z",
+          "status": "IN_TRANSIT",
+          "city": "Chicago",
+          "state": "IL"
+        },
+        {
+          "time": "2026-06-27T23:00:00Z",
+          "status": "ARRIVED_FACILITY",
+          "city": "Portland",
+          "state": "OR"
+        },
+        {
+          "time": "2026-06-28T09:00:00Z",
+          "status": "DEPARTED_FACILITY",
+          "city": "Charlotte",
+          "state": "NC"
+        },
+        {
+          "time": "2026-06-28T16:00:00Z",
+          "status": "OUT_FOR_DELIVERY",
+          "city": "Memphis",
+          "state": "TN"
+        },
+        {
+          "time": "2026-06-28T14:00:00Z",
+          "status": "EXCEPTION",
+          "city": "Reno",
+          "state": "NV"
+        }
+      ],
+      "exceptionNotes": "DAMAGED reported by carrier"
+    },
+    "attempts": [
+      {
+        "status": 200,
+        "latency": 0,
+        "timestamp": "2026-07-22T21:59:20.248Z"
+      }
+    ]
+  },
+  "trust": {
+    "kind": "TRUSTED",
+    "warnings": [
+      "Enrichment data is stale: 2026-06-28T14:00:00.000Z vs feed 2026-06-28T21:00:00.000Z"
+    ]
+  },
+  "classification": {
+    "category": "DAMAGE",
+    "severity": "CRITICAL",
+    "recommendedAction": "START_DAMAGE_CLAIM",
+    "shouldEscalateToCarrier": true,
+    "rationale": "Shipment SHP-00044 is confirmed damaged in transit as of 2026-06-28. The shipment is significantly overdue (over 600 hours) and has been stalled in an exception state, necessitating an immediate damage claim process.",
+    "evidenceEventIds": [
+      "a777e74df6fa1d9d"
+    ],
+    "confidence": 0.95
+  },
+  "finalDisposition": "CARRIER_ESCALATION"
+}

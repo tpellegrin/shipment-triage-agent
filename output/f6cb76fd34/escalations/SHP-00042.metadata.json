@@ -1,0 +1,13 @@
+{
+  "shipmentId": "SHP-00042",
+  "runId": "f6cb76fd34",
+  "category": "DAMAGE",
+  "severity": "CRITICAL",
+  "action": "START_DAMAGE_CLAIM",
+  "ediStatus": "BE",
+  "reasonCode": "A3",
+  "evidenceIds": [
+    "d6b63d0d30ffd60c"
+  ],
+  "timestamp": "2026-07-22T22:01:04.019Z"
+}

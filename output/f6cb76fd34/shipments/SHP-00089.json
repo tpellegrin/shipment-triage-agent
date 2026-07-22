@@ -1,0 +1,216 @@
+{
+  "shipmentId": "SHP-00089",
+  "timeline": {
+    "shipmentId": "SHP-00089",
+    "carrier": "UPSN",
+    "events": [
+      {
+        "kind": "VALID",
+        "eventId": "8053ebb405b2b939",
+        "shipmentId": "SHP-00089",
+        "carrier": "UPSN",
+        "canonicalStatus": "OUT_FOR_DELIVERY",
+        "phase": "OUT_FOR_DELIVERY",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "Out for Delivery",
+        "timestamp": "2026-06-28T17:00:00.000Z",
+        "location": {
+          "city": "Memphis",
+          "state": "TN"
+        },
+        "sourceLine": 200,
+        "rawEvent": {
+          "shipmentId": "SHP-00089",
+          "scac": "UPSN",
+          "statusCode": "OD",
+          "statusText": "Out for Delivery",
+          "ts": "2026-06-28T17:00:00Z",
+          "city": "Memphis",
+          "state": "TN"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      },
+      {
+        "kind": "VALID",
+        "eventId": "19009e61711b4e61",
+        "shipmentId": "SHP-00089",
+        "carrier": "UPSN",
+        "canonicalStatus": "EXCEPTION",
+        "phase": "OUT_FOR_DELIVERY",
+        "operationalCondition": "DELIVERY_EXCEPTION",
+        "rawStatus": "Delivery Exception",
+        "rawReason": "Delivery Exception",
+        "timestamp": "2026-06-28T23:00:00.000Z",
+        "location": {
+          "city": "Charlotte",
+          "state": "NC"
+        },
+        "sourceLine": 102,
+        "rawEvent": {
+          "shipmentId": "SHP-00089",
+          "scac": "UPSN",
+          "statusCode": "DE",
+          "statusText": "Delivery Exception",
+          "ts": "2026-06-28T23:00:00Z",
+          "city": "Charlotte",
+          "state": "NC"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": false
+      }
+    ],
+    "validEvents": [
+      {
+        "kind": "VALID",
+        "eventId": "8053ebb405b2b939",
+        "shipmentId": "SHP-00089",
+        "carrier": "UPSN",
+        "canonicalStatus": "OUT_FOR_DELIVERY",
+        "phase": "OUT_FOR_DELIVERY",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "Out for Delivery",
+        "timestamp": "2026-06-28T17:00:00.000Z",
+        "location": {
+          "city": "Memphis",
+          "state": "TN"
+        },
+        "sourceLine": 200,
+        "rawEvent": {
+          "shipmentId": "SHP-00089",
+          "scac": "UPSN",
+          "statusCode": "OD",
+          "statusText": "Out for Delivery",
+          "ts": "2026-06-28T17:00:00Z",
+          "city": "Memphis",
+          "state": "TN"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      },
+      {
+        "kind": "VALID",
+        "eventId": "19009e61711b4e61",
+        "shipmentId": "SHP-00089",
+        "carrier": "UPSN",
+        "canonicalStatus": "EXCEPTION",
+        "phase": "OUT_FOR_DELIVERY",
+        "operationalCondition": "DELIVERY_EXCEPTION",
+        "rawStatus": "Delivery Exception",
+        "rawReason": "Delivery Exception",
+        "timestamp": "2026-06-28T23:00:00.000Z",
+        "location": {
+          "city": "Charlotte",
+          "state": "NC"
+        },
+        "sourceLine": 102,
+        "rawEvent": {
+          "shipmentId": "SHP-00089",
+          "scac": "UPSN",
+          "statusCode": "DE",
+          "statusText": "Delivery Exception",
+          "ts": "2026-06-28T23:00:00Z",
+          "city": "Charlotte",
+          "state": "NC"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": false
+      }
+    ],
+    "unparseableEvents": []
+  },
+  "enrichment": {
+    "kind": "TRUSTED",
+    "data": {
+      "shipmentId": "SHP-00089",
+      "scac": "UPSN",
+      "currentStatus": "DELAYED",
+      "statusReason": "WEATHER",
+      "lastEventTime": "2026-06-28T23:00:00Z",
+      "promisedDeliveryDate": "2026-06-25",
+      "origin": {
+        "city": "Denver",
+        "state": "CO"
+      },
+      "destination": {
+        "city": "Charlotte",
+        "state": "NC"
+      },
+      "referenceNumbers": {
+        "orderId": "ORD-765103",
+        "poNumber": "PO-74402",
+        "bolNumber": "BOL-6788648"
+      },
+      "pieces": 2,
+      "weightLbs": 372,
+      "scanHistory": [
+        {
+          "time": "2026-06-27T17:00:00Z",
+          "status": "PICKED_UP",
+          "city": "Memphis",
+          "state": "TN"
+        },
+        {
+          "time": "2026-06-27T21:00:00Z",
+          "status": "IN_TRANSIT",
+          "city": "Charlotte",
+          "state": "NC"
+        },
+        {
+          "time": "2026-06-28T02:00:00Z",
+          "status": "ARRIVED_FACILITY",
+          "city": "Columbus",
+          "state": "OH"
+        },
+        {
+          "time": "2026-06-28T10:00:00Z",
+          "status": "DEPARTED_FACILITY",
+          "city": "Phoenix",
+          "state": "AZ"
+        },
+        {
+          "time": "2026-06-28T17:00:00Z",
+          "status": "OUT_FOR_DELIVERY",
+          "city": "Memphis",
+          "state": "TN"
+        },
+        {
+          "time": "2026-06-28T23:00:00Z",
+          "status": "DELAYED",
+          "city": "Charlotte",
+          "state": "NC"
+        }
+      ],
+      "exceptionNotes": "WEATHER reported by carrier"
+    },
+    "attempts": [
+      {
+        "status": 500,
+        "latency": 0,
+        "timestamp": "2026-07-22T21:59:20.248Z"
+      },
+      {
+        "status": 200,
+        "latency": 0,
+        "timestamp": "2026-07-22T21:59:20.248Z"
+      }
+    ]
+  },
+  "trust": {
+    "kind": "TRUSTED",
+    "warnings": []
+  },
+  "classification": {
+    "category": "STALLED",
+    "severity": "HIGH",
+    "recommendedAction": "VERIFY_WITH_CARRIER",
+    "shouldEscalateToCarrier": true,
+    "rationale": "Shipment has been stalled since 2026-06-28 with no updates for over 500 hours. Despite the carrier reporting a weather delay, the duration of inactivity significantly exceeds standard thresholds, necessitating a formal inquiry to confirm the package status.",
+    "evidenceEventIds": [
+      "8053ebb405b2b939",
+      "19009e61711b4e61"
+    ],
+    "confidence": 0.95
+  },
+  "finalDisposition": "CARRIER_ESCALATION"
+}

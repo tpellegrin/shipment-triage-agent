@@ -1,0 +1,1385 @@
+{
+  "generatedAt": "2026-07-22T21:28:15.120Z",
+  "input": "./data/input/events.jsonl",
+  "feed": {
+    "totalRecords": 260,
+    "totalShipments": 125,
+    "latestEventTime": "2026-06-30T11:00:00.000Z"
+  },
+  "scenarios": [
+    {
+      "scenario": {
+        "label": "demo-asof-48h",
+        "asOf": "2026-07-01T12:00:00Z",
+        "stallInTransitHours": 48
+      },
+      "uniqueCandidates": 73,
+      "matchesByRule": {
+        "EXPLICIT_EXCEPTION": 34,
+        "OVERDUE": 33,
+        "STALLED": 54,
+        "CONTRADICTORY_TIMELINE": 5
+      },
+      "overlaps": {
+        "EXPLICIT_EXCEPTION+OVERDUE+STALLED": 18,
+        "OVERDUE+STALLED": 7,
+        "EXPLICIT_EXCEPTION+OVERDUE": 8,
+        "EXPLICIT_EXCEPTION+STALLED": 2
+      },
+      "suppressions": {
+        "STALLED": 14,
+        "OVERDUE": 4,
+        "DATA_QUALITY": 1
+      },
+      "stalledDetailSample": [
+        {
+          "shipmentId": "SHP-00042",
+          "carrier": "UPSN",
+          "latestPhase": "IN_TRANSIT",
+          "latestEventTime": "2026-06-29T09:00:00.000Z",
+          "latestProgressPhase": "AT_FACILITY",
+          "latestProgressTime": "2026-06-29T00:00:00.000Z",
+          "elapsedHours": 60,
+          "threshold": {
+            "name": "inTransitHours",
+            "value": 48,
+            "units": "hours"
+          },
+          "openException": "UNKNOWN_EXCEPTION",
+          "commitment": "2026-06-25",
+          "matchedRules": [
+            "EXPLICIT_EXCEPTION",
+            "OVERDUE",
+            "STALLED"
+          ]
+        },
+        {
+          "shipmentId": "SHP-00125",
+          "carrier": "UPSN",
+          "latestPhase": "IN_TRANSIT",
+          "latestEventTime": "2026-06-28T23:00:00.000Z",
+          "latestProgressPhase": "OUT_FOR_DELIVERY",
+          "latestProgressTime": "2026-06-28T19:00:00.000Z",
+          "elapsedHours": 65,
+          "threshold": {
+            "name": "outForDeliveryHours",
+            "value": 24,
+            "units": "hours"
+          },
+          "openException": null,
+          "commitment": null,
+          "matchedRules": [
+            "STALLED"
+          ]
+        },
+        {
+          "shipmentId": "SHP-00032",
+          "carrier": "FXFE",
+          "latestPhase": "IN_TRANSIT",
+          "latestEventTime": "2026-06-29T10:00:00.000Z",
+          "latestProgressPhase": "OUT_FOR_DELIVERY",
+          "latestProgressTime": "2026-06-29T07:00:00.000Z",
+          "elapsedHours": 53,
+          "threshold": {
+            "name": "outForDeliveryHours",
+            "value": 24,
+            "units": "hours"
+          },
+          "openException": null,
+          "commitment": "2026-07-02",
+          "matchedRules": [
+            "STALLED"
+          ]
+        },
+        {
+          "shipmentId": "SHP-00003",
+          "carrier": "ESTE",
+          "latestPhase": "IN_TRANSIT",
+          "latestEventTime": "2026-06-29T09:00:00.000Z",
+          "latestProgressPhase": "OUT_FOR_DELIVERY",
+          "latestProgressTime": "2026-06-29T01:00:00.000Z",
+          "elapsedHours": 59,
+          "threshold": {
+            "name": "outForDeliveryHours",
+            "value": 24,
+            "units": "hours"
+          },
+          "openException": "WEATHER_DELAY",
+          "commitment": "2026-06-24",
+          "matchedRules": [
+            "EXPLICIT_EXCEPTION",
+            "OVERDUE",
+            "STALLED"
+          ]
+        },
+        {
+          "shipmentId": "SHP-00099",
+          "carrier": "ESTE",
+          "latestPhase": "OUT_FOR_DELIVERY",
+          "latestEventTime": "2026-06-29T02:00:00.000Z",
+          "latestProgressPhase": "OUT_FOR_DELIVERY",
+          "latestProgressTime": "2026-06-29T02:00:00.000Z",
+          "elapsedHours": 58,
+          "threshold": {
+            "name": "outForDeliveryHours",
+            "value": 24,
+            "units": "hours"
+          },
+          "openException": null,
+          "commitment": "2026-06-25",
+          "matchedRules": [
+            "OVERDUE",
+            "STALLED"
+          ]
+        },
+        {
+          "shipmentId": "SHP-00070",
+          "carrier": "UPSN",
+          "latestPhase": "IN_TRANSIT",
+          "latestEventTime": "2026-06-29T01:00:00.000Z",
+          "latestProgressPhase": "IN_TRANSIT",
+          "latestProgressTime": "2026-06-28T19:00:00.000Z",
+          "elapsedHours": 65,
+          "threshold": {
+            "name": "inTransitHours",
+            "value": 48,
+            "units": "hours"
+          },
+          "openException": null,
+          "commitment": "2026-07-02",
+          "matchedRules": [
+            "STALLED"
+          ]
+        },
+        {
+          "shipmentId": "SHP-00005",
+          "carrier": "ESTE",
+          "latestPhase": "OUT_FOR_DELIVERY",
+          "latestEventTime": "2026-06-28T11:00:00.000Z",
+          "latestProgressPhase": "IN_TRANSIT",
+          "latestProgressTime": "2026-06-28T06:00:00.000Z",
+          "elapsedHours": 78,
+          "threshold": {
+            "name": "inTransitHours",
+            "value": 48,
+            "units": "hours"
+          },
+          "openException": "MISSED_APPOINTMENT",
+          "commitment": "2026-06-28",
+          "matchedRules": [
+            "EXPLICIT_EXCEPTION",
+            "OVERDUE",
+            "STALLED"
+          ]
+        },
+        {
+          "shipmentId": "SHP-00029",
+          "carrier": "FXFE",
+          "latestPhase": "IN_TRANSIT",
+          "latestEventTime": "2026-06-22T12:00:00.000Z",
+          "latestProgressPhase": "OUT_FOR_DELIVERY",
+          "latestProgressTime": "2026-06-22T05:00:00.000Z",
+          "elapsedHours": 223,
+          "threshold": {
+            "name": "outForDeliveryHours",
+            "value": 24,
+            "units": "hours"
+          },
+          "openException": null,
+          "commitment": "2026-06-30",
+          "matchedRules": [
+            "STALLED"
+          ]
+        },
+        {
+          "shipmentId": "SHP-00110",
+          "carrier": "ESTE",
+          "latestPhase": "IN_TRANSIT",
+          "latestEventTime": "2026-06-29T09:00:00.000Z",
+          "latestProgressPhase": "IN_TRANSIT",
+          "latestProgressTime": "2026-06-29T03:00:00.000Z",
+          "elapsedHours": 57,
+          "threshold": {
+            "name": "inTransitHours",
+            "value": 48,
+            "units": "hours"
+          },
+          "openException": "WEATHER_DELAY",
+          "commitment": "2026-06-28",
+          "matchedRules": [
+            "EXPLICIT_EXCEPTION",
+            "OVERDUE",
+            "STALLED"
+          ]
+        },
+        {
+          "shipmentId": "SHP-00078",
+          "carrier": "ESTE",
+          "latestPhase": "IN_TRANSIT",
+          "latestEventTime": "2026-06-29T02:00:00.000Z",
+          "latestProgressPhase": "IN_TRANSIT",
+          "latestProgressTime": "2026-06-29T02:00:00.000Z",
+          "elapsedHours": 58,
+          "threshold": {
+            "name": "inTransitHours",
+            "value": 48,
+            "units": "hours"
+          },
+          "openException": null,
+          "commitment": null,
+          "matchedRules": [
+            "STALLED"
+          ]
+        }
+      ],
+      "stalledMatchCount": 54
+    },
+    {
+      "scenario": {
+        "label": "demo-asof-72h",
+        "asOf": "2026-07-01T12:00:00Z",
+        "stallInTransitHours": 72
+      },
+      "uniqueCandidates": 57,
+      "matchesByRule": {
+        "EXPLICIT_EXCEPTION": 34,
+        "OVERDUE": 33,
+        "STALLED": 30,
+        "CONTRADICTORY_TIMELINE": 5
+      },
+      "overlaps": {
+        "EXPLICIT_EXCEPTION+OVERDUE": 14,
+        "EXPLICIT_EXCEPTION+OVERDUE+STALLED": 12,
+        "OVERDUE+STALLED": 6,
+        "EXPLICIT_EXCEPTION+STALLED": 1
+      },
+      "suppressions": {
+        "STALLED": 14,
+        "OVERDUE": 4,
+        "DATA_QUALITY": 1
+      },
+      "stalledDetailSample": [
+        {
+          "shipmentId": "SHP-00125",
+          "carrier": "UPSN",
+          "latestPhase": "IN_TRANSIT",
+          "latestEventTime": "2026-06-28T23:00:00.000Z",
+          "latestProgressPhase": "OUT_FOR_DELIVERY",
+          "latestProgressTime": "2026-06-28T19:00:00.000Z",
+          "elapsedHours": 65,
+          "threshold": {
+            "name": "outForDeliveryHours",
+            "value": 24,
+            "units": "hours"
+          },
+          "openException": null,
+          "commitment": null,
+          "matchedRules": [
+            "STALLED"
+          ]
+        },
+        {
+          "shipmentId": "SHP-00032",
+          "carrier": "FXFE",
+          "latestPhase": "IN_TRANSIT",
+          "latestEventTime": "2026-06-29T10:00:00.000Z",
+          "latestProgressPhase": "OUT_FOR_DELIVERY",
+          "latestProgressTime": "2026-06-29T07:00:00.000Z",
+          "elapsedHours": 53,
+          "threshold": {
+            "name": "outForDeliveryHours",
+            "value": 24,
+            "units": "hours"
+          },
+          "openException": null,
+          "commitment": "2026-07-02",
+          "matchedRules": [
+            "STALLED"
+          ]
+        },
+        {
+          "shipmentId": "SHP-00003",
+          "carrier": "ESTE",
+          "latestPhase": "IN_TRANSIT",
+          "latestEventTime": "2026-06-29T09:00:00.000Z",
+          "latestProgressPhase": "OUT_FOR_DELIVERY",
+          "latestProgressTime": "2026-06-29T01:00:00.000Z",
+          "elapsedHours": 59,
+          "threshold": {
+            "name": "outForDeliveryHours",
+            "value": 24,
+            "units": "hours"
+          },
+          "openException": "WEATHER_DELAY",
+          "commitment": "2026-06-24",
+          "matchedRules": [
+            "EXPLICIT_EXCEPTION",
+            "OVERDUE",
+            "STALLED"
+          ]
+        },
+        {
+          "shipmentId": "SHP-00099",
+          "carrier": "ESTE",
+          "latestPhase": "OUT_FOR_DELIVERY",
+          "latestEventTime": "2026-06-29T02:00:00.000Z",
+          "latestProgressPhase": "OUT_FOR_DELIVERY",
+          "latestProgressTime": "2026-06-29T02:00:00.000Z",
+          "elapsedHours": 58,
+          "threshold": {
+            "name": "outForDeliveryHours",
+            "value": 24,
+            "units": "hours"
+          },
+          "openException": null,
+          "commitment": "2026-06-25",
+          "matchedRules": [
+            "OVERDUE",
+            "STALLED"
+          ]
+        },
+        {
+          "shipmentId": "SHP-00005",
+          "carrier": "ESTE",
+          "latestPhase": "OUT_FOR_DELIVERY",
+          "latestEventTime": "2026-06-28T11:00:00.000Z",
+          "latestProgressPhase": "IN_TRANSIT",
+          "latestProgressTime": "2026-06-28T06:00:00.000Z",
+          "elapsedHours": 78,
+          "threshold": {
+            "name": "inTransitHours",
+            "value": 72,
+            "units": "hours"
+          },
+          "openException": "MISSED_APPOINTMENT",
+          "commitment": "2026-06-28",
+          "matchedRules": [
+            "EXPLICIT_EXCEPTION",
+            "OVERDUE",
+            "STALLED"
+          ]
+        },
+        {
+          "shipmentId": "SHP-00029",
+          "carrier": "FXFE",
+          "latestPhase": "IN_TRANSIT",
+          "latestEventTime": "2026-06-22T12:00:00.000Z",
+          "latestProgressPhase": "OUT_FOR_DELIVERY",
+          "latestProgressTime": "2026-06-22T05:00:00.000Z",
+          "elapsedHours": 223,
+          "threshold": {
+            "name": "outForDeliveryHours",
+            "value": 24,
+            "units": "hours"
+          },
+          "openException": null,
+          "commitment": "2026-06-30",
+          "matchedRules": [
+            "STALLED"
+          ]
+        },
+        {
+          "shipmentId": "SHP-00055",
+          "carrier": "UPSN",
+          "latestPhase": "UNKNOWN",
+          "latestEventTime": "2026-06-28T05:00:00.000Z",
+          "latestProgressPhase": "AT_FACILITY",
+          "latestProgressTime": "2026-06-28T00:00:00.000Z",
+          "elapsedHours": 84,
+          "threshold": {
+            "name": "inTransitHours",
+            "value": 72,
+            "units": "hours"
+          },
+          "openException": "UNKNOWN_EXCEPTION",
+          "commitment": "2026-06-26",
+          "matchedRules": [
+            "EXPLICIT_EXCEPTION",
+            "OVERDUE",
+            "STALLED"
+          ]
+        },
+        {
+          "shipmentId": "SHP-00023",
+          "carrier": "ESTE",
+          "latestPhase": "IN_TRANSIT",
+          "latestEventTime": "2026-06-28T06:00:00.000Z",
+          "latestProgressPhase": "AT_FACILITY",
+          "latestProgressTime": "2026-06-28T00:00:00.000Z",
+          "elapsedHours": 84,
+          "threshold": {
+            "name": "inTransitHours",
+            "value": 72,
+            "units": "hours"
+          },
+          "openException": "MECHANICAL_DELAY",
+          "commitment": "2026-06-26",
+          "matchedRules": [
+            "EXPLICIT_EXCEPTION",
+            "OVERDUE",
+            "STALLED"
+          ]
+        },
+        {
+          "shipmentId": "SHP-00037",
+          "carrier": "UPSN",
+          "latestPhase": "UNKNOWN",
+          "latestEventTime": "2026-06-28T13:00:00.000Z",
+          "latestProgressPhase": "OUT_FOR_DELIVERY",
+          "latestProgressTime": "2026-06-28T10:00:00.000Z",
+          "elapsedHours": 74,
+          "threshold": {
+            "name": "outForDeliveryHours",
+            "value": 24,
+            "units": "hours"
+          },
+          "openException": "UNKNOWN_EXCEPTION",
+          "commitment": "2026-06-25",
+          "matchedRules": [
+            "EXPLICIT_EXCEPTION",
+            "OVERDUE",
+            "STALLED"
+          ]
+        },
+        {
+          "shipmentId": "SHP-00061",
+          "carrier": "ESTE",
+          "latestPhase": "AT_FACILITY",
+          "latestEventTime": "2026-06-28T20:00:00.000Z",
+          "latestProgressPhase": "OUT_FOR_DELIVERY",
+          "latestProgressTime": "2026-06-28T18:00:00.000Z",
+          "elapsedHours": 66,
+          "threshold": {
+            "name": "outForDeliveryHours",
+            "value": 24,
+            "units": "hours"
+          },
+          "openException": "CONSIGNEE_UNAVAILABLE",
+          "commitment": "2026-06-26",
+          "matchedRules": [
+            "EXPLICIT_EXCEPTION",
+            "OVERDUE",
+            "STALLED"
+          ]
+        }
+      ],
+      "stalledMatchCount": 30
+    },
+    {
+      "scenario": {
+        "label": "demo-asof-96h",
+        "asOf": "2026-07-01T12:00:00Z",
+        "stallInTransitHours": 96
+      },
+      "uniqueCandidates": 56,
+      "matchesByRule": {
+        "EXPLICIT_EXCEPTION": 34,
+        "OVERDUE": 33,
+        "STALLED": 20,
+        "CONTRADICTORY_TIMELINE": 5
+      },
+      "overlaps": {
+        "EXPLICIT_EXCEPTION+OVERDUE": 22,
+        "EXPLICIT_EXCEPTION+OVERDUE+STALLED": 4,
+        "OVERDUE+STALLED": 5,
+        "EXPLICIT_EXCEPTION+STALLED": 1
+      },
+      "suppressions": {
+        "STALLED": 14,
+        "OVERDUE": 4,
+        "DATA_QUALITY": 1
+      },
+      "stalledDetailSample": [
+        {
+          "shipmentId": "SHP-00125",
+          "carrier": "UPSN",
+          "latestPhase": "IN_TRANSIT",
+          "latestEventTime": "2026-06-28T23:00:00.000Z",
+          "latestProgressPhase": "OUT_FOR_DELIVERY",
+          "latestProgressTime": "2026-06-28T19:00:00.000Z",
+          "elapsedHours": 65,
+          "threshold": {
+            "name": "outForDeliveryHours",
+            "value": 24,
+            "units": "hours"
+          },
+          "openException": null,
+          "commitment": null,
+          "matchedRules": [
+            "STALLED"
+          ]
+        },
+        {
+          "shipmentId": "SHP-00032",
+          "carrier": "FXFE",
+          "latestPhase": "IN_TRANSIT",
+          "latestEventTime": "2026-06-29T10:00:00.000Z",
+          "latestProgressPhase": "OUT_FOR_DELIVERY",
+          "latestProgressTime": "2026-06-29T07:00:00.000Z",
+          "elapsedHours": 53,
+          "threshold": {
+            "name": "outForDeliveryHours",
+            "value": 24,
+            "units": "hours"
+          },
+          "openException": null,
+          "commitment": "2026-07-02",
+          "matchedRules": [
+            "STALLED"
+          ]
+        },
+        {
+          "shipmentId": "SHP-00003",
+          "carrier": "ESTE",
+          "latestPhase": "IN_TRANSIT",
+          "latestEventTime": "2026-06-29T09:00:00.000Z",
+          "latestProgressPhase": "OUT_FOR_DELIVERY",
+          "latestProgressTime": "2026-06-29T01:00:00.000Z",
+          "elapsedHours": 59,
+          "threshold": {
+            "name": "outForDeliveryHours",
+            "value": 24,
+            "units": "hours"
+          },
+          "openException": "WEATHER_DELAY",
+          "commitment": "2026-06-24",
+          "matchedRules": [
+            "EXPLICIT_EXCEPTION",
+            "OVERDUE",
+            "STALLED"
+          ]
+        },
+        {
+          "shipmentId": "SHP-00099",
+          "carrier": "ESTE",
+          "latestPhase": "OUT_FOR_DELIVERY",
+          "latestEventTime": "2026-06-29T02:00:00.000Z",
+          "latestProgressPhase": "OUT_FOR_DELIVERY",
+          "latestProgressTime": "2026-06-29T02:00:00.000Z",
+          "elapsedHours": 58,
+          "threshold": {
+            "name": "outForDeliveryHours",
+            "value": 24,
+            "units": "hours"
+          },
+          "openException": null,
+          "commitment": "2026-06-25",
+          "matchedRules": [
+            "OVERDUE",
+            "STALLED"
+          ]
+        },
+        {
+          "shipmentId": "SHP-00029",
+          "carrier": "FXFE",
+          "latestPhase": "IN_TRANSIT",
+          "latestEventTime": "2026-06-22T12:00:00.000Z",
+          "latestProgressPhase": "OUT_FOR_DELIVERY",
+          "latestProgressTime": "2026-06-22T05:00:00.000Z",
+          "elapsedHours": 223,
+          "threshold": {
+            "name": "outForDeliveryHours",
+            "value": 24,
+            "units": "hours"
+          },
+          "openException": null,
+          "commitment": "2026-06-30",
+          "matchedRules": [
+            "STALLED"
+          ]
+        },
+        {
+          "shipmentId": "SHP-00037",
+          "carrier": "UPSN",
+          "latestPhase": "UNKNOWN",
+          "latestEventTime": "2026-06-28T13:00:00.000Z",
+          "latestProgressPhase": "OUT_FOR_DELIVERY",
+          "latestProgressTime": "2026-06-28T10:00:00.000Z",
+          "elapsedHours": 74,
+          "threshold": {
+            "name": "outForDeliveryHours",
+            "value": 24,
+            "units": "hours"
+          },
+          "openException": "UNKNOWN_EXCEPTION",
+          "commitment": "2026-06-25",
+          "matchedRules": [
+            "EXPLICIT_EXCEPTION",
+            "OVERDUE",
+            "STALLED"
+          ]
+        },
+        {
+          "shipmentId": "SHP-00061",
+          "carrier": "ESTE",
+          "latestPhase": "AT_FACILITY",
+          "latestEventTime": "2026-06-28T20:00:00.000Z",
+          "latestProgressPhase": "OUT_FOR_DELIVERY",
+          "latestProgressTime": "2026-06-28T18:00:00.000Z",
+          "elapsedHours": 66,
+          "threshold": {
+            "name": "outForDeliveryHours",
+            "value": 24,
+            "units": "hours"
+          },
+          "openException": "CONSIGNEE_UNAVAILABLE",
+          "commitment": "2026-06-26",
+          "matchedRules": [
+            "EXPLICIT_EXCEPTION",
+            "OVERDUE",
+            "STALLED"
+          ]
+        },
+        {
+          "shipmentId": "SHP-00057",
+          "carrier": "UPSN",
+          "latestPhase": "OUT_FOR_DELIVERY",
+          "latestEventTime": "2026-06-28T22:00:00.000Z",
+          "latestProgressPhase": "OUT_FOR_DELIVERY",
+          "latestProgressTime": "2026-06-28T22:00:00.000Z",
+          "elapsedHours": 62,
+          "threshold": {
+            "name": "outForDeliveryHours",
+            "value": 24,
+            "units": "hours"
+          },
+          "openException": null,
+          "commitment": "2026-07-01",
+          "matchedRules": [
+            "STALLED"
+          ]
+        },
+        {
+          "shipmentId": "SHP-00122",
+          "carrier": "UPSN",
+          "latestPhase": "OUT_FOR_DELIVERY",
+          "latestEventTime": "2026-06-29T04:00:00.000Z",
+          "latestProgressPhase": "OUT_FOR_DELIVERY",
+          "latestProgressTime": "2026-06-29T04:00:00.000Z",
+          "elapsedHours": 56,
+          "threshold": {
+            "name": "outForDeliveryHours",
+            "value": 24,
+            "units": "hours"
+          },
+          "openException": null,
+          "commitment": "2026-07-02",
+          "matchedRules": [
+            "STALLED"
+          ]
+        },
+        {
+          "shipmentId": "SHP-00044",
+          "carrier": "ESTE",
+          "latestPhase": "OUT_FOR_DELIVERY",
+          "latestEventTime": "2026-06-28T21:00:00.000Z",
+          "latestProgressPhase": "OUT_FOR_DELIVERY",
+          "latestProgressTime": "2026-06-28T21:00:00.000Z",
+          "elapsedHours": 63,
+          "threshold": {
+            "name": "outForDeliveryHours",
+            "value": 24,
+            "units": "hours"
+          },
+          "openException": null,
+          "commitment": "2026-06-24",
+          "matchedRules": [
+            "OVERDUE",
+            "STALLED"
+          ]
+        }
+      ],
+      "stalledMatchCount": 20
+    },
+    {
+      "scenario": {
+        "label": "system-clock-48h",
+        "asOf": "2026-07-22T21:28:15.110Z",
+        "stallInTransitHours": 48
+      },
+      "uniqueCandidates": 82,
+      "matchesByRule": {
+        "EXPLICIT_EXCEPTION": 34,
+        "OVERDUE": 64,
+        "STALLED": 54,
+        "CONTRADICTORY_TIMELINE": 5
+      },
+      "overlaps": {
+        "EXPLICIT_EXCEPTION+OVERDUE+STALLED": 18,
+        "OVERDUE+STALLED": 29,
+        "EXPLICIT_EXCEPTION+OVERDUE": 8,
+        "EXPLICIT_EXCEPTION+STALLED": 2
+      },
+      "suppressions": {
+        "STALLED": 14,
+        "OVERDUE": 5,
+        "DATA_QUALITY": 1
+      },
+      "stalledDetailSample": [
+        {
+          "shipmentId": "SHP-00042",
+          "carrier": "UPSN",
+          "latestPhase": "IN_TRANSIT",
+          "latestEventTime": "2026-06-29T09:00:00.000Z",
+          "latestProgressPhase": "AT_FACILITY",
+          "latestProgressTime": "2026-06-29T00:00:00.000Z",
+          "elapsedHours": 573.47,
+          "threshold": {
+            "name": "inTransitHours",
+            "value": 48,
+            "units": "hours"
+          },
+          "openException": "UNKNOWN_EXCEPTION",
+          "commitment": "2026-06-25",
+          "matchedRules": [
+            "EXPLICIT_EXCEPTION",
+            "OVERDUE",
+            "STALLED"
+          ]
+        },
+        {
+          "shipmentId": "SHP-00125",
+          "carrier": "UPSN",
+          "latestPhase": "IN_TRANSIT",
+          "latestEventTime": "2026-06-28T23:00:00.000Z",
+          "latestProgressPhase": "OUT_FOR_DELIVERY",
+          "latestProgressTime": "2026-06-28T19:00:00.000Z",
+          "elapsedHours": 578.47,
+          "threshold": {
+            "name": "outForDeliveryHours",
+            "value": 24,
+            "units": "hours"
+          },
+          "openException": null,
+          "commitment": null,
+          "matchedRules": [
+            "STALLED"
+          ]
+        },
+        {
+          "shipmentId": "SHP-00032",
+          "carrier": "FXFE",
+          "latestPhase": "IN_TRANSIT",
+          "latestEventTime": "2026-06-29T10:00:00.000Z",
+          "latestProgressPhase": "OUT_FOR_DELIVERY",
+          "latestProgressTime": "2026-06-29T07:00:00.000Z",
+          "elapsedHours": 566.47,
+          "threshold": {
+            "name": "outForDeliveryHours",
+            "value": 24,
+            "units": "hours"
+          },
+          "openException": null,
+          "commitment": "2026-07-02",
+          "matchedRules": [
+            "OVERDUE",
+            "STALLED"
+          ]
+        },
+        {
+          "shipmentId": "SHP-00003",
+          "carrier": "ESTE",
+          "latestPhase": "IN_TRANSIT",
+          "latestEventTime": "2026-06-29T09:00:00.000Z",
+          "latestProgressPhase": "OUT_FOR_DELIVERY",
+          "latestProgressTime": "2026-06-29T01:00:00.000Z",
+          "elapsedHours": 572.47,
+          "threshold": {
+            "name": "outForDeliveryHours",
+            "value": 24,
+            "units": "hours"
+          },
+          "openException": "WEATHER_DELAY",
+          "commitment": "2026-06-24",
+          "matchedRules": [
+            "EXPLICIT_EXCEPTION",
+            "OVERDUE",
+            "STALLED"
+          ]
+        },
+        {
+          "shipmentId": "SHP-00099",
+          "carrier": "ESTE",
+          "latestPhase": "OUT_FOR_DELIVERY",
+          "latestEventTime": "2026-06-29T02:00:00.000Z",
+          "latestProgressPhase": "OUT_FOR_DELIVERY",
+          "latestProgressTime": "2026-06-29T02:00:00.000Z",
+          "elapsedHours": 571.47,
+          "threshold": {
+            "name": "outForDeliveryHours",
+            "value": 24,
+            "units": "hours"
+          },
+          "openException": null,
+          "commitment": "2026-06-25",
+          "matchedRules": [
+            "OVERDUE",
+            "STALLED"
+          ]
+        },
+        {
+          "shipmentId": "SHP-00070",
+          "carrier": "UPSN",
+          "latestPhase": "IN_TRANSIT",
+          "latestEventTime": "2026-06-29T01:00:00.000Z",
+          "latestProgressPhase": "IN_TRANSIT",
+          "latestProgressTime": "2026-06-28T19:00:00.000Z",
+          "elapsedHours": 578.47,
+          "threshold": {
+            "name": "inTransitHours",
+            "value": 48,
+            "units": "hours"
+          },
+          "openException": null,
+          "commitment": "2026-07-02",
+          "matchedRules": [
+            "OVERDUE",
+            "STALLED"
+          ]
+        },
+        {
+          "shipmentId": "SHP-00005",
+          "carrier": "ESTE",
+          "latestPhase": "OUT_FOR_DELIVERY",
+          "latestEventTime": "2026-06-28T11:00:00.000Z",
+          "latestProgressPhase": "IN_TRANSIT",
+          "latestProgressTime": "2026-06-28T06:00:00.000Z",
+          "elapsedHours": 591.47,
+          "threshold": {
+            "name": "inTransitHours",
+            "value": 48,
+            "units": "hours"
+          },
+          "openException": "MISSED_APPOINTMENT",
+          "commitment": "2026-06-28",
+          "matchedRules": [
+            "EXPLICIT_EXCEPTION",
+            "OVERDUE",
+            "STALLED"
+          ]
+        },
+        {
+          "shipmentId": "SHP-00029",
+          "carrier": "FXFE",
+          "latestPhase": "IN_TRANSIT",
+          "latestEventTime": "2026-06-22T12:00:00.000Z",
+          "latestProgressPhase": "OUT_FOR_DELIVERY",
+          "latestProgressTime": "2026-06-22T05:00:00.000Z",
+          "elapsedHours": 736.47,
+          "threshold": {
+            "name": "outForDeliveryHours",
+            "value": 24,
+            "units": "hours"
+          },
+          "openException": null,
+          "commitment": "2026-06-30",
+          "matchedRules": [
+            "OVERDUE",
+            "STALLED"
+          ]
+        },
+        {
+          "shipmentId": "SHP-00110",
+          "carrier": "ESTE",
+          "latestPhase": "IN_TRANSIT",
+          "latestEventTime": "2026-06-29T09:00:00.000Z",
+          "latestProgressPhase": "IN_TRANSIT",
+          "latestProgressTime": "2026-06-29T03:00:00.000Z",
+          "elapsedHours": 570.47,
+          "threshold": {
+            "name": "inTransitHours",
+            "value": 48,
+            "units": "hours"
+          },
+          "openException": "WEATHER_DELAY",
+          "commitment": "2026-06-28",
+          "matchedRules": [
+            "EXPLICIT_EXCEPTION",
+            "OVERDUE",
+            "STALLED"
+          ]
+        },
+        {
+          "shipmentId": "SHP-00078",
+          "carrier": "ESTE",
+          "latestPhase": "IN_TRANSIT",
+          "latestEventTime": "2026-06-29T02:00:00.000Z",
+          "latestProgressPhase": "IN_TRANSIT",
+          "latestProgressTime": "2026-06-29T02:00:00.000Z",
+          "elapsedHours": 571.47,
+          "threshold": {
+            "name": "inTransitHours",
+            "value": 48,
+            "units": "hours"
+          },
+          "openException": null,
+          "commitment": null,
+          "matchedRules": [
+            "STALLED"
+          ]
+        }
+      ],
+      "stalledMatchCount": 54
+    },
+    {
+      "scenario": {
+        "label": "system-clock-72h",
+        "asOf": "2026-07-22T21:28:15.110Z",
+        "stallInTransitHours": 72
+      },
+      "uniqueCandidates": 82,
+      "matchesByRule": {
+        "EXPLICIT_EXCEPTION": 34,
+        "OVERDUE": 64,
+        "STALLED": 54,
+        "CONTRADICTORY_TIMELINE": 5
+      },
+      "overlaps": {
+        "EXPLICIT_EXCEPTION+OVERDUE+STALLED": 18,
+        "OVERDUE+STALLED": 29,
+        "EXPLICIT_EXCEPTION+OVERDUE": 8,
+        "EXPLICIT_EXCEPTION+STALLED": 2
+      },
+      "suppressions": {
+        "STALLED": 14,
+        "OVERDUE": 5,
+        "DATA_QUALITY": 1
+      },
+      "stalledDetailSample": [
+        {
+          "shipmentId": "SHP-00042",
+          "carrier": "UPSN",
+          "latestPhase": "IN_TRANSIT",
+          "latestEventTime": "2026-06-29T09:00:00.000Z",
+          "latestProgressPhase": "AT_FACILITY",
+          "latestProgressTime": "2026-06-29T00:00:00.000Z",
+          "elapsedHours": 573.47,
+          "threshold": {
+            "name": "inTransitHours",
+            "value": 72,
+            "units": "hours"
+          },
+          "openException": "UNKNOWN_EXCEPTION",
+          "commitment": "2026-06-25",
+          "matchedRules": [
+            "EXPLICIT_EXCEPTION",
+            "OVERDUE",
+            "STALLED"
+          ]
+        },
+        {
+          "shipmentId": "SHP-00125",
+          "carrier": "UPSN",
+          "latestPhase": "IN_TRANSIT",
+          "latestEventTime": "2026-06-28T23:00:00.000Z",
+          "latestProgressPhase": "OUT_FOR_DELIVERY",
+          "latestProgressTime": "2026-06-28T19:00:00.000Z",
+          "elapsedHours": 578.47,
+          "threshold": {
+            "name": "outForDeliveryHours",
+            "value": 24,
+            "units": "hours"
+          },
+          "openException": null,
+          "commitment": null,
+          "matchedRules": [
+            "STALLED"
+          ]
+        },
+        {
+          "shipmentId": "SHP-00032",
+          "carrier": "FXFE",
+          "latestPhase": "IN_TRANSIT",
+          "latestEventTime": "2026-06-29T10:00:00.000Z",
+          "latestProgressPhase": "OUT_FOR_DELIVERY",
+          "latestProgressTime": "2026-06-29T07:00:00.000Z",
+          "elapsedHours": 566.47,
+          "threshold": {
+            "name": "outForDeliveryHours",
+            "value": 24,
+            "units": "hours"
+          },
+          "openException": null,
+          "commitment": "2026-07-02",
+          "matchedRules": [
+            "OVERDUE",
+            "STALLED"
+          ]
+        },
+        {
+          "shipmentId": "SHP-00003",
+          "carrier": "ESTE",
+          "latestPhase": "IN_TRANSIT",
+          "latestEventTime": "2026-06-29T09:00:00.000Z",
+          "latestProgressPhase": "OUT_FOR_DELIVERY",
+          "latestProgressTime": "2026-06-29T01:00:00.000Z",
+          "elapsedHours": 572.47,
+          "threshold": {
+            "name": "outForDeliveryHours",
+            "value": 24,
+            "units": "hours"
+          },
+          "openException": "WEATHER_DELAY",
+          "commitment": "2026-06-24",
+          "matchedRules": [
+            "EXPLICIT_EXCEPTION",
+            "OVERDUE",
+            "STALLED"
+          ]
+        },
+        {
+          "shipmentId": "SHP-00099",
+          "carrier": "ESTE",
+          "latestPhase": "OUT_FOR_DELIVERY",
+          "latestEventTime": "2026-06-29T02:00:00.000Z",
+          "latestProgressPhase": "OUT_FOR_DELIVERY",
+          "latestProgressTime": "2026-06-29T02:00:00.000Z",
+          "elapsedHours": 571.47,
+          "threshold": {
+            "name": "outForDeliveryHours",
+            "value": 24,
+            "units": "hours"
+          },
+          "openException": null,
+          "commitment": "2026-06-25",
+          "matchedRules": [
+            "OVERDUE",
+            "STALLED"
+          ]
+        },
+        {
+          "shipmentId": "SHP-00070",
+          "carrier": "UPSN",
+          "latestPhase": "IN_TRANSIT",
+          "latestEventTime": "2026-06-29T01:00:00.000Z",
+          "latestProgressPhase": "IN_TRANSIT",
+          "latestProgressTime": "2026-06-28T19:00:00.000Z",
+          "elapsedHours": 578.47,
+          "threshold": {
+            "name": "inTransitHours",
+            "value": 72,
+            "units": "hours"
+          },
+          "openException": null,
+          "commitment": "2026-07-02",
+          "matchedRules": [
+            "OVERDUE",
+            "STALLED"
+          ]
+        },
+        {
+          "shipmentId": "SHP-00005",
+          "carrier": "ESTE",
+          "latestPhase": "OUT_FOR_DELIVERY",
+          "latestEventTime": "2026-06-28T11:00:00.000Z",
+          "latestProgressPhase": "IN_TRANSIT",
+          "latestProgressTime": "2026-06-28T06:00:00.000Z",
+          "elapsedHours": 591.47,
+          "threshold": {
+            "name": "inTransitHours",
+            "value": 72,
+            "units": "hours"
+          },
+          "openException": "MISSED_APPOINTMENT",
+          "commitment": "2026-06-28",
+          "matchedRules": [
+            "EXPLICIT_EXCEPTION",
+            "OVERDUE",
+            "STALLED"
+          ]
+        },
+        {
+          "shipmentId": "SHP-00029",
+          "carrier": "FXFE",
+          "latestPhase": "IN_TRANSIT",
+          "latestEventTime": "2026-06-22T12:00:00.000Z",
+          "latestProgressPhase": "OUT_FOR_DELIVERY",
+          "latestProgressTime": "2026-06-22T05:00:00.000Z",
+          "elapsedHours": 736.47,
+          "threshold": {
+            "name": "outForDeliveryHours",
+            "value": 24,
+            "units": "hours"
+          },
+          "openException": null,
+          "commitment": "2026-06-30",
+          "matchedRules": [
+            "OVERDUE",
+            "STALLED"
+          ]
+        },
+        {
+          "shipmentId": "SHP-00110",
+          "carrier": "ESTE",
+          "latestPhase": "IN_TRANSIT",
+          "latestEventTime": "2026-06-29T09:00:00.000Z",
+          "latestProgressPhase": "IN_TRANSIT",
+          "latestProgressTime": "2026-06-29T03:00:00.000Z",
+          "elapsedHours": 570.47,
+          "threshold": {
+            "name": "inTransitHours",
+            "value": 72,
+            "units": "hours"
+          },
+          "openException": "WEATHER_DELAY",
+          "commitment": "2026-06-28",
+          "matchedRules": [
+            "EXPLICIT_EXCEPTION",
+            "OVERDUE",
+            "STALLED"
+          ]
+        },
+        {
+          "shipmentId": "SHP-00078",
+          "carrier": "ESTE",
+          "latestPhase": "IN_TRANSIT",
+          "latestEventTime": "2026-06-29T02:00:00.000Z",
+          "latestProgressPhase": "IN_TRANSIT",
+          "latestProgressTime": "2026-06-29T02:00:00.000Z",
+          "elapsedHours": 571.47,
+          "threshold": {
+            "name": "inTransitHours",
+            "value": 72,
+            "units": "hours"
+          },
+          "openException": null,
+          "commitment": null,
+          "matchedRules": [
+            "STALLED"
+          ]
+        }
+      ],
+      "stalledMatchCount": 54
+    },
+    {
+      "scenario": {
+        "label": "system-clock-96h",
+        "asOf": "2026-07-22T21:28:15.110Z",
+        "stallInTransitHours": 96
+      },
+      "uniqueCandidates": 82,
+      "matchesByRule": {
+        "EXPLICIT_EXCEPTION": 34,
+        "OVERDUE": 64,
+        "STALLED": 54,
+        "CONTRADICTORY_TIMELINE": 5
+      },
+      "overlaps": {
+        "EXPLICIT_EXCEPTION+OVERDUE+STALLED": 18,
+        "OVERDUE+STALLED": 29,
+        "EXPLICIT_EXCEPTION+OVERDUE": 8,
+        "EXPLICIT_EXCEPTION+STALLED": 2
+      },
+      "suppressions": {
+        "STALLED": 14,
+        "OVERDUE": 5,
+        "DATA_QUALITY": 1
+      },
+      "stalledDetailSample": [
+        {
+          "shipmentId": "SHP-00042",
+          "carrier": "UPSN",
+          "latestPhase": "IN_TRANSIT",
+          "latestEventTime": "2026-06-29T09:00:00.000Z",
+          "latestProgressPhase": "AT_FACILITY",
+          "latestProgressTime": "2026-06-29T00:00:00.000Z",
+          "elapsedHours": 573.47,
+          "threshold": {
+            "name": "inTransitHours",
+            "value": 96,
+            "units": "hours"
+          },
+          "openException": "UNKNOWN_EXCEPTION",
+          "commitment": "2026-06-25",
+          "matchedRules": [
+            "EXPLICIT_EXCEPTION",
+            "OVERDUE",
+            "STALLED"
+          ]
+        },
+        {
+          "shipmentId": "SHP-00125",
+          "carrier": "UPSN",
+          "latestPhase": "IN_TRANSIT",
+          "latestEventTime": "2026-06-28T23:00:00.000Z",
+          "latestProgressPhase": "OUT_FOR_DELIVERY",
+          "latestProgressTime": "2026-06-28T19:00:00.000Z",
+          "elapsedHours": 578.47,
+          "threshold": {
+            "name": "outForDeliveryHours",
+            "value": 24,
+            "units": "hours"
+          },
+          "openException": null,
+          "commitment": null,
+          "matchedRules": [
+            "STALLED"
+          ]
+        },
+        {
+          "shipmentId": "SHP-00032",
+          "carrier": "FXFE",
+          "latestPhase": "IN_TRANSIT",
+          "latestEventTime": "2026-06-29T10:00:00.000Z",
+          "latestProgressPhase": "OUT_FOR_DELIVERY",
+          "latestProgressTime": "2026-06-29T07:00:00.000Z",
+          "elapsedHours": 566.47,
+          "threshold": {
+            "name": "outForDeliveryHours",
+            "value": 24,
+            "units": "hours"
+          },
+          "openException": null,
+          "commitment": "2026-07-02",
+          "matchedRules": [
+            "OVERDUE",
+            "STALLED"
+          ]
+        },
+        {
+          "shipmentId": "SHP-00003",
+          "carrier": "ESTE",
+          "latestPhase": "IN_TRANSIT",
+          "latestEventTime": "2026-06-29T09:00:00.000Z",
+          "latestProgressPhase": "OUT_FOR_DELIVERY",
+          "latestProgressTime": "2026-06-29T01:00:00.000Z",
+          "elapsedHours": 572.47,
+          "threshold": {
+            "name": "outForDeliveryHours",
+            "value": 24,
+            "units": "hours"
+          },
+          "openException": "WEATHER_DELAY",
+          "commitment": "2026-06-24",
+          "matchedRules": [
+            "EXPLICIT_EXCEPTION",
+            "OVERDUE",
+            "STALLED"
+          ]
+        },
+        {
+          "shipmentId": "SHP-00099",
+          "carrier": "ESTE",
+          "latestPhase": "OUT_FOR_DELIVERY",
+          "latestEventTime": "2026-06-29T02:00:00.000Z",
+          "latestProgressPhase": "OUT_FOR_DELIVERY",
+          "latestProgressTime": "2026-06-29T02:00:00.000Z",
+          "elapsedHours": 571.47,
+          "threshold": {
+            "name": "outForDeliveryHours",
+            "value": 24,
+            "units": "hours"
+          },
+          "openException": null,
+          "commitment": "2026-06-25",
+          "matchedRules": [
+            "OVERDUE",
+            "STALLED"
+          ]
+        },
+        {
+          "shipmentId": "SHP-00070",
+          "carrier": "UPSN",
+          "latestPhase": "IN_TRANSIT",
+          "latestEventTime": "2026-06-29T01:00:00.000Z",
+          "latestProgressPhase": "IN_TRANSIT",
+          "latestProgressTime": "2026-06-28T19:00:00.000Z",
+          "elapsedHours": 578.47,
+          "threshold": {
+            "name": "inTransitHours",
+            "value": 96,
+            "units": "hours"
+          },
+          "openException": null,
+          "commitment": "2026-07-02",
+          "matchedRules": [
+            "OVERDUE",
+            "STALLED"
+          ]
+        },
+        {
+          "shipmentId": "SHP-00005",
+          "carrier": "ESTE",
+          "latestPhase": "OUT_FOR_DELIVERY",
+          "latestEventTime": "2026-06-28T11:00:00.000Z",
+          "latestProgressPhase": "IN_TRANSIT",
+          "latestProgressTime": "2026-06-28T06:00:00.000Z",
+          "elapsedHours": 591.47,
+          "threshold": {
+            "name": "inTransitHours",
+            "value": 96,
+            "units": "hours"
+          },
+          "openException": "MISSED_APPOINTMENT",
+          "commitment": "2026-06-28",
+          "matchedRules": [
+            "EXPLICIT_EXCEPTION",
+            "OVERDUE",
+            "STALLED"
+          ]
+        },
+        {
+          "shipmentId": "SHP-00029",
+          "carrier": "FXFE",
+          "latestPhase": "IN_TRANSIT",
+          "latestEventTime": "2026-06-22T12:00:00.000Z",
+          "latestProgressPhase": "OUT_FOR_DELIVERY",
+          "latestProgressTime": "2026-06-22T05:00:00.000Z",
+          "elapsedHours": 736.47,
+          "threshold": {
+            "name": "outForDeliveryHours",
+            "value": 24,
+            "units": "hours"
+          },
+          "openException": null,
+          "commitment": "2026-06-30",
+          "matchedRules": [
+            "OVERDUE",
+            "STALLED"
+          ]
+        },
+        {
+          "shipmentId": "SHP-00110",
+          "carrier": "ESTE",
+          "latestPhase": "IN_TRANSIT",
+          "latestEventTime": "2026-06-29T09:00:00.000Z",
+          "latestProgressPhase": "IN_TRANSIT",
+          "latestProgressTime": "2026-06-29T03:00:00.000Z",
+          "elapsedHours": 570.47,
+          "threshold": {
+            "name": "inTransitHours",
+            "value": 96,
+            "units": "hours"
+          },
+          "openException": "WEATHER_DELAY",
+          "commitment": "2026-06-28",
+          "matchedRules": [
+            "EXPLICIT_EXCEPTION",
+            "OVERDUE",
+            "STALLED"
+          ]
+        },
+        {
+          "shipmentId": "SHP-00078",
+          "carrier": "ESTE",
+          "latestPhase": "IN_TRANSIT",
+          "latestEventTime": "2026-06-29T02:00:00.000Z",
+          "latestProgressPhase": "IN_TRANSIT",
+          "latestProgressTime": "2026-06-29T02:00:00.000Z",
+          "elapsedHours": 571.47,
+          "threshold": {
+            "name": "inTransitHours",
+            "value": 96,
+            "units": "hours"
+          },
+          "openException": null,
+          "commitment": null,
+          "matchedRules": [
+            "STALLED"
+          ]
+        }
+      ],
+      "stalledMatchCount": 54
+    }
+  ]
+}

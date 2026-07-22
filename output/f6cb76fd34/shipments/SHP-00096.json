@@ -1,0 +1,120 @@
+{
+  "shipmentId": "SHP-00096",
+  "timeline": {
+    "shipmentId": "SHP-00096",
+    "carrier": "ESTE",
+    "events": [
+      {
+        "kind": "VALID",
+        "eventId": "5aaf87a860578010",
+        "shipmentId": "SHP-00096",
+        "carrier": "ESTE",
+        "canonicalStatus": "IN_TRANSIT",
+        "phase": "IN_TRANSIT",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "IN TRANSIT",
+        "timestamp": "2026-06-22T17:00:00.000Z",
+        "location": {
+          "city": "Tampa",
+          "state": "FL"
+        },
+        "commitment": {
+          "source": "APPT",
+          "raw": "2026-06-30",
+          "resolvedAt": "2026-07-01T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 63,
+        "rawEvent": {
+          "pro_number": "SHP-00096",
+          "scac": "ESTE",
+          "status": "IN TRANSIT",
+          "datetime": "06/22/2026 12:00",
+          "terminal": "Tampa, FL",
+          "appt": "2026-06-30",
+          "weight": 1121,
+          "pieces": 8
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      }
+    ],
+    "validEvents": [
+      {
+        "kind": "VALID",
+        "eventId": "5aaf87a860578010",
+        "shipmentId": "SHP-00096",
+        "carrier": "ESTE",
+        "canonicalStatus": "IN_TRANSIT",
+        "phase": "IN_TRANSIT",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "IN TRANSIT",
+        "timestamp": "2026-06-22T17:00:00.000Z",
+        "location": {
+          "city": "Tampa",
+          "state": "FL"
+        },
+        "commitment": {
+          "source": "APPT",
+          "raw": "2026-06-30",
+          "resolvedAt": "2026-07-01T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 63,
+        "rawEvent": {
+          "pro_number": "SHP-00096",
+          "scac": "ESTE",
+          "status": "IN TRANSIT",
+          "datetime": "06/22/2026 12:00",
+          "terminal": "Tampa, FL",
+          "appt": "2026-06-30",
+          "weight": 1121,
+          "pieces": 8
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      }
+    ],
+    "unparseableEvents": []
+  },
+  "enrichment": {
+    "kind": "UNTRUSTED",
+    "reason": "Schema validation failed: [{\"path\":\"currentStatus\",\"message\":\"Expected string, received number\",\"code\":\"invalid_type\"},{\"path\":\"scanHistory\",\"message\":\"Expected array, received string\",\"code\":\"invalid_type\"}]",
+    "attempts": [
+      {
+        "status": 504,
+        "latency": 0,
+        "timestamp": "2026-07-22T21:59:20.248Z"
+      },
+      {
+        "status": 500,
+        "latency": 0,
+        "timestamp": "2026-07-22T21:59:20.248Z"
+      },
+      {
+        "status": 200,
+        "latency": 0,
+        "timestamp": "2026-07-22T21:59:20.248Z"
+      }
+    ]
+  },
+  "trust": {
+    "kind": "UNTRUSTED",
+    "reason": "Schema validation failed: [{\"path\":\"currentStatus\",\"message\":\"Expected string, received number\",\"code\":\"invalid_type\"},{\"path\":\"scanHistory\",\"message\":\"Expected array, received string\",\"code\":\"invalid_type\"}]",
+    "warnings": []
+  },
+  "classification": {
+    "category": "OTHER",
+    "severity": "MEDIUM",
+    "recommendedAction": "MANUAL_REVIEW",
+    "shouldEscalateToCarrier": true,
+    "rationale": "Skipping Gemini classification due to untrusted enrichment: Schema validation failed: [{\"path\":\"currentStatus\",\"message\":\"Expected string, received number\",\"code\":\"invalid_type\"},{\"path\":\"scanHistory\",\"message\":\"Expected array, received string\",\"code\":\"invalid_type\"}]",
+    "evidenceEventIds": [
+      "5aaf87a860578010"
+    ],
+    "confidence": 1
+  },
+  "finalDisposition": "HUMAN_REVIEW"
+}

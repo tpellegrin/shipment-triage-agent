@@ -1,0 +1,154 @@
+{
+  "shipmentId": "SHP-00033",
+  "timeline": {
+    "shipmentId": "SHP-00033",
+    "carrier": "UPSN",
+    "events": [
+      {
+        "kind": "VALID",
+        "eventId": "307907b2ac1154c4",
+        "shipmentId": "SHP-00033",
+        "carrier": "UPSN",
+        "canonicalStatus": "EXCEPTION",
+        "phase": "OUT_FOR_DELIVERY",
+        "operationalCondition": "DELIVERY_EXCEPTION",
+        "rawStatus": "Delivery Exception",
+        "rawReason": "Delivery Exception",
+        "timestamp": "2026-06-28T00:00:00.000Z",
+        "location": {
+          "city": "Phoenix",
+          "state": "AZ"
+        },
+        "commitment": {
+          "source": "PROMISED",
+          "raw": "2026-06-25",
+          "resolvedAt": "2026-06-26T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 197,
+        "rawEvent": {
+          "shipmentId": "SHP-00033",
+          "scac": "UPSN",
+          "statusCode": "DE",
+          "statusText": "Delivery Exception",
+          "ts": "2026-06-28T00:00:00Z",
+          "city": "Phoenix",
+          "state": "AZ",
+          "promisedDeliveryDate": "2026-06-25"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": false
+      }
+    ],
+    "validEvents": [
+      {
+        "kind": "VALID",
+        "eventId": "307907b2ac1154c4",
+        "shipmentId": "SHP-00033",
+        "carrier": "UPSN",
+        "canonicalStatus": "EXCEPTION",
+        "phase": "OUT_FOR_DELIVERY",
+        "operationalCondition": "DELIVERY_EXCEPTION",
+        "rawStatus": "Delivery Exception",
+        "rawReason": "Delivery Exception",
+        "timestamp": "2026-06-28T00:00:00.000Z",
+        "location": {
+          "city": "Phoenix",
+          "state": "AZ"
+        },
+        "commitment": {
+          "source": "PROMISED",
+          "raw": "2026-06-25",
+          "resolvedAt": "2026-06-26T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 197,
+        "rawEvent": {
+          "shipmentId": "SHP-00033",
+          "scac": "UPSN",
+          "statusCode": "DE",
+          "statusText": "Delivery Exception",
+          "ts": "2026-06-28T00:00:00Z",
+          "city": "Phoenix",
+          "state": "AZ",
+          "promisedDeliveryDate": "2026-06-25"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": false
+      }
+    ],
+    "unparseableEvents": []
+  },
+  "enrichment": {
+    "kind": "TRUSTED",
+    "data": {
+      "shipmentId": "SHP-00033",
+      "scac": "UPSN",
+      "currentStatus": "DELAYED",
+      "statusReason": "MECHANICAL",
+      "lastEventTime": "2026-06-28T00:00:00Z",
+      "promisedDeliveryDate": "2026-06-25",
+      "origin": {
+        "city": "Chicago",
+        "state": "IL"
+      },
+      "destination": {
+        "city": "Phoenix",
+        "state": "AZ"
+      },
+      "referenceNumbers": {
+        "orderId": "ORD-578117",
+        "poNumber": "PO-96365",
+        "bolNumber": "BOL-3464093"
+      },
+      "pieces": 6,
+      "weightLbs": 745,
+      "scanHistory": [
+        {
+          "time": "2026-06-27T12:00:00Z",
+          "status": "PICKED_UP",
+          "city": "Denver",
+          "state": "CO"
+        },
+        {
+          "time": "2026-06-27T22:00:00Z",
+          "status": "IN_TRANSIT",
+          "city": "Atlanta",
+          "state": "GA"
+        },
+        {
+          "time": "2026-06-28T00:00:00Z",
+          "status": "DELAYED",
+          "city": "Phoenix",
+          "state": "AZ"
+        }
+      ],
+      "exceptionNotes": "MECHANICAL reported by carrier"
+    },
+    "attempts": [
+      {
+        "status": 200,
+        "latency": 0,
+        "timestamp": "2026-07-22T21:59:20.248Z"
+      }
+    ]
+  },
+  "trust": {
+    "kind": "TRUSTED",
+    "warnings": []
+  },
+  "classification": {
+    "category": "DELIVERY_EXCEPTION",
+    "severity": "HIGH",
+    "recommendedAction": "VERIFY_WITH_CARRIER",
+    "shouldEscalateToCarrier": true,
+    "rationale": "Shipment is significantly overdue by over 640 hours past the promised delivery date of 2026-06-25. The carrier reported a mechanical issue in Phoenix, AZ on 2026-06-28, and no further updates have been provided since that time.",
+    "evidenceEventIds": [
+      "307907b2ac1154c4"
+    ],
+    "confidence": 0.95
+  },
+  "finalDisposition": "CARRIER_ESCALATION"
+}

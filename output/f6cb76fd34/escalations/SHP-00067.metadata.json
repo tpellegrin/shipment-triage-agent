@@ -1,0 +1,12 @@
+{
+  "shipmentId": "SHP-00067",
+  "runId": "f6cb76fd34",
+  "category": "DELIVERY_EXCEPTION",
+  "severity": "MEDIUM",
+  "action": "REQUEST_DELIVERY_REATTEMPT",
+  "ediStatus": "BE",
+  "evidenceIds": [
+    "df69746e59017f0a"
+  ],
+  "timestamp": "2026-07-22T22:01:46.176Z"
+}

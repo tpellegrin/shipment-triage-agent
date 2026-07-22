@@ -1,0 +1,273 @@
+{
+  "shipmentId": "SHP-00021",
+  "timeline": {
+    "shipmentId": "SHP-00021",
+    "carrier": "FXFE",
+    "events": [
+      {
+        "kind": "VALID",
+        "eventId": "d41cd359c39f728d",
+        "shipmentId": "SHP-00021",
+        "carrier": "FXFE",
+        "canonicalStatus": "IN_TRANSIT",
+        "phase": "IN_TRANSIT",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "In transit",
+        "timestamp": "2026-06-25T05:00:00.000Z",
+        "location": {
+          "city": "Dallas"
+        },
+        "commitment": {
+          "source": "SLA",
+          "raw": "2026-06-29",
+          "resolvedAt": "2026-06-30T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 145,
+        "rawEvent": {
+          "tracking_number": "SHP-00021",
+          "carrier": "FXFE",
+          "event": {
+            "code": 200,
+            "description": "In transit"
+          },
+          "event_time": 1782363600000,
+          "location": {
+            "city": "Dallas"
+          },
+          "sla_date": "2026-06-29"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      },
+      {
+        "kind": "VALID",
+        "eventId": "1799e2d4f2128a48",
+        "shipmentId": "SHP-00021",
+        "carrier": "FXFE",
+        "canonicalStatus": "IN_TRANSIT",
+        "phase": "IN_TRANSIT",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "In transit",
+        "timestamp": "2026-06-25T12:00:00.000Z",
+        "location": {
+          "city": "Chicago",
+          "state": "IL"
+        },
+        "commitment": {
+          "source": "SLA",
+          "raw": "2026-06-29",
+          "resolvedAt": "2026-06-30T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 56,
+        "rawEvent": {
+          "tracking_number": "SHP-00021",
+          "carrier": "FXFE",
+          "event": {
+            "code": 200,
+            "description": "In transit"
+          },
+          "event_time": 1782388800000,
+          "location": {
+            "city": "Chicago",
+            "region": "IL"
+          },
+          "sla_date": "2026-06-29"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      },
+      {
+        "kind": "VALID",
+        "eventId": "8535a85096c9c9a9",
+        "shipmentId": "SHP-00021",
+        "carrier": "FXFE",
+        "canonicalStatus": "IN_TRANSIT",
+        "phase": "IN_TRANSIT",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "In transit",
+        "timestamp": "2026-06-25T12:00:00.000Z",
+        "location": {
+          "city": "Chicago"
+        },
+        "commitment": {
+          "source": "SLA",
+          "raw": "2026-06-29",
+          "resolvedAt": "2026-06-30T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 72,
+        "rawEvent": {
+          "tracking_number": "SHP-00021",
+          "carrier": "FXFE",
+          "event": {
+            "code": 200,
+            "description": "In transit"
+          },
+          "event_time": 1782388800000,
+          "location": {
+            "city": "Chicago"
+          },
+          "sla_date": "2026-06-29"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": false
+      }
+    ],
+    "validEvents": [
+      {
+        "kind": "VALID",
+        "eventId": "d41cd359c39f728d",
+        "shipmentId": "SHP-00021",
+        "carrier": "FXFE",
+        "canonicalStatus": "IN_TRANSIT",
+        "phase": "IN_TRANSIT",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "In transit",
+        "timestamp": "2026-06-25T05:00:00.000Z",
+        "location": {
+          "city": "Dallas"
+        },
+        "commitment": {
+          "source": "SLA",
+          "raw": "2026-06-29",
+          "resolvedAt": "2026-06-30T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 145,
+        "rawEvent": {
+          "tracking_number": "SHP-00021",
+          "carrier": "FXFE",
+          "event": {
+            "code": 200,
+            "description": "In transit"
+          },
+          "event_time": 1782363600000,
+          "location": {
+            "city": "Dallas"
+          },
+          "sla_date": "2026-06-29"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      },
+      {
+        "kind": "VALID",
+        "eventId": "1799e2d4f2128a48",
+        "shipmentId": "SHP-00021",
+        "carrier": "FXFE",
+        "canonicalStatus": "IN_TRANSIT",
+        "phase": "IN_TRANSIT",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "In transit",
+        "timestamp": "2026-06-25T12:00:00.000Z",
+        "location": {
+          "city": "Chicago",
+          "state": "IL"
+        },
+        "commitment": {
+          "source": "SLA",
+          "raw": "2026-06-29",
+          "resolvedAt": "2026-06-30T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 56,
+        "rawEvent": {
+          "tracking_number": "SHP-00021",
+          "carrier": "FXFE",
+          "event": {
+            "code": 200,
+            "description": "In transit"
+          },
+          "event_time": 1782388800000,
+          "location": {
+            "city": "Chicago",
+            "region": "IL"
+          },
+          "sla_date": "2026-06-29"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      },
+      {
+        "kind": "VALID",
+        "eventId": "8535a85096c9c9a9",
+        "shipmentId": "SHP-00021",
+        "carrier": "FXFE",
+        "canonicalStatus": "IN_TRANSIT",
+        "phase": "IN_TRANSIT",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "In transit",
+        "timestamp": "2026-06-25T12:00:00.000Z",
+        "location": {
+          "city": "Chicago"
+        },
+        "commitment": {
+          "source": "SLA",
+          "raw": "2026-06-29",
+          "resolvedAt": "2026-06-30T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 72,
+        "rawEvent": {
+          "tracking_number": "SHP-00021",
+          "carrier": "FXFE",
+          "event": {
+            "code": 200,
+            "description": "In transit"
+          },
+          "event_time": 1782388800000,
+          "location": {
+            "city": "Chicago"
+          },
+          "sla_date": "2026-06-29"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": false
+      }
+    ],
+    "unparseableEvents": []
+  },
+  "enrichment": {
+    "kind": "UNTRUSTED",
+    "reason": "Schema validation failed: [{\"path\":\"currentStatus\",\"message\":\"Required\",\"code\":\"invalid_type\"}]",
+    "attempts": [
+      {
+        "status": 504,
+        "latency": 0,
+        "timestamp": "2026-07-22T21:59:20.248Z"
+      },
+      {
+        "status": 200,
+        "latency": 0,
+        "timestamp": "2026-07-22T21:59:20.248Z"
+      }
+    ]
+  },
+  "trust": {
+    "kind": "UNTRUSTED",
+    "reason": "Schema validation failed: [{\"path\":\"currentStatus\",\"message\":\"Required\",\"code\":\"invalid_type\"}]",
+    "warnings": []
+  },
+  "classification": {
+    "category": "OTHER",
+    "severity": "MEDIUM",
+    "recommendedAction": "MANUAL_REVIEW",
+    "shouldEscalateToCarrier": true,
+    "rationale": "Skipping Gemini classification due to untrusted enrichment: Schema validation failed: [{\"path\":\"currentStatus\",\"message\":\"Required\",\"code\":\"invalid_type\"}]",
+    "evidenceEventIds": [
+      "d41cd359c39f728d",
+      "1799e2d4f2128a48",
+      "8535a85096c9c9a9"
+    ],
+    "confidence": 1
+  },
+  "finalDisposition": "HUMAN_REVIEW"
+}

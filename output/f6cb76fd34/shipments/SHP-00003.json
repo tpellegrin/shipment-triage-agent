@@ -1,0 +1,282 @@
+{
+  "shipmentId": "SHP-00003",
+  "timeline": {
+    "shipmentId": "SHP-00003",
+    "carrier": "ESTE",
+    "events": [
+      {
+        "kind": "VALID",
+        "eventId": "9e740b5996b46045",
+        "shipmentId": "SHP-00003",
+        "carrier": "ESTE",
+        "canonicalStatus": "IN_TRANSIT",
+        "phase": "IN_TRANSIT",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "DEPARTED TERMINAL",
+        "timestamp": "2026-06-28T20:00:00.000Z",
+        "location": {
+          "city": "Dallas",
+          "state": "TX"
+        },
+        "commitment": {
+          "source": "APPT",
+          "raw": "2026-06-24",
+          "resolvedAt": "2026-06-25T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 176,
+        "rawEvent": {
+          "pro_number": "SHP-00003",
+          "scac": "ESTE",
+          "status": "DEPARTED TERMINAL",
+          "datetime": "06/28/2026 15:00",
+          "terminal": "Dallas, TX",
+          "appt": "2026-06-24",
+          "weight": 1787,
+          "pieces": 1
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      },
+      {
+        "kind": "VALID",
+        "eventId": "d64bba7df450aac8",
+        "shipmentId": "SHP-00003",
+        "carrier": "ESTE",
+        "canonicalStatus": "OUT_FOR_DELIVERY",
+        "phase": "OUT_FOR_DELIVERY",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "OUT FOR DELIVERY",
+        "timestamp": "2026-06-29T01:00:00.000Z",
+        "location": {
+          "city": "Reno",
+          "state": "NV"
+        },
+        "sourceLine": 9,
+        "rawEvent": {
+          "pro_number": "SHP-00003",
+          "scac": "ESTE",
+          "status": "OUT FOR DELIVERY",
+          "datetime": "06/28/2026 20:00",
+          "terminal": "Reno, NV",
+          "weight": 1787,
+          "pieces": 1
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      },
+      {
+        "kind": "VALID",
+        "eventId": "bce2dbfbff723425",
+        "shipmentId": "SHP-00003",
+        "carrier": "ESTE",
+        "canonicalStatus": "EXCEPTION",
+        "phase": "IN_TRANSIT",
+        "operationalCondition": "WEATHER_DELAY",
+        "rawStatus": "DELAYED - WEATHER",
+        "rawReason": "DELAYED - WEATHER",
+        "timestamp": "2026-06-29T09:00:00.000Z",
+        "location": {
+          "city": "Charlotte",
+          "state": "NC"
+        },
+        "sourceLine": 151,
+        "rawEvent": {
+          "pro_number": "SHP-00003",
+          "scac": "ESTE",
+          "status": "DELAYED - WEATHER",
+          "datetime": "06/29/2026 04:00",
+          "terminal": "Charlotte, NC",
+          "weight": 1787,
+          "pieces": 1
+        },
+        "warnings": [],
+        "isMeaningfulProgress": false
+      }
+    ],
+    "validEvents": [
+      {
+        "kind": "VALID",
+        "eventId": "9e740b5996b46045",
+        "shipmentId": "SHP-00003",
+        "carrier": "ESTE",
+        "canonicalStatus": "IN_TRANSIT",
+        "phase": "IN_TRANSIT",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "DEPARTED TERMINAL",
+        "timestamp": "2026-06-28T20:00:00.000Z",
+        "location": {
+          "city": "Dallas",
+          "state": "TX"
+        },
+        "commitment": {
+          "source": "APPT",
+          "raw": "2026-06-24",
+          "resolvedAt": "2026-06-25T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 176,
+        "rawEvent": {
+          "pro_number": "SHP-00003",
+          "scac": "ESTE",
+          "status": "DEPARTED TERMINAL",
+          "datetime": "06/28/2026 15:00",
+          "terminal": "Dallas, TX",
+          "appt": "2026-06-24",
+          "weight": 1787,
+          "pieces": 1
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      },
+      {
+        "kind": "VALID",
+        "eventId": "d64bba7df450aac8",
+        "shipmentId": "SHP-00003",
+        "carrier": "ESTE",
+        "canonicalStatus": "OUT_FOR_DELIVERY",
+        "phase": "OUT_FOR_DELIVERY",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "OUT FOR DELIVERY",
+        "timestamp": "2026-06-29T01:00:00.000Z",
+        "location": {
+          "city": "Reno",
+          "state": "NV"
+        },
+        "sourceLine": 9,
+        "rawEvent": {
+          "pro_number": "SHP-00003",
+          "scac": "ESTE",
+          "status": "OUT FOR DELIVERY",
+          "datetime": "06/28/2026 20:00",
+          "terminal": "Reno, NV",
+          "weight": 1787,
+          "pieces": 1
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      },
+      {
+        "kind": "VALID",
+        "eventId": "bce2dbfbff723425",
+        "shipmentId": "SHP-00003",
+        "carrier": "ESTE",
+        "canonicalStatus": "EXCEPTION",
+        "phase": "IN_TRANSIT",
+        "operationalCondition": "WEATHER_DELAY",
+        "rawStatus": "DELAYED - WEATHER",
+        "rawReason": "DELAYED - WEATHER",
+        "timestamp": "2026-06-29T09:00:00.000Z",
+        "location": {
+          "city": "Charlotte",
+          "state": "NC"
+        },
+        "sourceLine": 151,
+        "rawEvent": {
+          "pro_number": "SHP-00003",
+          "scac": "ESTE",
+          "status": "DELAYED - WEATHER",
+          "datetime": "06/29/2026 04:00",
+          "terminal": "Charlotte, NC",
+          "weight": 1787,
+          "pieces": 1
+        },
+        "warnings": [],
+        "isMeaningfulProgress": false
+      }
+    ],
+    "unparseableEvents": []
+  },
+  "enrichment": {
+    "kind": "TRUSTED",
+    "data": {
+      "shipmentId": "SHP-00003",
+      "scac": "ESTE",
+      "currentStatus": "DELAYED",
+      "statusReason": "WEATHER",
+      "lastEventTime": "2026-06-29T04:00:00Z",
+      "promisedDeliveryDate": "2026-06-24",
+      "origin": {
+        "city": "Atlanta",
+        "state": "GA"
+      },
+      "destination": {
+        "city": "Charlotte",
+        "state": "NC"
+      },
+      "referenceNumbers": {
+        "orderId": "ORD-480105",
+        "poNumber": "PO-65374",
+        "bolNumber": "BOL-5291278"
+      },
+      "pieces": 1,
+      "weightLbs": 1787,
+      "scanHistory": [
+        {
+          "time": "2026-06-27T22:00:00Z",
+          "status": "PICKED_UP",
+          "city": "Newark",
+          "state": "NJ"
+        },
+        {
+          "time": "2026-06-28T03:00:00Z",
+          "status": "IN_TRANSIT",
+          "city": "Atlanta",
+          "state": "GA"
+        },
+        {
+          "time": "2026-06-28T07:00:00Z",
+          "status": "ARRIVED_FACILITY",
+          "city": "Chicago",
+          "state": "IL"
+        },
+        {
+          "time": "2026-06-28T15:00:00Z",
+          "status": "DEPARTED_FACILITY",
+          "city": "Dallas",
+          "state": "TX"
+        },
+        {
+          "time": "2026-06-28T20:00:00Z",
+          "status": "OUT_FOR_DELIVERY",
+          "city": "Reno",
+          "state": "NV"
+        },
+        {
+          "time": "2026-06-29T04:00:00Z",
+          "status": "DELAYED",
+          "city": "Charlotte",
+          "state": "NC"
+        }
+      ],
+      "exceptionNotes": "WEATHER reported by carrier"
+    },
+    "attempts": [
+      {
+        "status": 200,
+        "latency": 0,
+        "timestamp": "2026-07-22T21:59:20.248Z"
+      }
+    ]
+  },
+  "trust": {
+    "kind": "TRUSTED",
+    "warnings": [
+      "Enrichment data is stale: 2026-06-29T04:00:00.000Z vs feed 2026-06-29T09:00:00.000Z"
+    ]
+  },
+  "classification": {
+    "category": "STALLED",
+    "severity": "CRITICAL",
+    "recommendedAction": "START_LOSS_INVESTIGATION",
+    "shouldEscalateToCarrier": true,
+    "rationale": "Shipment is over 660 hours past the delivery commitment and has shown no movement since the weather delay reported on 2026-06-29. The extreme duration of the stall suggests the package is lost or abandoned by the carrier.",
+    "evidenceEventIds": [
+      "bce2dbfbff723425"
+    ],
+    "confidence": 0.95
+  },
+  "finalDisposition": "CARRIER_ESCALATION"
+}

@@ -1,0 +1,169 @@
+{
+  "shipmentId": "SHP-00090",
+  "timeline": {
+    "shipmentId": "SHP-00090",
+    "carrier": "FXFE",
+    "events": [
+      {
+        "kind": "VALID",
+        "eventId": "42bf0ad262620e5c",
+        "shipmentId": "SHP-00090",
+        "carrier": "FXFE",
+        "canonicalStatus": "EXCEPTION",
+        "phase": "AT_FACILITY",
+        "operationalCondition": "HELD",
+        "rawStatus": "Held",
+        "rawReason": "Held",
+        "timestamp": "2026-06-27T21:00:00.000Z",
+        "location": {
+          "city": "Reno",
+          "state": "NV"
+        },
+        "commitment": {
+          "source": "SLA",
+          "raw": "2026-06-28",
+          "resolvedAt": "2026-06-29T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 230,
+        "rawEvent": {
+          "tracking_number": "SHP-00090",
+          "carrier": "FXFE",
+          "event": {
+            "code": 850,
+            "description": "Held"
+          },
+          "event_time": 1782594000000,
+          "location": {
+            "city": "Reno",
+            "region": "NV"
+          },
+          "sla_date": "2026-06-28"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": false
+      }
+    ],
+    "validEvents": [
+      {
+        "kind": "VALID",
+        "eventId": "42bf0ad262620e5c",
+        "shipmentId": "SHP-00090",
+        "carrier": "FXFE",
+        "canonicalStatus": "EXCEPTION",
+        "phase": "AT_FACILITY",
+        "operationalCondition": "HELD",
+        "rawStatus": "Held",
+        "rawReason": "Held",
+        "timestamp": "2026-06-27T21:00:00.000Z",
+        "location": {
+          "city": "Reno",
+          "state": "NV"
+        },
+        "commitment": {
+          "source": "SLA",
+          "raw": "2026-06-28",
+          "resolvedAt": "2026-06-29T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 230,
+        "rawEvent": {
+          "tracking_number": "SHP-00090",
+          "carrier": "FXFE",
+          "event": {
+            "code": 850,
+            "description": "Held"
+          },
+          "event_time": 1782594000000,
+          "location": {
+            "city": "Reno",
+            "region": "NV"
+          },
+          "sla_date": "2026-06-28"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": false
+      }
+    ],
+    "unparseableEvents": []
+  },
+  "enrichment": {
+    "kind": "TRUSTED",
+    "data": {
+      "shipmentId": "SHP-00090",
+      "scac": "FXFE",
+      "currentStatus": "HELD",
+      "statusReason": "CONSIGNEE_CLOSED",
+      "lastEventTime": "2026-06-27T21:00:00Z",
+      "promisedDeliveryDate": "2026-06-28",
+      "estimatedDeliveryDate": "2026-06-28",
+      "origin": {
+        "city": "Atlanta",
+        "state": "GA"
+      },
+      "destination": {
+        "city": "Reno",
+        "state": "NV"
+      },
+      "referenceNumbers": {
+        "orderId": "ORD-412483",
+        "poNumber": "PO-40554",
+        "bolNumber": "BOL-5146248"
+      },
+      "pieces": 6,
+      "weightLbs": 1133,
+      "scanHistory": [
+        {
+          "time": "2026-06-27T03:00:00Z",
+          "status": "PICKED_UP",
+          "city": "Portland",
+          "state": "OR"
+        },
+        {
+          "time": "2026-06-27T07:00:00Z",
+          "status": "IN_TRANSIT",
+          "city": "Tampa",
+          "state": "FL"
+        },
+        {
+          "time": "2026-06-27T17:00:00Z",
+          "status": "ARRIVED_FACILITY",
+          "city": "Reno",
+          "state": "NV"
+        },
+        {
+          "time": "2026-06-27T21:00:00Z",
+          "status": "HELD",
+          "city": "Reno",
+          "state": "NV"
+        }
+      ],
+      "exceptionNotes": "CONSIGNEE_CLOSED reported by carrier"
+    },
+    "attempts": [
+      {
+        "status": 200,
+        "latency": 0,
+        "timestamp": "2026-07-22T21:59:20.248Z"
+      }
+    ]
+  },
+  "trust": {
+    "kind": "TRUSTED",
+    "warnings": []
+  },
+  "classification": {
+    "category": "DELIVERY_EXCEPTION",
+    "severity": "HIGH",
+    "recommendedAction": "CONTACT_CUSTOMER",
+    "shouldEscalateToCarrier": false,
+    "rationale": "The shipment has been held since 2026-06-27 due to the consignee being closed. Given the significant delay beyond the promised delivery date, the customer must be contacted to coordinate a delivery reattempt.",
+    "evidenceEventIds": [
+      "42bf0ad262620e5c"
+    ],
+    "confidence": 0.95
+  },
+  "finalDisposition": "MONITOR"
+}

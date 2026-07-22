@@ -1,0 +1,125 @@
+{
+  "shipmentId": "SHP-00017",
+  "timeline": {
+    "shipmentId": "SHP-00017",
+    "carrier": "FXFE",
+    "events": [
+      {
+        "kind": "VALID",
+        "eventId": "28da81a38e78c3f8",
+        "shipmentId": "SHP-00017",
+        "carrier": "FXFE",
+        "canonicalStatus": "EXCEPTION",
+        "phase": "OUT_FOR_DELIVERY",
+        "operationalCondition": "DELIVERY_EXCEPTION",
+        "rawStatus": "Delivery exception",
+        "rawReason": "Delivery exception",
+        "timestamp": "2026-06-28T10:00:00.000Z",
+        "location": {
+          "city": "Columbus",
+          "state": "OH"
+        },
+        "commitment": {
+          "source": "SLA",
+          "raw": "2026-06-24",
+          "resolvedAt": "2026-06-25T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 214,
+        "rawEvent": {
+          "tracking_number": "SHP-00017",
+          "carrier": "FXFE",
+          "event": {
+            "code": 900,
+            "description": "Delivery exception"
+          },
+          "event_time": 1782640800000,
+          "location": {
+            "city": "Columbus",
+            "region": "OH"
+          },
+          "sla_date": "2026-06-24"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": false
+      }
+    ],
+    "validEvents": [
+      {
+        "kind": "VALID",
+        "eventId": "28da81a38e78c3f8",
+        "shipmentId": "SHP-00017",
+        "carrier": "FXFE",
+        "canonicalStatus": "EXCEPTION",
+        "phase": "OUT_FOR_DELIVERY",
+        "operationalCondition": "DELIVERY_EXCEPTION",
+        "rawStatus": "Delivery exception",
+        "rawReason": "Delivery exception",
+        "timestamp": "2026-06-28T10:00:00.000Z",
+        "location": {
+          "city": "Columbus",
+          "state": "OH"
+        },
+        "commitment": {
+          "source": "SLA",
+          "raw": "2026-06-24",
+          "resolvedAt": "2026-06-25T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 214,
+        "rawEvent": {
+          "tracking_number": "SHP-00017",
+          "carrier": "FXFE",
+          "event": {
+            "code": 900,
+            "description": "Delivery exception"
+          },
+          "event_time": 1782640800000,
+          "location": {
+            "city": "Columbus",
+            "region": "OH"
+          },
+          "sla_date": "2026-06-24"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": false
+      }
+    ],
+    "unparseableEvents": []
+  },
+  "enrichment": {
+    "kind": "TRUSTED",
+    "data": {
+      "shipmentId": "SHP-00017",
+      "scac": "FXFE",
+      "currentStatus": "EXCEPTION"
+    },
+    "attempts": [
+      {
+        "status": 200,
+        "latency": 0,
+        "timestamp": "2026-07-22T21:59:20.248Z"
+      }
+    ]
+  },
+  "trust": {
+    "kind": "TRUSTED",
+    "warnings": [
+      "Missing origin/destination cities"
+    ]
+  },
+  "classification": {
+    "category": "DELIVERY_EXCEPTION",
+    "severity": "HIGH",
+    "recommendedAction": "VERIFY_WITH_CARRIER",
+    "shouldEscalateToCarrier": true,
+    "rationale": "Shipment is significantly overdue by over 600 hours past the SLA commitment date. The carrier has reported an unresolved delivery exception status in Columbus, OH, necessitating immediate carrier intervention to locate the package and resolve the exception.",
+    "evidenceEventIds": [
+      "28da81a38e78c3f8"
+    ],
+    "confidence": 0.95
+  },
+  "finalDisposition": "CARRIER_ESCALATION"
+}

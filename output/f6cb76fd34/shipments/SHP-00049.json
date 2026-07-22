@@ -1,0 +1,323 @@
+{
+  "shipmentId": "SHP-00049",
+  "timeline": {
+    "shipmentId": "SHP-00049",
+    "carrier": "FXFE",
+    "events": [
+      {
+        "kind": "VALID",
+        "eventId": "d36bc3d871d230ca",
+        "shipmentId": "SHP-00049",
+        "carrier": "FXFE",
+        "canonicalStatus": "IN_TRANSIT",
+        "phase": "IN_TRANSIT",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "In transit",
+        "timestamp": "2026-06-28T23:00:00.000Z",
+        "location": {
+          "city": "Dallas",
+          "state": "TX"
+        },
+        "commitment": {
+          "source": "SLA",
+          "raw": "2026-06-30",
+          "resolvedAt": "2026-07-01T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 171,
+        "rawEvent": {
+          "tracking_number": "SHP-00049",
+          "carrier": "FXFE",
+          "event": {
+            "code": 200,
+            "description": "In transit"
+          },
+          "event_time": 1782687600000,
+          "location": {
+            "city": "Dallas",
+            "region": "TX"
+          },
+          "sla_date": "2026-06-30"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      },
+      {
+        "kind": "VALID",
+        "eventId": "391286410901ccd8",
+        "shipmentId": "SHP-00049",
+        "carrier": "FXFE",
+        "canonicalStatus": "AT_TERMINAL",
+        "phase": "AT_FACILITY",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "Arrived at facility",
+        "timestamp": "2026-06-29T03:00:00.000Z",
+        "location": {
+          "city": "Charlotte"
+        },
+        "sourceLine": 34,
+        "rawEvent": {
+          "tracking_number": "SHP-00049",
+          "carrier": "FXFE",
+          "event": {
+            "code": 300,
+            "description": "Arrived at facility"
+          },
+          "event_time": 1782702000000,
+          "location": {
+            "city": "Charlotte"
+          }
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      },
+      {
+        "kind": "VALID",
+        "eventId": "924e215adb95bf0a",
+        "shipmentId": "SHP-00049",
+        "carrier": "FXFE",
+        "canonicalStatus": "IN_TRANSIT",
+        "phase": "IN_TRANSIT",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "In transit",
+        "timestamp": "2026-06-29T07:00:00.000Z",
+        "location": {
+          "city": "Phoenix",
+          "state": "AZ"
+        },
+        "sourceLine": 115,
+        "rawEvent": {
+          "tracking_number": "SHP-00049",
+          "carrier": "FXFE",
+          "event": {
+            "code": 200,
+            "description": "In transit"
+          },
+          "event_time": 1782716400000,
+          "location": {
+            "city": "Phoenix",
+            "region": "AZ"
+          }
+        },
+        "warnings": [],
+        "isMeaningfulProgress": false
+      },
+      {
+        "kind": "VALID",
+        "eventId": "1a748500955d9651",
+        "shipmentId": "SHP-00049",
+        "carrier": "FXFE",
+        "canonicalStatus": "IN_TRANSIT",
+        "phase": "IN_TRANSIT",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "In transit",
+        "timestamp": "2026-06-29T07:00:00.000Z",
+        "location": {
+          "city": "Phoenix",
+          "state": "AZ"
+        },
+        "commitment": {
+          "source": "SLA",
+          "raw": "2026-06-30",
+          "resolvedAt": "2026-07-01T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 180,
+        "rawEvent": {
+          "tracking_number": "SHP-00049",
+          "carrier": "FXFE",
+          "event": {
+            "code": 200,
+            "description": "In transit"
+          },
+          "event_time": 1782716400000,
+          "location": {
+            "city": "Phoenix",
+            "region": "AZ"
+          },
+          "sla_date": "2026-06-30"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": false
+      }
+    ],
+    "validEvents": [
+      {
+        "kind": "VALID",
+        "eventId": "d36bc3d871d230ca",
+        "shipmentId": "SHP-00049",
+        "carrier": "FXFE",
+        "canonicalStatus": "IN_TRANSIT",
+        "phase": "IN_TRANSIT",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "In transit",
+        "timestamp": "2026-06-28T23:00:00.000Z",
+        "location": {
+          "city": "Dallas",
+          "state": "TX"
+        },
+        "commitment": {
+          "source": "SLA",
+          "raw": "2026-06-30",
+          "resolvedAt": "2026-07-01T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 171,
+        "rawEvent": {
+          "tracking_number": "SHP-00049",
+          "carrier": "FXFE",
+          "event": {
+            "code": 200,
+            "description": "In transit"
+          },
+          "event_time": 1782687600000,
+          "location": {
+            "city": "Dallas",
+            "region": "TX"
+          },
+          "sla_date": "2026-06-30"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      },
+      {
+        "kind": "VALID",
+        "eventId": "391286410901ccd8",
+        "shipmentId": "SHP-00049",
+        "carrier": "FXFE",
+        "canonicalStatus": "AT_TERMINAL",
+        "phase": "AT_FACILITY",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "Arrived at facility",
+        "timestamp": "2026-06-29T03:00:00.000Z",
+        "location": {
+          "city": "Charlotte"
+        },
+        "sourceLine": 34,
+        "rawEvent": {
+          "tracking_number": "SHP-00049",
+          "carrier": "FXFE",
+          "event": {
+            "code": 300,
+            "description": "Arrived at facility"
+          },
+          "event_time": 1782702000000,
+          "location": {
+            "city": "Charlotte"
+          }
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      },
+      {
+        "kind": "VALID",
+        "eventId": "924e215adb95bf0a",
+        "shipmentId": "SHP-00049",
+        "carrier": "FXFE",
+        "canonicalStatus": "IN_TRANSIT",
+        "phase": "IN_TRANSIT",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "In transit",
+        "timestamp": "2026-06-29T07:00:00.000Z",
+        "location": {
+          "city": "Phoenix",
+          "state": "AZ"
+        },
+        "sourceLine": 115,
+        "rawEvent": {
+          "tracking_number": "SHP-00049",
+          "carrier": "FXFE",
+          "event": {
+            "code": 200,
+            "description": "In transit"
+          },
+          "event_time": 1782716400000,
+          "location": {
+            "city": "Phoenix",
+            "region": "AZ"
+          }
+        },
+        "warnings": [],
+        "isMeaningfulProgress": false
+      },
+      {
+        "kind": "VALID",
+        "eventId": "1a748500955d9651",
+        "shipmentId": "SHP-00049",
+        "carrier": "FXFE",
+        "canonicalStatus": "IN_TRANSIT",
+        "phase": "IN_TRANSIT",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "In transit",
+        "timestamp": "2026-06-29T07:00:00.000Z",
+        "location": {
+          "city": "Phoenix",
+          "state": "AZ"
+        },
+        "commitment": {
+          "source": "SLA",
+          "raw": "2026-06-30",
+          "resolvedAt": "2026-07-01T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 180,
+        "rawEvent": {
+          "tracking_number": "SHP-00049",
+          "carrier": "FXFE",
+          "event": {
+            "code": 200,
+            "description": "In transit"
+          },
+          "event_time": 1782716400000,
+          "location": {
+            "city": "Phoenix",
+            "region": "AZ"
+          },
+          "sla_date": "2026-06-30"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": false
+      }
+    ],
+    "unparseableEvents": []
+  },
+  "enrichment": {
+    "kind": "TRUSTED",
+    "data": {
+      "shipmentId": "SHP-00049",
+      "scac": "FXFE",
+      "currentStatus": "IN_TRANSIT"
+    },
+    "attempts": [
+      {
+        "status": 200,
+        "latency": 0,
+        "timestamp": "2026-07-22T21:59:20.248Z"
+      }
+    ]
+  },
+  "trust": {
+    "kind": "TRUSTED",
+    "warnings": [
+      "Missing origin/destination cities"
+    ]
+  },
+  "classification": {
+    "category": "STALLED",
+    "severity": "CRITICAL",
+    "recommendedAction": "START_LOSS_INVESTIGATION",
+    "shouldEscalateToCarrier": true,
+    "rationale": "Shipment has been stalled at the facility since 2026-06-29, exceeding the 72-hour threshold by over 500 hours. The delivery commitment date has passed by 520 hours, indicating a high probability of loss.",
+    "evidenceEventIds": [
+      "391286410901ccd8",
+      "924e215adb95bf0a",
+      "1a748500955d9651"
+    ],
+    "confidence": 0.95
+  },
+  "finalDisposition": "CARRIER_ESCALATION"
+}

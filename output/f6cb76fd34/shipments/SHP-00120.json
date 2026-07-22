@@ -1,0 +1,157 @@
+{
+  "shipmentId": "SHP-00120",
+  "timeline": {
+    "shipmentId": "SHP-00120",
+    "carrier": "UPSN",
+    "events": [
+      {
+        "kind": "VALID",
+        "eventId": "56545e18c0eafe2d",
+        "shipmentId": "SHP-00120",
+        "carrier": "UPSN",
+        "canonicalStatus": "IN_TRANSIT",
+        "phase": "IN_TRANSIT",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "In Transit",
+        "timestamp": "2026-06-29T05:00:00.000Z",
+        "location": {
+          "city": "Phoenix",
+          "state": "AZ"
+        },
+        "commitment": {
+          "source": "PROMISED",
+          "raw": "2026-06-30",
+          "resolvedAt": "2026-07-01T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 8,
+        "rawEvent": {
+          "shipmentId": "SHP-00120",
+          "scac": "UPSN",
+          "statusCode": "IT",
+          "statusText": "In Transit",
+          "ts": "2026-06-29T05:00:00Z",
+          "city": "Phoenix",
+          "state": "AZ",
+          "promisedDeliveryDate": "2026-06-30"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      }
+    ],
+    "validEvents": [
+      {
+        "kind": "VALID",
+        "eventId": "56545e18c0eafe2d",
+        "shipmentId": "SHP-00120",
+        "carrier": "UPSN",
+        "canonicalStatus": "IN_TRANSIT",
+        "phase": "IN_TRANSIT",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "In Transit",
+        "timestamp": "2026-06-29T05:00:00.000Z",
+        "location": {
+          "city": "Phoenix",
+          "state": "AZ"
+        },
+        "commitment": {
+          "source": "PROMISED",
+          "raw": "2026-06-30",
+          "resolvedAt": "2026-07-01T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 8,
+        "rawEvent": {
+          "shipmentId": "SHP-00120",
+          "scac": "UPSN",
+          "statusCode": "IT",
+          "statusText": "In Transit",
+          "ts": "2026-06-29T05:00:00Z",
+          "city": "Phoenix",
+          "state": "AZ",
+          "promisedDeliveryDate": "2026-06-30"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      }
+    ],
+    "unparseableEvents": []
+  },
+  "enrichment": {
+    "kind": "TRUSTED",
+    "data": {
+      "shipmentId": "SHP-00120",
+      "scac": "UPSN",
+      "currentStatus": "IN_TRANSIT",
+      "lastEventTime": "2026-06-29T05:00:00Z",
+      "promisedDeliveryDate": "2026-06-30",
+      "estimatedDeliveryDate": "2026-06-30",
+      "origin": {
+        "city": "Newark",
+        "state": "NJ"
+      },
+      "destination": {
+        "city": "Phoenix",
+        "state": "AZ"
+      },
+      "referenceNumbers": {
+        "orderId": "ORD-833990",
+        "poNumber": "PO-76373",
+        "bolNumber": "BOL-8165355"
+      },
+      "pieces": 11,
+      "weightLbs": 945,
+      "scanHistory": [
+        {
+          "time": "2026-06-28T11:00:00Z",
+          "status": "PICKED_UP",
+          "city": "Tampa",
+          "state": "FL"
+        },
+        {
+          "time": "2026-06-28T21:00:00Z",
+          "status": "IN_TRANSIT",
+          "city": "Charlotte",
+          "state": "NC"
+        },
+        {
+          "time": "2026-06-29T01:00:00Z",
+          "status": "ARRIVED_FACILITY",
+          "city": "Dallas",
+          "state": "TX"
+        },
+        {
+          "time": "2026-06-29T05:00:00Z",
+          "status": "IN_TRANSIT",
+          "city": "Phoenix",
+          "state": "AZ"
+        }
+      ]
+    },
+    "attempts": [
+      {
+        "status": 200,
+        "latency": 0,
+        "timestamp": "2026-07-22T21:59:20.248Z"
+      }
+    ]
+  },
+  "trust": {
+    "kind": "TRUSTED",
+    "warnings": []
+  },
+  "classification": {
+    "category": "STALLED",
+    "severity": "CRITICAL",
+    "recommendedAction": "START_LOSS_INVESTIGATION",
+    "shouldEscalateToCarrier": true,
+    "rationale": "Shipment has been inactive since 2026-06-29 and is over 500 hours past the promised delivery date of 2026-06-30. The lack of movement or scanning updates for over three weeks indicates a high probability of loss.",
+    "evidenceEventIds": [
+      "56545e18c0eafe2d"
+    ],
+    "confidence": 0.95
+  },
+  "finalDisposition": "CARRIER_ESCALATION"
+}

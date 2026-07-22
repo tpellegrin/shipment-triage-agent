@@ -1,0 +1,181 @@
+{
+  "shipmentId": "SHP-00046",
+  "timeline": {
+    "shipmentId": "SHP-00046",
+    "carrier": "FXFE",
+    "events": [
+      {
+        "kind": "VALID",
+        "eventId": "441e5346dd8aec84",
+        "shipmentId": "SHP-00046",
+        "carrier": "FXFE",
+        "canonicalStatus": "EXCEPTION",
+        "phase": "OUT_FOR_DELIVERY",
+        "operationalCondition": "DELIVERY_EXCEPTION",
+        "rawStatus": "Delivery exception",
+        "rawReason": "Delivery exception",
+        "timestamp": "2026-06-28T09:00:00.000Z",
+        "location": {
+          "city": "Columbus",
+          "state": "OH"
+        },
+        "commitment": {
+          "source": "SLA",
+          "raw": "2026-06-26",
+          "resolvedAt": "2026-06-27T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 203,
+        "rawEvent": {
+          "tracking_number": "SHP-00046",
+          "carrier": "FXFE",
+          "event": {
+            "code": 900,
+            "description": "Delivery exception"
+          },
+          "event_time": 1782637200000,
+          "location": {
+            "city": "Columbus",
+            "region": "OH"
+          },
+          "sla_date": "2026-06-26"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": false
+      }
+    ],
+    "validEvents": [
+      {
+        "kind": "VALID",
+        "eventId": "441e5346dd8aec84",
+        "shipmentId": "SHP-00046",
+        "carrier": "FXFE",
+        "canonicalStatus": "EXCEPTION",
+        "phase": "OUT_FOR_DELIVERY",
+        "operationalCondition": "DELIVERY_EXCEPTION",
+        "rawStatus": "Delivery exception",
+        "rawReason": "Delivery exception",
+        "timestamp": "2026-06-28T09:00:00.000Z",
+        "location": {
+          "city": "Columbus",
+          "state": "OH"
+        },
+        "commitment": {
+          "source": "SLA",
+          "raw": "2026-06-26",
+          "resolvedAt": "2026-06-27T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 203,
+        "rawEvent": {
+          "tracking_number": "SHP-00046",
+          "carrier": "FXFE",
+          "event": {
+            "code": 900,
+            "description": "Delivery exception"
+          },
+          "event_time": 1782637200000,
+          "location": {
+            "city": "Columbus",
+            "region": "OH"
+          },
+          "sla_date": "2026-06-26"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": false
+      }
+    ],
+    "unparseableEvents": []
+  },
+  "enrichment": {
+    "kind": "TRUSTED",
+    "data": {
+      "shipmentId": "SHP-00046",
+      "scac": "FXFE",
+      "currentStatus": "EXCEPTION",
+      "statusReason": "MISSED_APPOINTMENT",
+      "lastEventTime": "2026-06-28T09:00:00Z",
+      "promisedDeliveryDate": "2026-06-26",
+      "estimatedDeliveryDate": "2026-06-26",
+      "origin": {
+        "city": "Charlotte",
+        "state": "NC"
+      },
+      "destination": {
+        "city": "Columbus",
+        "state": "OH"
+      },
+      "referenceNumbers": {
+        "orderId": "ORD-441124",
+        "poNumber": "PO-37084",
+        "bolNumber": "BOL-4453187"
+      },
+      "pieces": 2,
+      "weightLbs": 1138,
+      "scanHistory": [
+        {
+          "time": "2026-06-27T03:00:00Z",
+          "status": "PICKED_UP",
+          "city": "Memphis",
+          "state": "TN"
+        },
+        {
+          "time": "2026-06-27T10:00:00Z",
+          "status": "IN_TRANSIT",
+          "city": "Portland",
+          "state": "OR"
+        },
+        {
+          "time": "2026-06-27T17:00:00Z",
+          "status": "ARRIVED_FACILITY",
+          "city": "Atlanta",
+          "state": "GA"
+        },
+        {
+          "time": "2026-06-27T23:00:00Z",
+          "status": "DEPARTED_FACILITY",
+          "city": "Columbus",
+          "state": "OH"
+        },
+        {
+          "time": "2026-06-28T06:00:00Z",
+          "status": "OUT_FOR_DELIVERY",
+          "city": "Dallas",
+          "state": "TX"
+        },
+        {
+          "time": "2026-06-28T09:00:00Z",
+          "status": "EXCEPTION",
+          "city": "Columbus",
+          "state": "OH"
+        }
+      ],
+      "exceptionNotes": "MISSED_APPOINTMENT reported by carrier"
+    },
+    "attempts": [
+      {
+        "status": 200,
+        "latency": 0,
+        "timestamp": "2026-07-22T21:59:20.248Z"
+      }
+    ]
+  },
+  "trust": {
+    "kind": "TRUSTED",
+    "warnings": []
+  },
+  "classification": {
+    "category": "DELIVERY_EXCEPTION",
+    "severity": "CRITICAL",
+    "recommendedAction": "REQUEST_DELIVERY_REATTEMPT",
+    "shouldEscalateToCarrier": true,
+    "rationale": "Shipment is significantly overdue (over 600 hours) and marked with a missed appointment exception. The scan history shows inconsistent location data (Dallas vs Columbus), indicating a potential carrier processing error requiring immediate investigation.",
+    "evidenceEventIds": [
+      "441e5346dd8aec84"
+    ],
+    "confidence": 0.95
+  },
+  "finalDisposition": "CARRIER_ESCALATION"
+}

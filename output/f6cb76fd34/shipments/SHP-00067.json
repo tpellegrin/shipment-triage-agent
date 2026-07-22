@@ -1,0 +1,151 @@
+{
+  "shipmentId": "SHP-00067",
+  "timeline": {
+    "shipmentId": "SHP-00067",
+    "carrier": "UPSN",
+    "events": [
+      {
+        "kind": "VALID",
+        "eventId": "df69746e59017f0a",
+        "shipmentId": "SHP-00067",
+        "carrier": "UPSN",
+        "canonicalStatus": "EXCEPTION",
+        "phase": "UNKNOWN",
+        "operationalCondition": "UNKNOWN_EXCEPTION",
+        "rawStatus": "Exception",
+        "rawReason": "Exception",
+        "timestamp": "2026-06-28T23:00:00.000Z",
+        "location": {
+          "city": "Memphis",
+          "state": "TN"
+        },
+        "sourceLine": 207,
+        "rawEvent": {
+          "shipmentId": "SHP-00067",
+          "scac": "UPSN",
+          "statusCode": "EX",
+          "statusText": "Exception",
+          "ts": "2026-06-28T23:00:00Z",
+          "city": "Memphis",
+          "state": "TN"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": false
+      }
+    ],
+    "validEvents": [
+      {
+        "kind": "VALID",
+        "eventId": "df69746e59017f0a",
+        "shipmentId": "SHP-00067",
+        "carrier": "UPSN",
+        "canonicalStatus": "EXCEPTION",
+        "phase": "UNKNOWN",
+        "operationalCondition": "UNKNOWN_EXCEPTION",
+        "rawStatus": "Exception",
+        "rawReason": "Exception",
+        "timestamp": "2026-06-28T23:00:00.000Z",
+        "location": {
+          "city": "Memphis",
+          "state": "TN"
+        },
+        "sourceLine": 207,
+        "rawEvent": {
+          "shipmentId": "SHP-00067",
+          "scac": "UPSN",
+          "statusCode": "EX",
+          "statusText": "Exception",
+          "ts": "2026-06-28T23:00:00Z",
+          "city": "Memphis",
+          "state": "TN"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": false
+      }
+    ],
+    "unparseableEvents": []
+  },
+  "enrichment": {
+    "kind": "TRUSTED",
+    "data": {
+      "shipmentId": "SHP-00067",
+      "scac": "UPSN",
+      "currentStatus": "EXCEPTION",
+      "statusReason": "MISSED_APPOINTMENT",
+      "lastEventTime": "2026-06-28T23:00:00Z",
+      "promisedDeliveryDate": "2026-06-27",
+      "estimatedDeliveryDate": "2026-06-27",
+      "origin": {
+        "city": "Reno",
+        "state": "NV"
+      },
+      "destination": {
+        "city": "Memphis",
+        "state": "TN"
+      },
+      "referenceNumbers": {
+        "orderId": "ORD-467960",
+        "poNumber": "PO-20330",
+        "bolNumber": "BOL-5821314"
+      },
+      "pieces": 7,
+      "weightLbs": 326,
+      "scanHistory": [
+        {
+          "time": "2026-06-27T23:00:00Z",
+          "status": "PICKED_UP",
+          "city": "Dallas",
+          "state": "TX"
+        },
+        {
+          "time": "2026-06-28T09:00:00Z",
+          "status": "IN_TRANSIT",
+          "city": "Columbus",
+          "state": "OH"
+        },
+        {
+          "time": "2026-06-28T19:00:00Z",
+          "status": "ARRIVED_FACILITY",
+          "city": "Charlotte",
+          "state": "NC"
+        },
+        {
+          "time": "2026-06-28T23:00:00Z",
+          "status": "DEPARTED_FACILITY",
+          "city": "Denver",
+          "state": "CO"
+        },
+        {
+          "time": "2026-06-28T23:00:00Z",
+          "status": "EXCEPTION",
+          "city": "Memphis",
+          "state": "TN"
+        }
+      ],
+      "exceptionNotes": "MISSED_APPOINTMENT reported by carrier"
+    },
+    "attempts": [
+      {
+        "status": 200,
+        "latency": 0,
+        "timestamp": "2026-07-22T21:59:20.248Z"
+      }
+    ]
+  },
+  "trust": {
+    "kind": "TRUSTED",
+    "warnings": []
+  },
+  "classification": {
+    "category": "DELIVERY_EXCEPTION",
+    "severity": "MEDIUM",
+    "recommendedAction": "REQUEST_DELIVERY_REATTEMPT",
+    "shouldEscalateToCarrier": true,
+    "rationale": "The shipment has been marked with a MISSED_APPOINTMENT exception since 2026-06-28. As the promised delivery date of 2026-06-27 has passed, a reattempt or coordination with the carrier is required to resolve the delivery status.",
+    "evidenceEventIds": [
+      "df69746e59017f0a"
+    ],
+    "confidence": 0.95
+  },
+  "finalDisposition": "CARRIER_ESCALATION"
+}

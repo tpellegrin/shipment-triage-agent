@@ -1,0 +1,174 @@
+{
+  "shipmentId": "SHP-00036",
+  "timeline": {
+    "shipmentId": "SHP-00036",
+    "carrier": "ESTE",
+    "events": [
+      {
+        "kind": "VALID",
+        "eventId": "cefbf261eedc57dc",
+        "shipmentId": "SHP-00036",
+        "carrier": "ESTE",
+        "canonicalStatus": "IN_TRANSIT",
+        "phase": "IN_TRANSIT",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "IN TRANSIT",
+        "timestamp": "2026-06-29T08:00:00.000Z",
+        "location": {
+          "city": "Phoenix",
+          "state": "AZ"
+        },
+        "sourceLine": 19,
+        "rawEvent": {
+          "pro_number": "SHP-00036",
+          "scac": "ESTE",
+          "status": "IN TRANSIT",
+          "datetime": "06/29/2026 03:00",
+          "terminal": "Phoenix, AZ",
+          "weight": 964,
+          "pieces": 7
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      },
+      {
+        "kind": "VALID",
+        "eventId": "df1814bc71848a5d",
+        "shipmentId": "SHP-00036",
+        "carrier": "ESTE",
+        "canonicalStatus": "IN_TRANSIT",
+        "phase": "IN_TRANSIT",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "DEPARTED TERMINAL",
+        "timestamp": "2026-06-29T08:00:00.000Z",
+        "location": {
+          "city": "Denver",
+          "state": "CO"
+        },
+        "commitment": {
+          "source": "APPT",
+          "raw": "2026-07-02",
+          "resolvedAt": "2026-07-03T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 164,
+        "rawEvent": {
+          "pro_number": "SHP-00036",
+          "scac": "ESTE",
+          "status": "DEPARTED TERMINAL",
+          "datetime": "06/29/2026 03:00",
+          "terminal": "Denver, CO",
+          "appt": "2026-07-02",
+          "weight": 964,
+          "pieces": 7
+        },
+        "warnings": [],
+        "isMeaningfulProgress": false
+      }
+    ],
+    "validEvents": [
+      {
+        "kind": "VALID",
+        "eventId": "cefbf261eedc57dc",
+        "shipmentId": "SHP-00036",
+        "carrier": "ESTE",
+        "canonicalStatus": "IN_TRANSIT",
+        "phase": "IN_TRANSIT",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "IN TRANSIT",
+        "timestamp": "2026-06-29T08:00:00.000Z",
+        "location": {
+          "city": "Phoenix",
+          "state": "AZ"
+        },
+        "sourceLine": 19,
+        "rawEvent": {
+          "pro_number": "SHP-00036",
+          "scac": "ESTE",
+          "status": "IN TRANSIT",
+          "datetime": "06/29/2026 03:00",
+          "terminal": "Phoenix, AZ",
+          "weight": 964,
+          "pieces": 7
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      },
+      {
+        "kind": "VALID",
+        "eventId": "df1814bc71848a5d",
+        "shipmentId": "SHP-00036",
+        "carrier": "ESTE",
+        "canonicalStatus": "IN_TRANSIT",
+        "phase": "IN_TRANSIT",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "DEPARTED TERMINAL",
+        "timestamp": "2026-06-29T08:00:00.000Z",
+        "location": {
+          "city": "Denver",
+          "state": "CO"
+        },
+        "commitment": {
+          "source": "APPT",
+          "raw": "2026-07-02",
+          "resolvedAt": "2026-07-03T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 164,
+        "rawEvent": {
+          "pro_number": "SHP-00036",
+          "scac": "ESTE",
+          "status": "DEPARTED TERMINAL",
+          "datetime": "06/29/2026 03:00",
+          "terminal": "Denver, CO",
+          "appt": "2026-07-02",
+          "weight": 964,
+          "pieces": 7
+        },
+        "warnings": [],
+        "isMeaningfulProgress": false
+      }
+    ],
+    "unparseableEvents": []
+  },
+  "enrichment": {
+    "kind": "TRUSTED",
+    "data": {
+      "shipmentId": "SHP-00036",
+      "scac": "ESTE",
+      "currentStatus": "IN_TRANSIT",
+      "destination": {
+        "city": "Phoenix",
+        "state": "AZ"
+      }
+    },
+    "attempts": [
+      {
+        "status": 200,
+        "latency": 0,
+        "timestamp": "2026-07-22T21:59:20.248Z"
+      }
+    ]
+  },
+  "trust": {
+    "kind": "TRUSTED",
+    "warnings": [
+      "Missing origin/destination cities"
+    ]
+  },
+  "classification": {
+    "category": "STALLED",
+    "severity": "CRITICAL",
+    "recommendedAction": "START_LOSS_INVESTIGATION",
+    "shouldEscalateToCarrier": true,
+    "rationale": "Shipment has shown no movement since 2026-06-29, exceeding the 72-hour stall threshold by over 500 hours. The delivery commitment date of 2026-07-02 has also passed significantly, indicating a high probability of loss.",
+    "evidenceEventIds": [
+      "cefbf261eedc57dc",
+      "df1814bc71848a5d"
+    ],
+    "confidence": 0.95
+  },
+  "finalDisposition": "CARRIER_ESCALATION"
+}

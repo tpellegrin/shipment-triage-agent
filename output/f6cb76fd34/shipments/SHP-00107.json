@@ -1,0 +1,314 @@
+{
+  "shipmentId": "SHP-00107",
+  "timeline": {
+    "shipmentId": "SHP-00107",
+    "carrier": "UPSN",
+    "events": [
+      {
+        "kind": "VALID",
+        "eventId": "0d6d4d9f0534437f",
+        "shipmentId": "SHP-00107",
+        "carrier": "UPSN",
+        "canonicalStatus": "IN_TRANSIT",
+        "phase": "IN_TRANSIT",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "Departed Facility",
+        "timestamp": "2026-06-28T17:00:00.000Z",
+        "location": {
+          "city": "Phoenix",
+          "state": "AZ"
+        },
+        "commitment": {
+          "source": "PROMISED",
+          "raw": "2026-06-30",
+          "resolvedAt": "2026-07-01T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 122,
+        "rawEvent": {
+          "shipmentId": "SHP-00107",
+          "scac": "UPSN",
+          "statusCode": "DP",
+          "statusText": "Departed Facility",
+          "ts": "2026-06-28T17:00:00Z",
+          "city": "Phoenix",
+          "state": "AZ",
+          "promisedDeliveryDate": "2026-06-30"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      },
+      {
+        "kind": "VALID",
+        "eventId": "bb33f3c089286398",
+        "shipmentId": "SHP-00107",
+        "carrier": "UPSN",
+        "canonicalStatus": "OUT_FOR_DELIVERY",
+        "phase": "OUT_FOR_DELIVERY",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "Out for Delivery",
+        "timestamp": "2026-06-29T00:00:00.000Z",
+        "location": {
+          "city": "Denver",
+          "state": "CO"
+        },
+        "commitment": {
+          "source": "PROMISED",
+          "raw": "2026-06-30",
+          "resolvedAt": "2026-07-01T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 192,
+        "rawEvent": {
+          "shipmentId": "SHP-00107",
+          "scac": "UPSN",
+          "statusCode": "OD",
+          "statusText": "Out for Delivery",
+          "ts": "2026-06-29T00:00:00Z",
+          "city": "Denver",
+          "state": "CO",
+          "promisedDeliveryDate": "2026-06-30"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      },
+      {
+        "kind": "VALID",
+        "eventId": "e8d0ee5f52e82932",
+        "shipmentId": "SHP-00107",
+        "carrier": "UPSN",
+        "canonicalStatus": "IN_TRANSIT",
+        "phase": "IN_TRANSIT",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "In Transit",
+        "timestamp": "2026-06-29T04:00:00.000Z",
+        "location": {
+          "city": "Memphis",
+          "state": "TN"
+        },
+        "commitment": {
+          "source": "PROMISED",
+          "raw": "2026-06-30",
+          "resolvedAt": "2026-07-01T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 100,
+        "rawEvent": {
+          "shipmentId": "SHP-00107",
+          "scac": "UPSN",
+          "statusCode": "IT",
+          "statusText": "In Transit",
+          "ts": "2026-06-29T04:00:00Z",
+          "city": "Memphis",
+          "state": "TN",
+          "promisedDeliveryDate": "2026-06-30"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": false
+      }
+    ],
+    "validEvents": [
+      {
+        "kind": "VALID",
+        "eventId": "0d6d4d9f0534437f",
+        "shipmentId": "SHP-00107",
+        "carrier": "UPSN",
+        "canonicalStatus": "IN_TRANSIT",
+        "phase": "IN_TRANSIT",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "Departed Facility",
+        "timestamp": "2026-06-28T17:00:00.000Z",
+        "location": {
+          "city": "Phoenix",
+          "state": "AZ"
+        },
+        "commitment": {
+          "source": "PROMISED",
+          "raw": "2026-06-30",
+          "resolvedAt": "2026-07-01T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 122,
+        "rawEvent": {
+          "shipmentId": "SHP-00107",
+          "scac": "UPSN",
+          "statusCode": "DP",
+          "statusText": "Departed Facility",
+          "ts": "2026-06-28T17:00:00Z",
+          "city": "Phoenix",
+          "state": "AZ",
+          "promisedDeliveryDate": "2026-06-30"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      },
+      {
+        "kind": "VALID",
+        "eventId": "bb33f3c089286398",
+        "shipmentId": "SHP-00107",
+        "carrier": "UPSN",
+        "canonicalStatus": "OUT_FOR_DELIVERY",
+        "phase": "OUT_FOR_DELIVERY",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "Out for Delivery",
+        "timestamp": "2026-06-29T00:00:00.000Z",
+        "location": {
+          "city": "Denver",
+          "state": "CO"
+        },
+        "commitment": {
+          "source": "PROMISED",
+          "raw": "2026-06-30",
+          "resolvedAt": "2026-07-01T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 192,
+        "rawEvent": {
+          "shipmentId": "SHP-00107",
+          "scac": "UPSN",
+          "statusCode": "OD",
+          "statusText": "Out for Delivery",
+          "ts": "2026-06-29T00:00:00Z",
+          "city": "Denver",
+          "state": "CO",
+          "promisedDeliveryDate": "2026-06-30"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      },
+      {
+        "kind": "VALID",
+        "eventId": "e8d0ee5f52e82932",
+        "shipmentId": "SHP-00107",
+        "carrier": "UPSN",
+        "canonicalStatus": "IN_TRANSIT",
+        "phase": "IN_TRANSIT",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "In Transit",
+        "timestamp": "2026-06-29T04:00:00.000Z",
+        "location": {
+          "city": "Memphis",
+          "state": "TN"
+        },
+        "commitment": {
+          "source": "PROMISED",
+          "raw": "2026-06-30",
+          "resolvedAt": "2026-07-01T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 100,
+        "rawEvent": {
+          "shipmentId": "SHP-00107",
+          "scac": "UPSN",
+          "statusCode": "IT",
+          "statusText": "In Transit",
+          "ts": "2026-06-29T04:00:00Z",
+          "city": "Memphis",
+          "state": "TN",
+          "promisedDeliveryDate": "2026-06-30"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": false
+      }
+    ],
+    "unparseableEvents": []
+  },
+  "enrichment": {
+    "kind": "TRUSTED",
+    "data": {
+      "shipmentId": "SHP-00107",
+      "scac": "UPSN",
+      "currentStatus": "IN_TRANSIT",
+      "lastEventTime": "2026-06-29T04:00:00Z",
+      "promisedDeliveryDate": "2026-06-30",
+      "estimatedDeliveryDate": "2026-06-30",
+      "origin": {
+        "city": "Tampa",
+        "state": "FL"
+      },
+      "destination": {
+        "city": "Memphis",
+        "state": "TN"
+      },
+      "referenceNumbers": {
+        "orderId": "ORD-755325",
+        "poNumber": "PO-89829",
+        "bolNumber": "BOL-5654414"
+      },
+      "pieces": 11,
+      "weightLbs": 1454,
+      "scanHistory": [
+        {
+          "time": "2026-06-27T22:00:00Z",
+          "status": "PICKED_UP",
+          "city": "Columbus",
+          "state": "OH"
+        },
+        {
+          "time": "2026-06-28T02:00:00Z",
+          "status": "IN_TRANSIT",
+          "city": "Atlanta",
+          "state": "GA"
+        },
+        {
+          "time": "2026-06-28T08:00:00Z",
+          "status": "ARRIVED_FACILITY",
+          "city": "Atlanta",
+          "state": "GA"
+        },
+        {
+          "time": "2026-06-28T17:00:00Z",
+          "status": "DEPARTED_FACILITY",
+          "city": "Phoenix",
+          "state": "AZ"
+        },
+        {
+          "time": "2026-06-29T00:00:00Z",
+          "status": "OUT_FOR_DELIVERY",
+          "city": "Denver",
+          "state": "CO"
+        },
+        {
+          "time": "2026-06-29T04:00:00Z",
+          "status": "IN_TRANSIT",
+          "city": "Memphis",
+          "state": "TN"
+        }
+      ]
+    },
+    "attempts": [
+      {
+        "status": 500,
+        "latency": 0,
+        "timestamp": "2026-07-22T21:59:20.248Z"
+      },
+      {
+        "status": 200,
+        "latency": 0,
+        "timestamp": "2026-07-22T21:59:20.248Z"
+      }
+    ]
+  },
+  "trust": {
+    "kind": "TRUSTED",
+    "warnings": []
+  },
+  "classification": {
+    "category": "STALLED",
+    "severity": "CRITICAL",
+    "recommendedAction": "START_LOSS_INVESTIGATION",
+    "shouldEscalateToCarrier": true,
+    "rationale": "Shipment has shown no tracking updates for over 574 hours since the last scan in Memphis on 2026-06-29. Given the significant delay beyond the promised delivery date of 2026-06-30, the package is considered at high risk of loss.",
+    "evidenceEventIds": [
+      "e8d0ee5f52e82932"
+    ],
+    "confidence": 0.95
+  },
+  "finalDisposition": "CARRIER_ESCALATION"
+}

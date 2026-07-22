@@ -1,0 +1,190 @@
+{
+  "shipmentId": "SHP-00062",
+  "timeline": {
+    "shipmentId": "SHP-00062",
+    "carrier": "UPSN",
+    "events": [
+      {
+        "kind": "VALID",
+        "eventId": "301a08cb993f916c",
+        "shipmentId": "SHP-00062",
+        "carrier": "UPSN",
+        "canonicalStatus": "IN_TRANSIT",
+        "phase": "IN_TRANSIT",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "In Transit",
+        "timestamp": "2026-06-26T06:00:00.000Z",
+        "location": {
+          "city": "Chicago",
+          "state": "IL"
+        },
+        "commitment": {
+          "source": "PROMISED",
+          "raw": "2026-06-29",
+          "resolvedAt": "2026-06-30T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 224,
+        "rawEvent": {
+          "shipmentId": "SHP-00062",
+          "scac": "UPSN",
+          "statusCode": "IT",
+          "statusText": "In Transit",
+          "ts": "2026-06-26T06:00:00Z",
+          "city": "Chicago",
+          "state": "IL",
+          "promisedDeliveryDate": "2026-06-29"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      },
+      {
+        "kind": "VALID",
+        "eventId": "5197e857891d0007",
+        "shipmentId": "SHP-00062",
+        "carrier": "UPSN",
+        "canonicalStatus": "IN_TRANSIT",
+        "phase": "IN_TRANSIT",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "In Transit",
+        "timestamp": "2026-06-26T12:00:00.000Z",
+        "location": {
+          "city": "Atlanta",
+          "state": "GA"
+        },
+        "commitment": {
+          "source": "PROMISED",
+          "raw": "2026-06-29",
+          "resolvedAt": "2026-06-30T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 124,
+        "rawEvent": {
+          "shipmentId": "SHP-00062",
+          "scac": "UPSN",
+          "statusCode": "IT",
+          "statusText": "In Transit",
+          "ts": "2026-06-26T12:00:00Z",
+          "city": "Atlanta",
+          "state": "GA",
+          "promisedDeliveryDate": "2026-06-29"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      }
+    ],
+    "validEvents": [
+      {
+        "kind": "VALID",
+        "eventId": "301a08cb993f916c",
+        "shipmentId": "SHP-00062",
+        "carrier": "UPSN",
+        "canonicalStatus": "IN_TRANSIT",
+        "phase": "IN_TRANSIT",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "In Transit",
+        "timestamp": "2026-06-26T06:00:00.000Z",
+        "location": {
+          "city": "Chicago",
+          "state": "IL"
+        },
+        "commitment": {
+          "source": "PROMISED",
+          "raw": "2026-06-29",
+          "resolvedAt": "2026-06-30T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 224,
+        "rawEvent": {
+          "shipmentId": "SHP-00062",
+          "scac": "UPSN",
+          "statusCode": "IT",
+          "statusText": "In Transit",
+          "ts": "2026-06-26T06:00:00Z",
+          "city": "Chicago",
+          "state": "IL",
+          "promisedDeliveryDate": "2026-06-29"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      },
+      {
+        "kind": "VALID",
+        "eventId": "5197e857891d0007",
+        "shipmentId": "SHP-00062",
+        "carrier": "UPSN",
+        "canonicalStatus": "IN_TRANSIT",
+        "phase": "IN_TRANSIT",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "In Transit",
+        "timestamp": "2026-06-26T12:00:00.000Z",
+        "location": {
+          "city": "Atlanta",
+          "state": "GA"
+        },
+        "commitment": {
+          "source": "PROMISED",
+          "raw": "2026-06-29",
+          "resolvedAt": "2026-06-30T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 124,
+        "rawEvent": {
+          "shipmentId": "SHP-00062",
+          "scac": "UPSN",
+          "statusCode": "IT",
+          "statusText": "In Transit",
+          "ts": "2026-06-26T12:00:00Z",
+          "city": "Atlanta",
+          "state": "GA",
+          "promisedDeliveryDate": "2026-06-29"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      }
+    ],
+    "unparseableEvents": []
+  },
+  "enrichment": {
+    "kind": "TRUSTED",
+    "data": {
+      "shipmentId": "SHP-00062",
+      "scac": "UPSN",
+      "currentStatus": "IN_TRANSIT",
+      "lastEventTime": "2026-06-26T12:00:00Z",
+      "destination": {
+        "city": "Atlanta",
+        "state": "GA"
+      }
+    },
+    "attempts": [
+      {
+        "status": 200,
+        "latency": 0,
+        "timestamp": "2026-07-22T21:59:20.248Z"
+      }
+    ]
+  },
+  "trust": {
+    "kind": "TRUSTED",
+    "warnings": [
+      "Missing origin/destination cities"
+    ]
+  },
+  "classification": {
+    "category": "STALLED",
+    "severity": "HIGH",
+    "recommendedAction": "START_LOSS_INVESTIGATION",
+    "shouldEscalateToCarrier": true,
+    "rationale": "Shipment has shown no movement since 2026-06-26, exceeding the 72-hour stall threshold by over 600 hours. Given the significant delay beyond the delivery commitment, a loss investigation is required.",
+    "evidenceEventIds": [
+      "5197e857891d0007"
+    ],
+    "confidence": 0.95
+  },
+  "finalDisposition": "CARRIER_ESCALATION"
+}

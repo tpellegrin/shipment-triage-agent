@@ -1,0 +1,263 @@
+{
+  "shipmentId": "SHP-00013",
+  "timeline": {
+    "shipmentId": "SHP-00013",
+    "carrier": "UPSN",
+    "events": [
+      {
+        "kind": "VALID",
+        "eventId": "8c8009fe259e9e10",
+        "shipmentId": "SHP-00013",
+        "carrier": "UPSN",
+        "canonicalStatus": "PICKED_UP",
+        "phase": "IN_POSSESSION",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "Picked Up",
+        "timestamp": "2026-06-27T09:00:00.000Z",
+        "location": {
+          "city": "Dallas",
+          "state": "TX"
+        },
+        "commitment": {
+          "source": "PROMISED",
+          "raw": "2026-06-26",
+          "resolvedAt": "2026-06-27T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 87,
+        "rawEvent": {
+          "shipmentId": "SHP-00013",
+          "scac": "UPSN",
+          "statusCode": "PU",
+          "statusText": "Picked Up",
+          "ts": "2026-06-27T09:00:00Z",
+          "city": "Dallas",
+          "state": "TX",
+          "promisedDeliveryDate": "2026-06-26"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      },
+      {
+        "kind": "VALID",
+        "eventId": "fdfae377f0e07594",
+        "shipmentId": "SHP-00013",
+        "carrier": "UPSN",
+        "canonicalStatus": "IN_TRANSIT",
+        "phase": "IN_TRANSIT",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "In Transit",
+        "timestamp": "2026-06-27T17:00:00.000Z",
+        "location": {
+          "city": "Memphis",
+          "state": "TN"
+        },
+        "commitment": {
+          "source": "PROMISED",
+          "raw": "2026-06-26",
+          "resolvedAt": "2026-06-27T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 116,
+        "rawEvent": {
+          "shipmentId": "SHP-00013",
+          "scac": "UPSN",
+          "statusCode": "IT",
+          "statusText": "In Transit",
+          "ts": "2026-06-27T17:00:00Z",
+          "city": "Memphis",
+          "state": "TN",
+          "promisedDeliveryDate": "2026-06-26"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      },
+      {
+        "kind": "VALID",
+        "eventId": "acdc0a57136dc51c",
+        "shipmentId": "SHP-00013",
+        "carrier": "UPSN",
+        "canonicalStatus": "EXCEPTION",
+        "phase": "AT_FACILITY",
+        "operationalCondition": "HELD",
+        "rawStatus": "Held at Facility",
+        "rawReason": "Held at Facility",
+        "timestamp": "2026-06-27T21:00:00.000Z",
+        "location": {
+          "city": "Tampa",
+          "state": "FL"
+        },
+        "commitment": {
+          "source": "PROMISED",
+          "raw": "2026-06-26",
+          "resolvedAt": "2026-06-27T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 245,
+        "rawEvent": {
+          "shipmentId": "SHP-00013",
+          "scac": "UPSN",
+          "statusCode": "HL",
+          "statusText": "Held at Facility",
+          "ts": "2026-06-27T21:00:00Z",
+          "city": "Tampa",
+          "state": "FL",
+          "promisedDeliveryDate": "2026-06-26"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": false
+      }
+    ],
+    "validEvents": [
+      {
+        "kind": "VALID",
+        "eventId": "8c8009fe259e9e10",
+        "shipmentId": "SHP-00013",
+        "carrier": "UPSN",
+        "canonicalStatus": "PICKED_UP",
+        "phase": "IN_POSSESSION",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "Picked Up",
+        "timestamp": "2026-06-27T09:00:00.000Z",
+        "location": {
+          "city": "Dallas",
+          "state": "TX"
+        },
+        "commitment": {
+          "source": "PROMISED",
+          "raw": "2026-06-26",
+          "resolvedAt": "2026-06-27T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 87,
+        "rawEvent": {
+          "shipmentId": "SHP-00013",
+          "scac": "UPSN",
+          "statusCode": "PU",
+          "statusText": "Picked Up",
+          "ts": "2026-06-27T09:00:00Z",
+          "city": "Dallas",
+          "state": "TX",
+          "promisedDeliveryDate": "2026-06-26"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      },
+      {
+        "kind": "VALID",
+        "eventId": "fdfae377f0e07594",
+        "shipmentId": "SHP-00013",
+        "carrier": "UPSN",
+        "canonicalStatus": "IN_TRANSIT",
+        "phase": "IN_TRANSIT",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "In Transit",
+        "timestamp": "2026-06-27T17:00:00.000Z",
+        "location": {
+          "city": "Memphis",
+          "state": "TN"
+        },
+        "commitment": {
+          "source": "PROMISED",
+          "raw": "2026-06-26",
+          "resolvedAt": "2026-06-27T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 116,
+        "rawEvent": {
+          "shipmentId": "SHP-00013",
+          "scac": "UPSN",
+          "statusCode": "IT",
+          "statusText": "In Transit",
+          "ts": "2026-06-27T17:00:00Z",
+          "city": "Memphis",
+          "state": "TN",
+          "promisedDeliveryDate": "2026-06-26"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      },
+      {
+        "kind": "VALID",
+        "eventId": "acdc0a57136dc51c",
+        "shipmentId": "SHP-00013",
+        "carrier": "UPSN",
+        "canonicalStatus": "EXCEPTION",
+        "phase": "AT_FACILITY",
+        "operationalCondition": "HELD",
+        "rawStatus": "Held at Facility",
+        "rawReason": "Held at Facility",
+        "timestamp": "2026-06-27T21:00:00.000Z",
+        "location": {
+          "city": "Tampa",
+          "state": "FL"
+        },
+        "commitment": {
+          "source": "PROMISED",
+          "raw": "2026-06-26",
+          "resolvedAt": "2026-06-27T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 245,
+        "rawEvent": {
+          "shipmentId": "SHP-00013",
+          "scac": "UPSN",
+          "statusCode": "HL",
+          "statusText": "Held at Facility",
+          "ts": "2026-06-27T21:00:00Z",
+          "city": "Tampa",
+          "state": "FL",
+          "promisedDeliveryDate": "2026-06-26"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": false
+      }
+    ],
+    "unparseableEvents": []
+  },
+  "enrichment": {
+    "kind": "TRUSTED",
+    "data": {
+      "shipmentId": "SHP-00013",
+      "scac": "UPSN",
+      "currentStatus": "HELD",
+      "lastEventTime": "2026-06-27T21:00:00Z"
+    },
+    "attempts": [
+      {
+        "status": 500,
+        "latency": 0,
+        "timestamp": "2026-07-22T21:59:20.248Z"
+      },
+      {
+        "status": 200,
+        "latency": 0,
+        "timestamp": "2026-07-22T21:59:20.248Z"
+      }
+    ]
+  },
+  "trust": {
+    "kind": "TRUSTED",
+    "warnings": [
+      "Missing origin/destination cities"
+    ]
+  },
+  "classification": {
+    "category": "STALLED",
+    "severity": "HIGH",
+    "recommendedAction": "VERIFY_WITH_CARRIER",
+    "shouldEscalateToCarrier": true,
+    "rationale": "Shipment has been stalled at the Tampa, FL facility since 2026-06-27 with no updates for over 600 hours, significantly exceeding the delivery commitment and standard transit thresholds.",
+    "evidenceEventIds": [
+      "acdc0a57136dc51c"
+    ],
+    "confidence": 0.95
+  },
+  "finalDisposition": "CARRIER_ESCALATION"
+}

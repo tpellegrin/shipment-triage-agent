@@ -1,0 +1,116 @@
+{
+  "shipmentId": "SHP-00103",
+  "timeline": {
+    "shipmentId": "SHP-00103",
+    "carrier": "UPSN",
+    "events": [
+      {
+        "kind": "VALID",
+        "eventId": "f736faaa32096c2c",
+        "shipmentId": "SHP-00103",
+        "carrier": "UPSN",
+        "canonicalStatus": "IN_TRANSIT",
+        "phase": "IN_TRANSIT",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "In Transit",
+        "timestamp": "2026-06-28T18:00:00.000Z",
+        "location": {
+          "city": "Atlanta",
+          "state": "GA"
+        },
+        "commitment": {
+          "source": "PROMISED",
+          "raw": "2026-07-01",
+          "resolvedAt": "2026-07-02T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 38,
+        "rawEvent": {
+          "shipmentId": "SHP-00103",
+          "scac": "UPSN",
+          "statusCode": "IT",
+          "statusText": "In Transit",
+          "ts": "2026-06-28T18:00:00Z",
+          "city": "Atlanta",
+          "state": "GA",
+          "promisedDeliveryDate": "2026-07-01"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      }
+    ],
+    "validEvents": [
+      {
+        "kind": "VALID",
+        "eventId": "f736faaa32096c2c",
+        "shipmentId": "SHP-00103",
+        "carrier": "UPSN",
+        "canonicalStatus": "IN_TRANSIT",
+        "phase": "IN_TRANSIT",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "In Transit",
+        "timestamp": "2026-06-28T18:00:00.000Z",
+        "location": {
+          "city": "Atlanta",
+          "state": "GA"
+        },
+        "commitment": {
+          "source": "PROMISED",
+          "raw": "2026-07-01",
+          "resolvedAt": "2026-07-02T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 38,
+        "rawEvent": {
+          "shipmentId": "SHP-00103",
+          "scac": "UPSN",
+          "statusCode": "IT",
+          "statusText": "In Transit",
+          "ts": "2026-06-28T18:00:00Z",
+          "city": "Atlanta",
+          "state": "GA",
+          "promisedDeliveryDate": "2026-07-01"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      }
+    ],
+    "unparseableEvents": []
+  },
+  "enrichment": {
+    "kind": "TRUSTED",
+    "data": {
+      "shipmentId": "SHP-00103",
+      "scac": "UPSN",
+      "currentStatus": "IN_TRANSIT",
+      "lastEventTime": "2026-06-28T18:00:00Z"
+    },
+    "attempts": [
+      {
+        "status": 200,
+        "latency": 0,
+        "timestamp": "2026-07-22T21:59:20.248Z"
+      }
+    ]
+  },
+  "trust": {
+    "kind": "TRUSTED",
+    "warnings": [
+      "Missing origin/destination cities"
+    ]
+  },
+  "classification": {
+    "category": "STALLED",
+    "severity": "CRITICAL",
+    "recommendedAction": "START_LOSS_INVESTIGATION",
+    "shouldEscalateToCarrier": true,
+    "rationale": "Shipment has been in transit since 2026-06-28 with no updates for over 24 days, significantly exceeding the delivery commitment date of 2026-07-01. The lack of movement indicates a high probability of loss.",
+    "evidenceEventIds": [
+      "f736faaa32096c2c"
+    ],
+    "confidence": 0.95
+  },
+  "finalDisposition": "CARRIER_ESCALATION"
+}

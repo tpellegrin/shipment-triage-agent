@@ -1,0 +1,237 @@
+{
+  "shipmentId": "SHP-00058",
+  "timeline": {
+    "shipmentId": "SHP-00058",
+    "carrier": "UPSN",
+    "events": [
+      {
+        "kind": "VALID",
+        "eventId": "02acb231616aa705",
+        "shipmentId": "SHP-00058",
+        "carrier": "UPSN",
+        "canonicalStatus": "IN_TRANSIT",
+        "phase": "IN_TRANSIT",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "Departed Facility",
+        "timestamp": "2026-06-28T11:00:00.000Z",
+        "location": {
+          "city": "Newark",
+          "state": "NJ"
+        },
+        "commitment": {
+          "source": "PROMISED",
+          "raw": "2026-06-25",
+          "resolvedAt": "2026-06-26T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 132,
+        "rawEvent": {
+          "shipmentId": "SHP-00058",
+          "scac": "UPSN",
+          "statusCode": "DP",
+          "statusText": "Departed Facility",
+          "ts": "2026-06-28T11:00:00Z",
+          "city": "Newark",
+          "state": "NJ",
+          "promisedDeliveryDate": "2026-06-25"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      },
+      {
+        "kind": "VALID",
+        "eventId": "f13e43fdcd9c9f1b",
+        "shipmentId": "SHP-00058",
+        "carrier": "UPSN",
+        "canonicalStatus": "EXCEPTION",
+        "phase": "UNKNOWN",
+        "operationalCondition": "UNKNOWN_EXCEPTION",
+        "rawStatus": "Exception",
+        "rawReason": "Exception",
+        "timestamp": "2026-06-28T14:00:00.000Z",
+        "location": {
+          "city": "Phoenix",
+          "state": "AZ"
+        },
+        "commitment": {
+          "source": "PROMISED",
+          "raw": "2026-06-25",
+          "resolvedAt": "2026-06-26T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 106,
+        "rawEvent": {
+          "shipmentId": "SHP-00058",
+          "scac": "UPSN",
+          "statusCode": "EX",
+          "statusText": "Exception",
+          "ts": "2026-06-28T14:00:00Z",
+          "city": "Phoenix",
+          "state": "AZ",
+          "promisedDeliveryDate": "2026-06-25"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": false
+      }
+    ],
+    "validEvents": [
+      {
+        "kind": "VALID",
+        "eventId": "02acb231616aa705",
+        "shipmentId": "SHP-00058",
+        "carrier": "UPSN",
+        "canonicalStatus": "IN_TRANSIT",
+        "phase": "IN_TRANSIT",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "Departed Facility",
+        "timestamp": "2026-06-28T11:00:00.000Z",
+        "location": {
+          "city": "Newark",
+          "state": "NJ"
+        },
+        "commitment": {
+          "source": "PROMISED",
+          "raw": "2026-06-25",
+          "resolvedAt": "2026-06-26T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 132,
+        "rawEvent": {
+          "shipmentId": "SHP-00058",
+          "scac": "UPSN",
+          "statusCode": "DP",
+          "statusText": "Departed Facility",
+          "ts": "2026-06-28T11:00:00Z",
+          "city": "Newark",
+          "state": "NJ",
+          "promisedDeliveryDate": "2026-06-25"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      },
+      {
+        "kind": "VALID",
+        "eventId": "f13e43fdcd9c9f1b",
+        "shipmentId": "SHP-00058",
+        "carrier": "UPSN",
+        "canonicalStatus": "EXCEPTION",
+        "phase": "UNKNOWN",
+        "operationalCondition": "UNKNOWN_EXCEPTION",
+        "rawStatus": "Exception",
+        "rawReason": "Exception",
+        "timestamp": "2026-06-28T14:00:00.000Z",
+        "location": {
+          "city": "Phoenix",
+          "state": "AZ"
+        },
+        "commitment": {
+          "source": "PROMISED",
+          "raw": "2026-06-25",
+          "resolvedAt": "2026-06-26T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 106,
+        "rawEvent": {
+          "shipmentId": "SHP-00058",
+          "scac": "UPSN",
+          "statusCode": "EX",
+          "statusText": "Exception",
+          "ts": "2026-06-28T14:00:00Z",
+          "city": "Phoenix",
+          "state": "AZ",
+          "promisedDeliveryDate": "2026-06-25"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": false
+      }
+    ],
+    "unparseableEvents": []
+  },
+  "enrichment": {
+    "kind": "TRUSTED",
+    "data": {
+      "shipmentId": "SHP-00058",
+      "scac": "UPSN",
+      "currentStatus": "EXCEPTION",
+      "statusReason": "DAMAGED",
+      "lastEventTime": "2026-06-28T14:00:00Z",
+      "promisedDeliveryDate": "2026-06-25",
+      "estimatedDeliveryDate": "2026-06-25",
+      "origin": {
+        "city": "Reno",
+        "state": "NV"
+      },
+      "destination": {
+        "city": "Phoenix",
+        "state": "AZ"
+      },
+      "referenceNumbers": {
+        "orderId": "ORD-826579",
+        "poNumber": "PO-80576",
+        "bolNumber": "BOL-1754179"
+      },
+      "pieces": 8,
+      "weightLbs": 778,
+      "scanHistory": [
+        {
+          "time": "2026-06-27T14:00:00Z",
+          "status": "PICKED_UP",
+          "city": "Phoenix",
+          "state": "AZ"
+        },
+        {
+          "time": "2026-06-27T23:00:00Z",
+          "status": "IN_TRANSIT",
+          "city": "Portland",
+          "state": "OR"
+        },
+        {
+          "time": "2026-06-28T07:00:00Z",
+          "status": "ARRIVED_FACILITY",
+          "city": "Dallas",
+          "state": "TX"
+        },
+        {
+          "time": "2026-06-28T11:00:00Z",
+          "status": "DEPARTED_FACILITY",
+          "city": "Newark",
+          "state": "NJ"
+        },
+        {
+          "time": "2026-06-28T14:00:00Z",
+          "status": "EXCEPTION",
+          "city": "Phoenix",
+          "state": "AZ"
+        }
+      ],
+      "exceptionNotes": "DAMAGED reported by carrier"
+    },
+    "attempts": [
+      {
+        "status": 200,
+        "latency": 0,
+        "timestamp": "2026-07-22T21:59:20.248Z"
+      }
+    ]
+  },
+  "trust": {
+    "kind": "TRUSTED",
+    "warnings": []
+  },
+  "classification": {
+    "category": "DAMAGE",
+    "severity": "CRITICAL",
+    "recommendedAction": "START_DAMAGE_CLAIM",
+    "shouldEscalateToCarrier": true,
+    "rationale": "Shipment SHP-00058 has been stalled for over 587 hours and is explicitly marked as DAMAGED by the carrier in the enrichment data. Given the significant delay and confirmed damage status, a damage claim must be initiated immediately.",
+    "evidenceEventIds": [
+      "f13e43fdcd9c9f1b"
+    ],
+    "confidence": 0.95
+  },
+  "finalDisposition": "CARRIER_ESCALATION"
+}

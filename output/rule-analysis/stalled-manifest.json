@@ -1,0 +1,1161 @@
+{
+  "generatedAt": "2026-07-22T21:59:20.270Z",
+  "asOf": "2026-07-22T21:59:20.248Z",
+  "rulePolicy": {
+    "rulePolicyVersion": "v1",
+    "stalledPolicy": {
+      "requiresMeaningfulProgress": true,
+      "inTransitThresholdHours": 72,
+      "outForDeliveryThresholdHours": 24,
+      "exceptionOnlyCountsAsStalled": false
+    },
+    "overduePolicy": {
+      "gracePeriodHours": 12,
+      "fallbackTimezoneLabel": "US/Central (fallback)"
+    },
+    "historicalFeedWarnAgeHours": 96
+  },
+  "totals": {
+    "shipmentsAudited": 69,
+    "stalled": 54,
+    "stalledSuppressed": 15,
+    "exceptionOnly": 14,
+    "stalledWithPriorMeaningfulProgress": 54
+  },
+  "invariants": {
+    "everyStalledHasMeaningfulProgress": true,
+    "noExceptionOnlyIsStalled": true,
+    "noTerminalIsStalled": true
+  },
+  "entries": [
+    {
+      "shipmentId": "SHP-00001",
+      "matched": false,
+      "activePhase": "OUT_FOR_DELIVERY",
+      "latestEventId": "6c7b751b71fbfe39",
+      "applicableThresholdHours": 24,
+      "hasPriorMeaningfulProgress": false,
+      "hasActiveExplicitException": true,
+      "exceptionOnlyTimeline": true,
+      "suppressions": [
+        "Exception-only history: no meaningful physical progress ever recorded"
+      ],
+      "reasons": []
+    },
+    {
+      "shipmentId": "SHP-00003",
+      "matched": true,
+      "activePhase": "IN_TRANSIT",
+      "latestEventId": "bce2dbfbff723425",
+      "latestMeaningfulProgressEventId": "d64bba7df450aac8",
+      "latestMeaningfulProgressAt": "2026-06-29T01:00:00.000Z",
+      "elapsedSinceMeaningfulProgressHours": 572.99,
+      "applicableThresholdHours": 24,
+      "hasPriorMeaningfulProgress": true,
+      "hasActiveExplicitException": true,
+      "exceptionOnlyTimeline": false,
+      "suppressions": [],
+      "reasons": [
+        "No meaningful progress for 573.0h from phase OUT_FOR_DELIVERY (threshold 24h)"
+      ]
+    },
+    {
+      "shipmentId": "SHP-00004",
+      "matched": true,
+      "activePhase": "OUT_FOR_DELIVERY",
+      "latestEventId": "4f6a3e877534816d",
+      "latestMeaningfulProgressEventId": "743dfe528002e63b",
+      "latestMeaningfulProgressAt": "2026-06-28T05:00:00.000Z",
+      "elapsedSinceMeaningfulProgressHours": 592.99,
+      "applicableThresholdHours": 72,
+      "hasPriorMeaningfulProgress": true,
+      "hasActiveExplicitException": true,
+      "exceptionOnlyTimeline": false,
+      "suppressions": [],
+      "reasons": [
+        "No meaningful progress for 593.0h from phase AT_FACILITY (threshold 72h)"
+      ]
+    },
+    {
+      "shipmentId": "SHP-00005",
+      "matched": true,
+      "activePhase": "OUT_FOR_DELIVERY",
+      "latestEventId": "69addeaddb54687e",
+      "latestMeaningfulProgressEventId": "1c90dd550433e982",
+      "latestMeaningfulProgressAt": "2026-06-28T06:00:00.000Z",
+      "elapsedSinceMeaningfulProgressHours": 591.99,
+      "applicableThresholdHours": 72,
+      "hasPriorMeaningfulProgress": true,
+      "hasActiveExplicitException": true,
+      "exceptionOnlyTimeline": false,
+      "suppressions": [],
+      "reasons": [
+        "No meaningful progress for 592.0h from phase IN_TRANSIT (threshold 72h)"
+      ]
+    },
+    {
+      "shipmentId": "SHP-00010",
+      "matched": true,
+      "activePhase": "AT_FACILITY",
+      "latestEventId": "14feb4a0608bf217",
+      "latestMeaningfulProgressEventId": "30c23d1b9aa19b5f",
+      "latestMeaningfulProgressAt": "2026-06-28T16:00:00.000Z",
+      "elapsedSinceMeaningfulProgressHours": 581.99,
+      "applicableThresholdHours": 72,
+      "hasPriorMeaningfulProgress": true,
+      "hasActiveExplicitException": true,
+      "exceptionOnlyTimeline": false,
+      "suppressions": [],
+      "reasons": [
+        "No meaningful progress for 582.0h from phase IN_TRANSIT (threshold 72h)"
+      ]
+    },
+    {
+      "shipmentId": "SHP-00013",
+      "matched": true,
+      "activePhase": "AT_FACILITY",
+      "latestEventId": "acdc0a57136dc51c",
+      "latestMeaningfulProgressEventId": "fdfae377f0e07594",
+      "latestMeaningfulProgressAt": "2026-06-27T17:00:00.000Z",
+      "elapsedSinceMeaningfulProgressHours": 604.99,
+      "applicableThresholdHours": 72,
+      "hasPriorMeaningfulProgress": true,
+      "hasActiveExplicitException": true,
+      "exceptionOnlyTimeline": false,
+      "suppressions": [],
+      "reasons": [
+        "No meaningful progress for 605.0h from phase IN_TRANSIT (threshold 72h)"
+      ]
+    },
+    {
+      "shipmentId": "SHP-00014",
+      "matched": true,
+      "activePhase": "IN_TRANSIT",
+      "latestEventId": "fa8db4dd1b7d9d8c",
+      "latestMeaningfulProgressEventId": "fa8db4dd1b7d9d8c",
+      "latestMeaningfulProgressAt": "2026-06-28T23:00:00.000Z",
+      "elapsedSinceMeaningfulProgressHours": 574.99,
+      "applicableThresholdHours": 72,
+      "hasPriorMeaningfulProgress": true,
+      "hasActiveExplicitException": false,
+      "exceptionOnlyTimeline": false,
+      "suppressions": [],
+      "reasons": [
+        "No meaningful progress for 575.0h from phase IN_TRANSIT (threshold 72h)"
+      ]
+    },
+    {
+      "shipmentId": "SHP-00015",
+      "matched": false,
+      "activePhase": "OUT_FOR_DELIVERY",
+      "latestEventId": "7a30006efb683da5",
+      "applicableThresholdHours": 24,
+      "hasPriorMeaningfulProgress": false,
+      "hasActiveExplicitException": true,
+      "exceptionOnlyTimeline": true,
+      "suppressions": [
+        "Exception-only history: no meaningful physical progress ever recorded"
+      ],
+      "reasons": []
+    },
+    {
+      "shipmentId": "SHP-00017",
+      "matched": false,
+      "activePhase": "OUT_FOR_DELIVERY",
+      "latestEventId": "28da81a38e78c3f8",
+      "applicableThresholdHours": 24,
+      "hasPriorMeaningfulProgress": false,
+      "hasActiveExplicitException": true,
+      "exceptionOnlyTimeline": true,
+      "suppressions": [
+        "Exception-only history: no meaningful physical progress ever recorded"
+      ],
+      "reasons": []
+    },
+    {
+      "shipmentId": "SHP-00018",
+      "matched": true,
+      "activePhase": "IN_TRANSIT",
+      "latestEventId": "85824415b8f8e9f8",
+      "latestMeaningfulProgressEventId": "fc879df4f608f741",
+      "latestMeaningfulProgressAt": "2026-06-29T00:00:00.000Z",
+      "elapsedSinceMeaningfulProgressHours": 573.99,
+      "applicableThresholdHours": 72,
+      "hasPriorMeaningfulProgress": true,
+      "hasActiveExplicitException": false,
+      "exceptionOnlyTimeline": false,
+      "suppressions": [],
+      "reasons": [
+        "No meaningful progress for 574.0h from phase AT_FACILITY (threshold 72h)"
+      ]
+    },
+    {
+      "shipmentId": "SHP-00019",
+      "matched": false,
+      "activePhase": "IN_TRANSIT",
+      "latestEventId": "062996e492befee5",
+      "applicableThresholdHours": 72,
+      "hasPriorMeaningfulProgress": false,
+      "hasActiveExplicitException": true,
+      "exceptionOnlyTimeline": true,
+      "suppressions": [
+        "Exception-only history: no meaningful physical progress ever recorded"
+      ],
+      "reasons": []
+    },
+    {
+      "shipmentId": "SHP-00020",
+      "matched": true,
+      "activePhase": "OUT_FOR_DELIVERY",
+      "latestEventId": "698beb0dd5584b1e",
+      "latestMeaningfulProgressEventId": "9469278e702c3a9c",
+      "latestMeaningfulProgressAt": "2026-06-29T06:00:00.000Z",
+      "elapsedSinceMeaningfulProgressHours": 567.99,
+      "applicableThresholdHours": 72,
+      "hasPriorMeaningfulProgress": true,
+      "hasActiveExplicitException": true,
+      "exceptionOnlyTimeline": false,
+      "suppressions": [],
+      "reasons": [
+        "No meaningful progress for 568.0h from phase AT_FACILITY (threshold 72h)"
+      ]
+    },
+    {
+      "shipmentId": "SHP-00021",
+      "matched": true,
+      "activePhase": "IN_TRANSIT",
+      "latestEventId": "8535a85096c9c9a9",
+      "latestMeaningfulProgressEventId": "1799e2d4f2128a48",
+      "latestMeaningfulProgressAt": "2026-06-25T12:00:00.000Z",
+      "elapsedSinceMeaningfulProgressHours": 657.99,
+      "applicableThresholdHours": 72,
+      "hasPriorMeaningfulProgress": true,
+      "hasActiveExplicitException": false,
+      "exceptionOnlyTimeline": false,
+      "suppressions": [],
+      "reasons": [
+        "No meaningful progress for 658.0h from phase IN_TRANSIT (threshold 72h)"
+      ]
+    },
+    {
+      "shipmentId": "SHP-00023",
+      "matched": true,
+      "activePhase": "IN_TRANSIT",
+      "latestEventId": "8f7019db4b0401af",
+      "latestMeaningfulProgressEventId": "13d777d36c9794e6",
+      "latestMeaningfulProgressAt": "2026-06-28T00:00:00.000Z",
+      "elapsedSinceMeaningfulProgressHours": 597.99,
+      "applicableThresholdHours": 72,
+      "hasPriorMeaningfulProgress": true,
+      "hasActiveExplicitException": true,
+      "exceptionOnlyTimeline": false,
+      "suppressions": [],
+      "reasons": [
+        "No meaningful progress for 598.0h from phase AT_FACILITY (threshold 72h)"
+      ]
+    },
+    {
+      "shipmentId": "SHP-00024",
+      "matched": true,
+      "activePhase": "IN_TRANSIT",
+      "latestEventId": "822af42cc089a76c",
+      "latestMeaningfulProgressEventId": "26c2d021786f86b1",
+      "latestMeaningfulProgressAt": "2026-06-28T18:00:00.000Z",
+      "elapsedSinceMeaningfulProgressHours": 579.99,
+      "applicableThresholdHours": 72,
+      "hasPriorMeaningfulProgress": true,
+      "hasActiveExplicitException": false,
+      "exceptionOnlyTimeline": false,
+      "suppressions": [],
+      "reasons": [
+        "No meaningful progress for 580.0h from phase AT_FACILITY (threshold 72h)"
+      ]
+    },
+    {
+      "shipmentId": "SHP-00025",
+      "matched": true,
+      "activePhase": "IN_TRANSIT",
+      "latestEventId": "89246c5855a4fc0b",
+      "latestMeaningfulProgressEventId": "89246c5855a4fc0b",
+      "latestMeaningfulProgressAt": "2026-06-28T19:00:00.000Z",
+      "elapsedSinceMeaningfulProgressHours": 578.99,
+      "applicableThresholdHours": 72,
+      "hasPriorMeaningfulProgress": true,
+      "hasActiveExplicitException": false,
+      "exceptionOnlyTimeline": false,
+      "suppressions": [],
+      "reasons": [
+        "No meaningful progress for 579.0h from phase IN_TRANSIT (threshold 72h)"
+      ]
+    },
+    {
+      "shipmentId": "SHP-00029",
+      "matched": true,
+      "activePhase": "IN_TRANSIT",
+      "latestEventId": "f8ccb3817c796086",
+      "latestMeaningfulProgressEventId": "925d49bd57a6b2ef",
+      "latestMeaningfulProgressAt": "2026-06-22T05:00:00.000Z",
+      "elapsedSinceMeaningfulProgressHours": 736.99,
+      "applicableThresholdHours": 24,
+      "hasPriorMeaningfulProgress": true,
+      "hasActiveExplicitException": false,
+      "exceptionOnlyTimeline": false,
+      "suppressions": [],
+      "reasons": [
+        "No meaningful progress for 737.0h from phase OUT_FOR_DELIVERY (threshold 24h)"
+      ]
+    },
+    {
+      "shipmentId": "SHP-00030",
+      "matched": true,
+      "activePhase": "AT_FACILITY",
+      "latestEventId": "02db7d7780aae5fb",
+      "latestMeaningfulProgressEventId": "9a766eaceee71a5a",
+      "latestMeaningfulProgressAt": "2026-06-29T03:00:00.000Z",
+      "elapsedSinceMeaningfulProgressHours": 570.99,
+      "applicableThresholdHours": 72,
+      "hasPriorMeaningfulProgress": true,
+      "hasActiveExplicitException": false,
+      "exceptionOnlyTimeline": false,
+      "suppressions": [],
+      "reasons": [
+        "No meaningful progress for 571.0h from phase IN_TRANSIT (threshold 72h)"
+      ]
+    },
+    {
+      "shipmentId": "SHP-00032",
+      "matched": true,
+      "activePhase": "IN_TRANSIT",
+      "latestEventId": "3247d661161370a7",
+      "latestMeaningfulProgressEventId": "1d48a29dcc040784",
+      "latestMeaningfulProgressAt": "2026-06-29T07:00:00.000Z",
+      "elapsedSinceMeaningfulProgressHours": 566.99,
+      "applicableThresholdHours": 24,
+      "hasPriorMeaningfulProgress": true,
+      "hasActiveExplicitException": false,
+      "exceptionOnlyTimeline": false,
+      "suppressions": [],
+      "reasons": [
+        "No meaningful progress for 567.0h from phase OUT_FOR_DELIVERY (threshold 24h)"
+      ]
+    },
+    {
+      "shipmentId": "SHP-00033",
+      "matched": false,
+      "activePhase": "OUT_FOR_DELIVERY",
+      "latestEventId": "307907b2ac1154c4",
+      "applicableThresholdHours": 24,
+      "hasPriorMeaningfulProgress": false,
+      "hasActiveExplicitException": true,
+      "exceptionOnlyTimeline": true,
+      "suppressions": [
+        "Exception-only history: no meaningful physical progress ever recorded"
+      ],
+      "reasons": []
+    },
+    {
+      "shipmentId": "SHP-00035",
+      "matched": false,
+      "activePhase": "DELIVERED",
+      "latestEventId": "3c6d3dcb6160a5d2",
+      "latestMeaningfulProgressEventId": "6716bd38abc98a1c",
+      "latestMeaningfulProgressAt": "2026-06-30T00:00:00.000Z",
+      "hasPriorMeaningfulProgress": true,
+      "hasActiveExplicitException": false,
+      "exceptionOnlyTimeline": false,
+      "terminalState": "DELIVERED",
+      "suppressions": [
+        "Shipment reached DELIVERED terminal state"
+      ],
+      "reasons": []
+    },
+    {
+      "shipmentId": "SHP-00036",
+      "matched": true,
+      "activePhase": "IN_TRANSIT",
+      "latestEventId": "df1814bc71848a5d",
+      "latestMeaningfulProgressEventId": "cefbf261eedc57dc",
+      "latestMeaningfulProgressAt": "2026-06-29T08:00:00.000Z",
+      "elapsedSinceMeaningfulProgressHours": 565.99,
+      "applicableThresholdHours": 72,
+      "hasPriorMeaningfulProgress": true,
+      "hasActiveExplicitException": false,
+      "exceptionOnlyTimeline": false,
+      "suppressions": [],
+      "reasons": [
+        "No meaningful progress for 566.0h from phase IN_TRANSIT (threshold 72h)"
+      ]
+    },
+    {
+      "shipmentId": "SHP-00037",
+      "matched": true,
+      "activePhase": "UNKNOWN",
+      "latestEventId": "a8f035079b4a83ff",
+      "latestMeaningfulProgressEventId": "31af5957b98b7fe1",
+      "latestMeaningfulProgressAt": "2026-06-28T10:00:00.000Z",
+      "elapsedSinceMeaningfulProgressHours": 587.99,
+      "applicableThresholdHours": 24,
+      "hasPriorMeaningfulProgress": true,
+      "hasActiveExplicitException": true,
+      "exceptionOnlyTimeline": false,
+      "suppressions": [],
+      "reasons": [
+        "No meaningful progress for 588.0h from phase OUT_FOR_DELIVERY (threshold 24h)"
+      ]
+    },
+    {
+      "shipmentId": "SHP-00038",
+      "matched": true,
+      "activePhase": "IN_TRANSIT",
+      "latestEventId": "d5ece0355c88b03d",
+      "latestMeaningfulProgressEventId": "b55a1e3e88bf5f8c",
+      "latestMeaningfulProgressAt": "2026-06-26T12:00:00.000Z",
+      "elapsedSinceMeaningfulProgressHours": 633.99,
+      "applicableThresholdHours": 72,
+      "hasPriorMeaningfulProgress": true,
+      "hasActiveExplicitException": false,
+      "exceptionOnlyTimeline": false,
+      "suppressions": [],
+      "reasons": [
+        "No meaningful progress for 634.0h from phase IN_TRANSIT (threshold 72h)"
+      ]
+    },
+    {
+      "shipmentId": "SHP-00040",
+      "matched": false,
+      "activePhase": "OUT_FOR_DELIVERY",
+      "latestEventId": "ea6c7a652f492322",
+      "applicableThresholdHours": 24,
+      "hasPriorMeaningfulProgress": false,
+      "hasActiveExplicitException": true,
+      "exceptionOnlyTimeline": true,
+      "suppressions": [
+        "Exception-only history: no meaningful physical progress ever recorded"
+      ],
+      "reasons": []
+    },
+    {
+      "shipmentId": "SHP-00041",
+      "matched": true,
+      "activePhase": "IN_TRANSIT",
+      "latestEventId": "bab8a6c3af0165f6",
+      "latestMeaningfulProgressEventId": "784e26979f5d7deb",
+      "latestMeaningfulProgressAt": "2026-06-28T10:00:00.000Z",
+      "elapsedSinceMeaningfulProgressHours": 587.99,
+      "applicableThresholdHours": 72,
+      "hasPriorMeaningfulProgress": true,
+      "hasActiveExplicitException": false,
+      "exceptionOnlyTimeline": false,
+      "suppressions": [],
+      "reasons": [
+        "No meaningful progress for 588.0h from phase IN_TRANSIT (threshold 72h)"
+      ]
+    },
+    {
+      "shipmentId": "SHP-00042",
+      "matched": true,
+      "activePhase": "IN_TRANSIT",
+      "latestEventId": "9a378991764315a7",
+      "latestMeaningfulProgressEventId": "91fecd9e541437b5",
+      "latestMeaningfulProgressAt": "2026-06-29T00:00:00.000Z",
+      "elapsedSinceMeaningfulProgressHours": 573.99,
+      "applicableThresholdHours": 72,
+      "hasPriorMeaningfulProgress": true,
+      "hasActiveExplicitException": true,
+      "exceptionOnlyTimeline": false,
+      "suppressions": [],
+      "reasons": [
+        "No meaningful progress for 574.0h from phase AT_FACILITY (threshold 72h)"
+      ]
+    },
+    {
+      "shipmentId": "SHP-00044",
+      "matched": true,
+      "activePhase": "OUT_FOR_DELIVERY",
+      "latestEventId": "a501244927f7a678",
+      "latestMeaningfulProgressEventId": "a501244927f7a678",
+      "latestMeaningfulProgressAt": "2026-06-28T21:00:00.000Z",
+      "elapsedSinceMeaningfulProgressHours": 576.99,
+      "applicableThresholdHours": 24,
+      "hasPriorMeaningfulProgress": true,
+      "hasActiveExplicitException": false,
+      "exceptionOnlyTimeline": false,
+      "suppressions": [],
+      "reasons": [
+        "No meaningful progress for 577.0h from phase OUT_FOR_DELIVERY (threshold 24h)"
+      ]
+    },
+    {
+      "shipmentId": "SHP-00046",
+      "matched": false,
+      "activePhase": "OUT_FOR_DELIVERY",
+      "latestEventId": "441e5346dd8aec84",
+      "applicableThresholdHours": 24,
+      "hasPriorMeaningfulProgress": false,
+      "hasActiveExplicitException": true,
+      "exceptionOnlyTimeline": true,
+      "suppressions": [
+        "Exception-only history: no meaningful physical progress ever recorded"
+      ],
+      "reasons": []
+    },
+    {
+      "shipmentId": "SHP-00047",
+      "matched": true,
+      "activePhase": "AT_FACILITY",
+      "latestEventId": "5c627de96cf5c50c",
+      "latestMeaningfulProgressEventId": "0155188f35e4d091",
+      "latestMeaningfulProgressAt": "2026-06-29T04:00:00.000Z",
+      "elapsedSinceMeaningfulProgressHours": 569.99,
+      "applicableThresholdHours": 72,
+      "hasPriorMeaningfulProgress": true,
+      "hasActiveExplicitException": true,
+      "exceptionOnlyTimeline": false,
+      "suppressions": [],
+      "reasons": [
+        "No meaningful progress for 570.0h from phase IN_TRANSIT (threshold 72h)"
+      ]
+    },
+    {
+      "shipmentId": "SHP-00048",
+      "matched": true,
+      "activePhase": "IN_TRANSIT",
+      "latestEventId": "3677870c7383ec0b",
+      "latestMeaningfulProgressEventId": "32c9c234a740090b",
+      "latestMeaningfulProgressAt": "2026-06-28T17:00:00.000Z",
+      "elapsedSinceMeaningfulProgressHours": 580.99,
+      "applicableThresholdHours": 24,
+      "hasPriorMeaningfulProgress": true,
+      "hasActiveExplicitException": false,
+      "exceptionOnlyTimeline": false,
+      "suppressions": [],
+      "reasons": [
+        "No meaningful progress for 581.0h from phase OUT_FOR_DELIVERY (threshold 24h)"
+      ]
+    },
+    {
+      "shipmentId": "SHP-00049",
+      "matched": true,
+      "activePhase": "IN_TRANSIT",
+      "latestEventId": "1a748500955d9651",
+      "latestMeaningfulProgressEventId": "391286410901ccd8",
+      "latestMeaningfulProgressAt": "2026-06-29T03:00:00.000Z",
+      "elapsedSinceMeaningfulProgressHours": 570.99,
+      "applicableThresholdHours": 72,
+      "hasPriorMeaningfulProgress": true,
+      "hasActiveExplicitException": false,
+      "exceptionOnlyTimeline": false,
+      "suppressions": [],
+      "reasons": [
+        "No meaningful progress for 571.0h from phase AT_FACILITY (threshold 72h)"
+      ]
+    },
+    {
+      "shipmentId": "SHP-00052",
+      "matched": true,
+      "activePhase": "UNKNOWN",
+      "latestEventId": "8213edd41c851da9",
+      "latestMeaningfulProgressEventId": "b7ffcfc342272394",
+      "latestMeaningfulProgressAt": "2026-06-28T03:00:00.000Z",
+      "elapsedSinceMeaningfulProgressHours": 594.99,
+      "applicableThresholdHours": 72,
+      "hasPriorMeaningfulProgress": true,
+      "hasActiveExplicitException": true,
+      "exceptionOnlyTimeline": false,
+      "suppressions": [],
+      "reasons": [
+        "No meaningful progress for 595.0h from phase IN_TRANSIT (threshold 72h)"
+      ]
+    },
+    {
+      "shipmentId": "SHP-00055",
+      "matched": true,
+      "activePhase": "UNKNOWN",
+      "latestEventId": "48f3a400a31f6c56",
+      "latestMeaningfulProgressEventId": "5f87c3aa2465fb8f",
+      "latestMeaningfulProgressAt": "2026-06-28T00:00:00.000Z",
+      "elapsedSinceMeaningfulProgressHours": 597.99,
+      "applicableThresholdHours": 72,
+      "hasPriorMeaningfulProgress": true,
+      "hasActiveExplicitException": true,
+      "exceptionOnlyTimeline": false,
+      "suppressions": [],
+      "reasons": [
+        "No meaningful progress for 598.0h from phase AT_FACILITY (threshold 72h)"
+      ]
+    },
+    {
+      "shipmentId": "SHP-00057",
+      "matched": true,
+      "activePhase": "OUT_FOR_DELIVERY",
+      "latestEventId": "14cc994c2665759a",
+      "latestMeaningfulProgressEventId": "14cc994c2665759a",
+      "latestMeaningfulProgressAt": "2026-06-28T22:00:00.000Z",
+      "elapsedSinceMeaningfulProgressHours": 575.99,
+      "applicableThresholdHours": 24,
+      "hasPriorMeaningfulProgress": true,
+      "hasActiveExplicitException": false,
+      "exceptionOnlyTimeline": false,
+      "suppressions": [],
+      "reasons": [
+        "No meaningful progress for 576.0h from phase OUT_FOR_DELIVERY (threshold 24h)"
+      ]
+    },
+    {
+      "shipmentId": "SHP-00058",
+      "matched": true,
+      "activePhase": "UNKNOWN",
+      "latestEventId": "f13e43fdcd9c9f1b",
+      "latestMeaningfulProgressEventId": "02acb231616aa705",
+      "latestMeaningfulProgressAt": "2026-06-28T11:00:00.000Z",
+      "elapsedSinceMeaningfulProgressHours": 586.99,
+      "applicableThresholdHours": 72,
+      "hasPriorMeaningfulProgress": true,
+      "hasActiveExplicitException": true,
+      "exceptionOnlyTimeline": false,
+      "suppressions": [],
+      "reasons": [
+        "No meaningful progress for 587.0h from phase IN_TRANSIT (threshold 72h)"
+      ]
+    },
+    {
+      "shipmentId": "SHP-00059",
+      "matched": true,
+      "activePhase": "UNKNOWN",
+      "latestEventId": "a6f84a80fa927a5e",
+      "latestMeaningfulProgressEventId": "ee8672578f90dbc7",
+      "latestMeaningfulProgressAt": "2026-06-28T16:00:00.000Z",
+      "elapsedSinceMeaningfulProgressHours": 581.99,
+      "applicableThresholdHours": 24,
+      "hasPriorMeaningfulProgress": true,
+      "hasActiveExplicitException": true,
+      "exceptionOnlyTimeline": false,
+      "suppressions": [],
+      "reasons": [
+        "No meaningful progress for 582.0h from phase OUT_FOR_DELIVERY (threshold 24h)"
+      ]
+    },
+    {
+      "shipmentId": "SHP-00060",
+      "matched": true,
+      "activePhase": "IN_TRANSIT",
+      "latestEventId": "13e94656f580e542",
+      "latestMeaningfulProgressEventId": "13e94656f580e542",
+      "latestMeaningfulProgressAt": "2026-06-29T01:00:00.000Z",
+      "elapsedSinceMeaningfulProgressHours": 572.99,
+      "applicableThresholdHours": 72,
+      "hasPriorMeaningfulProgress": true,
+      "hasActiveExplicitException": false,
+      "exceptionOnlyTimeline": false,
+      "suppressions": [],
+      "reasons": [
+        "No meaningful progress for 573.0h from phase IN_TRANSIT (threshold 72h)"
+      ]
+    },
+    {
+      "shipmentId": "SHP-00061",
+      "matched": true,
+      "activePhase": "AT_FACILITY",
+      "latestEventId": "e732540bb93ccddc",
+      "latestMeaningfulProgressEventId": "bf6c4db4f0d55014",
+      "latestMeaningfulProgressAt": "2026-06-28T18:00:00.000Z",
+      "elapsedSinceMeaningfulProgressHours": 579.99,
+      "applicableThresholdHours": 24,
+      "hasPriorMeaningfulProgress": true,
+      "hasActiveExplicitException": true,
+      "exceptionOnlyTimeline": false,
+      "suppressions": [],
+      "reasons": [
+        "No meaningful progress for 580.0h from phase OUT_FOR_DELIVERY (threshold 24h)"
+      ]
+    },
+    {
+      "shipmentId": "SHP-00062",
+      "matched": true,
+      "activePhase": "IN_TRANSIT",
+      "latestEventId": "5197e857891d0007",
+      "latestMeaningfulProgressEventId": "5197e857891d0007",
+      "latestMeaningfulProgressAt": "2026-06-26T12:00:00.000Z",
+      "elapsedSinceMeaningfulProgressHours": 633.99,
+      "applicableThresholdHours": 72,
+      "hasPriorMeaningfulProgress": true,
+      "hasActiveExplicitException": false,
+      "exceptionOnlyTimeline": false,
+      "suppressions": [],
+      "reasons": [
+        "No meaningful progress for 634.0h from phase IN_TRANSIT (threshold 72h)"
+      ]
+    },
+    {
+      "shipmentId": "SHP-00063",
+      "matched": true,
+      "activePhase": "OUT_FOR_DELIVERY",
+      "latestEventId": "66be8df8390a2e39",
+      "latestMeaningfulProgressEventId": "66be8df8390a2e39",
+      "latestMeaningfulProgressAt": "2026-06-28T03:00:00.000Z",
+      "elapsedSinceMeaningfulProgressHours": 594.99,
+      "applicableThresholdHours": 24,
+      "hasPriorMeaningfulProgress": true,
+      "hasActiveExplicitException": false,
+      "exceptionOnlyTimeline": false,
+      "suppressions": [],
+      "reasons": [
+        "No meaningful progress for 595.0h from phase OUT_FOR_DELIVERY (threshold 24h)"
+      ]
+    },
+    {
+      "shipmentId": "SHP-00067",
+      "matched": false,
+      "activePhase": "UNKNOWN",
+      "latestEventId": "df69746e59017f0a",
+      "hasPriorMeaningfulProgress": false,
+      "hasActiveExplicitException": true,
+      "exceptionOnlyTimeline": true,
+      "suppressions": [
+        "Exception-only history: no meaningful physical progress ever recorded"
+      ],
+      "reasons": []
+    },
+    {
+      "shipmentId": "SHP-00068",
+      "matched": true,
+      "activePhase": "OUT_FOR_DELIVERY",
+      "latestEventId": "1fc6241a217d2dbd",
+      "latestMeaningfulProgressEventId": "8d81cd4f8f3b77ac",
+      "latestMeaningfulProgressAt": "2026-06-29T00:00:00.000Z",
+      "elapsedSinceMeaningfulProgressHours": 573.99,
+      "applicableThresholdHours": 72,
+      "hasPriorMeaningfulProgress": true,
+      "hasActiveExplicitException": true,
+      "exceptionOnlyTimeline": false,
+      "suppressions": [],
+      "reasons": [
+        "No meaningful progress for 574.0h from phase AT_FACILITY (threshold 72h)"
+      ]
+    },
+    {
+      "shipmentId": "SHP-00070",
+      "matched": true,
+      "activePhase": "IN_TRANSIT",
+      "latestEventId": "2069ad8778d75b96",
+      "latestMeaningfulProgressEventId": "11976d8a3dccace8",
+      "latestMeaningfulProgressAt": "2026-06-28T19:00:00.000Z",
+      "elapsedSinceMeaningfulProgressHours": 578.99,
+      "applicableThresholdHours": 72,
+      "hasPriorMeaningfulProgress": true,
+      "hasActiveExplicitException": false,
+      "exceptionOnlyTimeline": false,
+      "suppressions": [],
+      "reasons": [
+        "No meaningful progress for 579.0h from phase IN_TRANSIT (threshold 72h)"
+      ]
+    },
+    {
+      "shipmentId": "SHP-00072",
+      "matched": true,
+      "activePhase": "IN_TRANSIT",
+      "latestEventId": "ab405ca7d3cd1e1c",
+      "latestMeaningfulProgressEventId": "941042d62c3e4454",
+      "latestMeaningfulProgressAt": "2026-06-27T20:00:00.000Z",
+      "elapsedSinceMeaningfulProgressHours": 601.99,
+      "applicableThresholdHours": 72,
+      "hasPriorMeaningfulProgress": true,
+      "hasActiveExplicitException": true,
+      "exceptionOnlyTimeline": false,
+      "suppressions": [],
+      "reasons": [
+        "No meaningful progress for 602.0h from phase AT_FACILITY (threshold 72h)"
+      ]
+    },
+    {
+      "shipmentId": "SHP-00073",
+      "matched": false,
+      "activePhase": "OUT_FOR_DELIVERY",
+      "latestEventId": "f3a764792e7796a3",
+      "applicableThresholdHours": 24,
+      "hasPriorMeaningfulProgress": false,
+      "hasActiveExplicitException": true,
+      "exceptionOnlyTimeline": true,
+      "suppressions": [
+        "Exception-only history: no meaningful physical progress ever recorded"
+      ],
+      "reasons": []
+    },
+    {
+      "shipmentId": "SHP-00078",
+      "matched": true,
+      "activePhase": "IN_TRANSIT",
+      "latestEventId": "c7c234bd14084393",
+      "latestMeaningfulProgressEventId": "c7c234bd14084393",
+      "latestMeaningfulProgressAt": "2026-06-29T02:00:00.000Z",
+      "elapsedSinceMeaningfulProgressHours": 571.99,
+      "applicableThresholdHours": 72,
+      "hasPriorMeaningfulProgress": true,
+      "hasActiveExplicitException": false,
+      "exceptionOnlyTimeline": false,
+      "suppressions": [],
+      "reasons": [
+        "No meaningful progress for 572.0h from phase IN_TRANSIT (threshold 72h)"
+      ]
+    },
+    {
+      "shipmentId": "SHP-00079",
+      "matched": true,
+      "activePhase": "AT_FACILITY",
+      "latestEventId": "7243d5a9c2392d3c",
+      "latestMeaningfulProgressEventId": "7243d5a9c2392d3c",
+      "latestMeaningfulProgressAt": "2026-06-28T00:00:00.000Z",
+      "elapsedSinceMeaningfulProgressHours": 597.99,
+      "applicableThresholdHours": 72,
+      "hasPriorMeaningfulProgress": true,
+      "hasActiveExplicitException": false,
+      "exceptionOnlyTimeline": false,
+      "suppressions": [],
+      "reasons": [
+        "No meaningful progress for 598.0h from phase AT_FACILITY (threshold 72h)"
+      ]
+    },
+    {
+      "shipmentId": "SHP-00088",
+      "matched": true,
+      "activePhase": "IN_TRANSIT",
+      "latestEventId": "268868ea2997c1fb",
+      "latestMeaningfulProgressEventId": "0e2bd23cc1b02401",
+      "latestMeaningfulProgressAt": "2026-06-28T19:00:00.000Z",
+      "elapsedSinceMeaningfulProgressHours": 578.99,
+      "applicableThresholdHours": 72,
+      "hasPriorMeaningfulProgress": true,
+      "hasActiveExplicitException": true,
+      "exceptionOnlyTimeline": false,
+      "suppressions": [],
+      "reasons": [
+        "No meaningful progress for 579.0h from phase IN_TRANSIT (threshold 72h)"
+      ]
+    },
+    {
+      "shipmentId": "SHP-00089",
+      "matched": true,
+      "activePhase": "OUT_FOR_DELIVERY",
+      "latestEventId": "19009e61711b4e61",
+      "latestMeaningfulProgressEventId": "8053ebb405b2b939",
+      "latestMeaningfulProgressAt": "2026-06-28T17:00:00.000Z",
+      "elapsedSinceMeaningfulProgressHours": 580.99,
+      "applicableThresholdHours": 24,
+      "hasPriorMeaningfulProgress": true,
+      "hasActiveExplicitException": true,
+      "exceptionOnlyTimeline": false,
+      "suppressions": [],
+      "reasons": [
+        "No meaningful progress for 581.0h from phase OUT_FOR_DELIVERY (threshold 24h)"
+      ]
+    },
+    {
+      "shipmentId": "SHP-00090",
+      "matched": false,
+      "activePhase": "AT_FACILITY",
+      "latestEventId": "42bf0ad262620e5c",
+      "applicableThresholdHours": 72,
+      "hasPriorMeaningfulProgress": false,
+      "hasActiveExplicitException": true,
+      "exceptionOnlyTimeline": true,
+      "suppressions": [
+        "Exception-only history: no meaningful physical progress ever recorded"
+      ],
+      "reasons": []
+    },
+    {
+      "shipmentId": "SHP-00091",
+      "matched": true,
+      "activePhase": "IN_TRANSIT",
+      "latestEventId": "75ef529cc77a1d39",
+      "latestMeaningfulProgressEventId": "3a426cdf2e030d12",
+      "latestMeaningfulProgressAt": "2026-06-28T13:00:00.000Z",
+      "elapsedSinceMeaningfulProgressHours": 584.99,
+      "applicableThresholdHours": 72,
+      "hasPriorMeaningfulProgress": true,
+      "hasActiveExplicitException": false,
+      "exceptionOnlyTimeline": false,
+      "suppressions": [],
+      "reasons": [
+        "No meaningful progress for 585.0h from phase AT_FACILITY (threshold 72h)"
+      ]
+    },
+    {
+      "shipmentId": "SHP-00093",
+      "matched": true,
+      "activePhase": "IN_TRANSIT",
+      "latestEventId": "4b4970e779cfd296",
+      "latestMeaningfulProgressEventId": "8dbeea3e4bf2ea6c",
+      "latestMeaningfulProgressAt": "2026-06-29T08:00:00.000Z",
+      "elapsedSinceMeaningfulProgressHours": 565.99,
+      "applicableThresholdHours": 24,
+      "hasPriorMeaningfulProgress": true,
+      "hasActiveExplicitException": false,
+      "exceptionOnlyTimeline": false,
+      "suppressions": [],
+      "reasons": [
+        "No meaningful progress for 566.0h from phase OUT_FOR_DELIVERY (threshold 24h)"
+      ]
+    },
+    {
+      "shipmentId": "SHP-00094",
+      "matched": false,
+      "activePhase": "IN_TRANSIT",
+      "latestEventId": "7d5aa1996be143cf",
+      "applicableThresholdHours": 72,
+      "hasPriorMeaningfulProgress": false,
+      "hasActiveExplicitException": true,
+      "exceptionOnlyTimeline": true,
+      "suppressions": [
+        "Exception-only history: no meaningful physical progress ever recorded"
+      ],
+      "reasons": []
+    },
+    {
+      "shipmentId": "SHP-00095",
+      "matched": true,
+      "activePhase": "IN_TRANSIT",
+      "latestEventId": "8f83a9a60a3d1503",
+      "latestMeaningfulProgressEventId": "ff9874acb89f69b2",
+      "latestMeaningfulProgressAt": "2026-06-29T04:00:00.000Z",
+      "elapsedSinceMeaningfulProgressHours": 569.99,
+      "applicableThresholdHours": 72,
+      "hasPriorMeaningfulProgress": true,
+      "hasActiveExplicitException": false,
+      "exceptionOnlyTimeline": false,
+      "suppressions": [],
+      "reasons": [
+        "No meaningful progress for 570.0h from phase IN_TRANSIT (threshold 72h)"
+      ]
+    },
+    {
+      "shipmentId": "SHP-00099",
+      "matched": true,
+      "activePhase": "OUT_FOR_DELIVERY",
+      "latestEventId": "334b0fb69eab3dc0",
+      "latestMeaningfulProgressEventId": "334b0fb69eab3dc0",
+      "latestMeaningfulProgressAt": "2026-06-29T02:00:00.000Z",
+      "elapsedSinceMeaningfulProgressHours": 571.99,
+      "applicableThresholdHours": 24,
+      "hasPriorMeaningfulProgress": true,
+      "hasActiveExplicitException": false,
+      "exceptionOnlyTimeline": false,
+      "suppressions": [],
+      "reasons": [
+        "No meaningful progress for 572.0h from phase OUT_FOR_DELIVERY (threshold 24h)"
+      ]
+    },
+    {
+      "shipmentId": "SHP-00101",
+      "matched": false,
+      "activePhase": "AT_FACILITY",
+      "latestEventId": "dd189247d92a09b5",
+      "applicableThresholdHours": 72,
+      "hasPriorMeaningfulProgress": false,
+      "hasActiveExplicitException": true,
+      "exceptionOnlyTimeline": true,
+      "suppressions": [
+        "Exception-only history: no meaningful physical progress ever recorded"
+      ],
+      "reasons": []
+    },
+    {
+      "shipmentId": "SHP-00106",
+      "matched": false,
+      "activePhase": "OUT_FOR_DELIVERY",
+      "latestEventId": "20bfcfb6296ff699",
+      "applicableThresholdHours": 24,
+      "hasPriorMeaningfulProgress": false,
+      "hasActiveExplicitException": true,
+      "exceptionOnlyTimeline": true,
+      "suppressions": [
+        "Exception-only history: no meaningful physical progress ever recorded"
+      ],
+      "reasons": []
+    },
+    {
+      "shipmentId": "SHP-00107",
+      "matched": true,
+      "activePhase": "IN_TRANSIT",
+      "latestEventId": "e8d0ee5f52e82932",
+      "latestMeaningfulProgressEventId": "bb33f3c089286398",
+      "latestMeaningfulProgressAt": "2026-06-29T00:00:00.000Z",
+      "elapsedSinceMeaningfulProgressHours": 573.99,
+      "applicableThresholdHours": 24,
+      "hasPriorMeaningfulProgress": true,
+      "hasActiveExplicitException": false,
+      "exceptionOnlyTimeline": false,
+      "suppressions": [],
+      "reasons": [
+        "No meaningful progress for 574.0h from phase OUT_FOR_DELIVERY (threshold 24h)"
+      ]
+    },
+    {
+      "shipmentId": "SHP-00108",
+      "matched": true,
+      "activePhase": "IN_TRANSIT",
+      "latestEventId": "8b923ee90b5c5112",
+      "latestMeaningfulProgressEventId": "b81a05097e6c7dee",
+      "latestMeaningfulProgressAt": "2026-06-29T01:00:00.000Z",
+      "elapsedSinceMeaningfulProgressHours": 572.99,
+      "applicableThresholdHours": 72,
+      "hasPriorMeaningfulProgress": true,
+      "hasActiveExplicitException": false,
+      "exceptionOnlyTimeline": false,
+      "suppressions": [],
+      "reasons": [
+        "No meaningful progress for 573.0h from phase AT_FACILITY (threshold 72h)"
+      ]
+    },
+    {
+      "shipmentId": "SHP-00110",
+      "matched": true,
+      "activePhase": "IN_TRANSIT",
+      "latestEventId": "df1a7c1a08c7a196",
+      "latestMeaningfulProgressEventId": "0f5df08abcb42798",
+      "latestMeaningfulProgressAt": "2026-06-29T03:00:00.000Z",
+      "elapsedSinceMeaningfulProgressHours": 570.99,
+      "applicableThresholdHours": 72,
+      "hasPriorMeaningfulProgress": true,
+      "hasActiveExplicitException": true,
+      "exceptionOnlyTimeline": false,
+      "suppressions": [],
+      "reasons": [
+        "No meaningful progress for 571.0h from phase IN_TRANSIT (threshold 72h)"
+      ]
+    },
+    {
+      "shipmentId": "SHP-00111",
+      "matched": true,
+      "activePhase": "IN_TRANSIT",
+      "latestEventId": "494350558d9ec611",
+      "latestMeaningfulProgressEventId": "f5b485f6716acc61",
+      "latestMeaningfulProgressAt": "2026-06-29T07:00:00.000Z",
+      "elapsedSinceMeaningfulProgressHours": 566.99,
+      "applicableThresholdHours": 72,
+      "hasPriorMeaningfulProgress": true,
+      "hasActiveExplicitException": false,
+      "exceptionOnlyTimeline": false,
+      "suppressions": [],
+      "reasons": [
+        "No meaningful progress for 567.0h from phase AT_FACILITY (threshold 72h)"
+      ]
+    },
+    {
+      "shipmentId": "SHP-00113",
+      "matched": true,
+      "activePhase": "IN_TRANSIT",
+      "latestEventId": "7596e872f711b690",
+      "latestMeaningfulProgressEventId": "ad6cc8b7795f9e21",
+      "latestMeaningfulProgressAt": "2026-06-28T19:00:00.000Z",
+      "elapsedSinceMeaningfulProgressHours": 578.99,
+      "applicableThresholdHours": 72,
+      "hasPriorMeaningfulProgress": true,
+      "hasActiveExplicitException": false,
+      "exceptionOnlyTimeline": false,
+      "suppressions": [],
+      "reasons": [
+        "No meaningful progress for 579.0h from phase IN_TRANSIT (threshold 72h)"
+      ]
+    },
+    {
+      "shipmentId": "SHP-00114",
+      "matched": true,
+      "activePhase": "IN_TRANSIT",
+      "latestEventId": "35f26f61151f70a8",
+      "latestMeaningfulProgressEventId": "35f26f61151f70a8",
+      "latestMeaningfulProgressAt": "2026-06-24T12:00:00.000Z",
+      "elapsedSinceMeaningfulProgressHours": 681.99,
+      "applicableThresholdHours": 72,
+      "hasPriorMeaningfulProgress": true,
+      "hasActiveExplicitException": false,
+      "exceptionOnlyTimeline": false,
+      "suppressions": [],
+      "reasons": [
+        "No meaningful progress for 682.0h from phase IN_TRANSIT (threshold 72h)"
+      ]
+    },
+    {
+      "shipmentId": "SHP-00117",
+      "matched": true,
+      "activePhase": "IN_TRANSIT",
+      "latestEventId": "9814c36870e6f9b1",
+      "latestMeaningfulProgressEventId": "e547889448866532",
+      "latestMeaningfulProgressAt": "2026-06-28T19:00:00.000Z",
+      "elapsedSinceMeaningfulProgressHours": 578.99,
+      "applicableThresholdHours": 72,
+      "hasPriorMeaningfulProgress": true,
+      "hasActiveExplicitException": false,
+      "exceptionOnlyTimeline": false,
+      "suppressions": [],
+      "reasons": [
+        "No meaningful progress for 579.0h from phase AT_FACILITY (threshold 72h)"
+      ]
+    },
+    {
+      "shipmentId": "SHP-00118",
+      "matched": true,
+      "activePhase": "IN_TRANSIT",
+      "latestEventId": "5f949bba181bdf1c",
+      "latestMeaningfulProgressEventId": "fa097ea38a4c5138",
+      "latestMeaningfulProgressAt": "2026-06-28T15:00:00.000Z",
+      "elapsedSinceMeaningfulProgressHours": 582.99,
+      "applicableThresholdHours": 72,
+      "hasPriorMeaningfulProgress": true,
+      "hasActiveExplicitException": false,
+      "exceptionOnlyTimeline": false,
+      "suppressions": [],
+      "reasons": [
+        "No meaningful progress for 583.0h from phase AT_FACILITY (threshold 72h)"
+      ]
+    },
+    {
+      "shipmentId": "SHP-00122",
+      "matched": true,
+      "activePhase": "OUT_FOR_DELIVERY",
+      "latestEventId": "f4152a55158b0518",
+      "latestMeaningfulProgressEventId": "f4152a55158b0518",
+      "latestMeaningfulProgressAt": "2026-06-29T04:00:00.000Z",
+      "elapsedSinceMeaningfulProgressHours": 569.99,
+      "applicableThresholdHours": 24,
+      "hasPriorMeaningfulProgress": true,
+      "hasActiveExplicitException": false,
+      "exceptionOnlyTimeline": false,
+      "suppressions": [],
+      "reasons": [
+        "No meaningful progress for 570.0h from phase OUT_FOR_DELIVERY (threshold 24h)"
+      ]
+    },
+    {
+      "shipmentId": "SHP-00123",
+      "matched": false,
+      "activePhase": "IN_TRANSIT",
+      "latestEventId": "bd315891e99c71a8",
+      "applicableThresholdHours": 72,
+      "hasPriorMeaningfulProgress": false,
+      "hasActiveExplicitException": true,
+      "exceptionOnlyTimeline": true,
+      "suppressions": [
+        "Exception-only history: no meaningful physical progress ever recorded"
+      ],
+      "reasons": []
+    },
+    {
+      "shipmentId": "SHP-00125",
+      "matched": true,
+      "activePhase": "IN_TRANSIT",
+      "latestEventId": "b9680f9b6609d0f9",
+      "latestMeaningfulProgressEventId": "0e5c40d6a7b44f35",
+      "latestMeaningfulProgressAt": "2026-06-28T19:00:00.000Z",
+      "elapsedSinceMeaningfulProgressHours": 578.99,
+      "applicableThresholdHours": 24,
+      "hasPriorMeaningfulProgress": true,
+      "hasActiveExplicitException": false,
+      "exceptionOnlyTimeline": false,
+      "suppressions": [],
+      "reasons": [
+        "No meaningful progress for 579.0h from phase OUT_FOR_DELIVERY (threshold 24h)"
+      ]
+    }
+  ]
+}

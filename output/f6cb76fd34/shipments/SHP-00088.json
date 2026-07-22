@@ -1,0 +1,227 @@
+{
+  "shipmentId": "SHP-00088",
+  "timeline": {
+    "shipmentId": "SHP-00088",
+    "carrier": "ESTE",
+    "events": [
+      {
+        "kind": "VALID",
+        "eventId": "0e2bd23cc1b02401",
+        "shipmentId": "SHP-00088",
+        "carrier": "ESTE",
+        "canonicalStatus": "IN_TRANSIT",
+        "phase": "IN_TRANSIT",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "IN TRANSIT",
+        "timestamp": "2026-06-28T19:00:00.000Z",
+        "location": {
+          "city": "Newark",
+          "state": "NJ"
+        },
+        "commitment": {
+          "source": "APPT",
+          "raw": "2026-06-28",
+          "resolvedAt": "2026-06-29T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 70,
+        "rawEvent": {
+          "pro_number": "SHP-00088",
+          "scac": "ESTE",
+          "status": "IN TRANSIT",
+          "datetime": "06/28/2026 14:00",
+          "terminal": "Newark, NJ",
+          "appt": "2026-06-28",
+          "weight": 1463,
+          "pieces": 3
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      },
+      {
+        "kind": "VALID",
+        "eventId": "268868ea2997c1fb",
+        "shipmentId": "SHP-00088",
+        "carrier": "ESTE",
+        "canonicalStatus": "EXCEPTION",
+        "phase": "IN_TRANSIT",
+        "operationalCondition": "WEATHER_DELAY",
+        "rawStatus": "DELAYED - WEATHER",
+        "rawReason": "DELAYED - WEATHER",
+        "timestamp": "2026-06-28T21:00:00.000Z",
+        "location": {
+          "city": "Denver",
+          "state": "CO"
+        },
+        "commitment": {
+          "source": "APPT",
+          "raw": "2026-06-28",
+          "resolvedAt": "2026-06-29T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 133,
+        "rawEvent": {
+          "pro_number": "SHP-00088",
+          "scac": "ESTE",
+          "status": "DELAYED - WEATHER",
+          "datetime": "06/28/2026 16:00",
+          "terminal": "Denver, CO",
+          "appt": "2026-06-28",
+          "weight": 1463,
+          "pieces": 3
+        },
+        "warnings": [],
+        "isMeaningfulProgress": false
+      }
+    ],
+    "validEvents": [
+      {
+        "kind": "VALID",
+        "eventId": "0e2bd23cc1b02401",
+        "shipmentId": "SHP-00088",
+        "carrier": "ESTE",
+        "canonicalStatus": "IN_TRANSIT",
+        "phase": "IN_TRANSIT",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "IN TRANSIT",
+        "timestamp": "2026-06-28T19:00:00.000Z",
+        "location": {
+          "city": "Newark",
+          "state": "NJ"
+        },
+        "commitment": {
+          "source": "APPT",
+          "raw": "2026-06-28",
+          "resolvedAt": "2026-06-29T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 70,
+        "rawEvent": {
+          "pro_number": "SHP-00088",
+          "scac": "ESTE",
+          "status": "IN TRANSIT",
+          "datetime": "06/28/2026 14:00",
+          "terminal": "Newark, NJ",
+          "appt": "2026-06-28",
+          "weight": 1463,
+          "pieces": 3
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      },
+      {
+        "kind": "VALID",
+        "eventId": "268868ea2997c1fb",
+        "shipmentId": "SHP-00088",
+        "carrier": "ESTE",
+        "canonicalStatus": "EXCEPTION",
+        "phase": "IN_TRANSIT",
+        "operationalCondition": "WEATHER_DELAY",
+        "rawStatus": "DELAYED - WEATHER",
+        "rawReason": "DELAYED - WEATHER",
+        "timestamp": "2026-06-28T21:00:00.000Z",
+        "location": {
+          "city": "Denver",
+          "state": "CO"
+        },
+        "commitment": {
+          "source": "APPT",
+          "raw": "2026-06-28",
+          "resolvedAt": "2026-06-29T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 133,
+        "rawEvent": {
+          "pro_number": "SHP-00088",
+          "scac": "ESTE",
+          "status": "DELAYED - WEATHER",
+          "datetime": "06/28/2026 16:00",
+          "terminal": "Denver, CO",
+          "appt": "2026-06-28",
+          "weight": 1463,
+          "pieces": 3
+        },
+        "warnings": [],
+        "isMeaningfulProgress": false
+      }
+    ],
+    "unparseableEvents": []
+  },
+  "enrichment": {
+    "kind": "TRUSTED",
+    "data": {
+      "shipmentId": "SHP-00088",
+      "scac": "ESTE",
+      "currentStatus": "DELAYED",
+      "statusReason": "WEATHER",
+      "lastEventTime": "2026-06-28T16:00:00Z",
+      "promisedDeliveryDate": "2026-06-28",
+      "origin": {
+        "city": "Memphis",
+        "state": "TN"
+      },
+      "destination": {
+        "city": "Denver",
+        "state": "CO"
+      },
+      "referenceNumbers": {
+        "orderId": "ORD-104136",
+        "poNumber": "PO-15312",
+        "bolNumber": "BOL-4646829"
+      },
+      "pieces": 3,
+      "weightLbs": 1463,
+      "scanHistory": [
+        {
+          "time": "2026-06-28T04:00:00Z",
+          "status": "PICKED_UP",
+          "city": "Dallas",
+          "state": "TX"
+        },
+        {
+          "time": "2026-06-28T14:00:00Z",
+          "status": "IN_TRANSIT",
+          "city": "Newark",
+          "state": "NJ"
+        },
+        {
+          "time": "2026-06-28T16:00:00Z",
+          "status": "DELAYED",
+          "city": "Denver",
+          "state": "CO"
+        }
+      ],
+      "exceptionNotes": "WEATHER reported by carrier"
+    },
+    "attempts": [
+      {
+        "status": 200,
+        "latency": 0,
+        "timestamp": "2026-07-22T21:59:20.248Z"
+      }
+    ]
+  },
+  "trust": {
+    "kind": "TRUSTED",
+    "warnings": [
+      "Enrichment data is stale: 2026-06-28T16:00:00.000Z vs feed 2026-06-28T21:00:00.000Z"
+    ]
+  },
+  "classification": {
+    "category": "STALLED",
+    "severity": "CRITICAL",
+    "recommendedAction": "START_LOSS_INVESTIGATION",
+    "shouldEscalateToCarrier": true,
+    "rationale": "Shipment has been stalled for over 579 hours since the last scan on 2026-06-28. Despite the initial weather delay report, the lack of movement for over 24 days indicates a high risk of loss, necessitating an immediate investigation.",
+    "evidenceEventIds": [
+      "0e2bd23cc1b02401",
+      "268868ea2997c1fb"
+    ],
+    "confidence": 0.95
+  },
+  "finalDisposition": "CARRIER_ESCALATION"
+}

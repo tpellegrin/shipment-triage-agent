@@ -1,0 +1,102 @@
+{
+  "shipmentId": "SHP-00039",
+  "timeline": {
+    "shipmentId": "SHP-00039",
+    "carrier": "FXFE",
+    "events": [
+      {
+        "kind": "VALID",
+        "eventId": "ae0c4c228f3b03ed",
+        "shipmentId": "SHP-00039",
+        "carrier": "FXFE",
+        "canonicalStatus": "IN_TRANSIT",
+        "rawStatus": "In transit",
+        "timestamp": "2026-06-29T00:00:00.000Z",
+        "location": {
+          "city": "Phoenix",
+          "state": "AZ"
+        },
+        "sourceLine": 231,
+        "rawEvent": {
+          "tracking_number": "SHP-00039",
+          "carrier": "FXFE",
+          "event": {
+            "code": 200,
+            "description": "In transit"
+          },
+          "event_time": 1782691200000,
+          "location": {
+            "city": "Phoenix",
+            "region": "AZ"
+          }
+        },
+        "warnings": []
+      }
+    ],
+    "validEvents": [
+      {
+        "kind": "VALID",
+        "eventId": "ae0c4c228f3b03ed",
+        "shipmentId": "SHP-00039",
+        "carrier": "FXFE",
+        "canonicalStatus": "IN_TRANSIT",
+        "rawStatus": "In transit",
+        "timestamp": "2026-06-29T00:00:00.000Z",
+        "location": {
+          "city": "Phoenix",
+          "state": "AZ"
+        },
+        "sourceLine": 231,
+        "rawEvent": {
+          "tracking_number": "SHP-00039",
+          "carrier": "FXFE",
+          "event": {
+            "code": 200,
+            "description": "In transit"
+          },
+          "event_time": 1782691200000,
+          "location": {
+            "city": "Phoenix",
+            "region": "AZ"
+          }
+        },
+        "warnings": []
+      }
+    ],
+    "unparseableEvents": []
+  },
+  "enrichment": {
+    "kind": "TRUSTED",
+    "data": {
+      "shipmentId": "SHP-00039",
+      "scac": "UPSN",
+      "currentStatus": "EXCEPTION",
+      "lastEventTime": "2026-07-22T20:24:24.301Z",
+      "origin": {
+        "city": "Demo City",
+        "state": "DS"
+      },
+      "destination": {
+        "city": "Target City",
+        "state": "TS"
+      }
+    },
+    "attempts": []
+  },
+  "trust": {
+    "kind": "TRUSTED",
+    "warnings": []
+  },
+  "classification": {
+    "category": "STALLED",
+    "severity": "MEDIUM",
+    "recommendedAction": "REQUEST_LOCATION_UPDATE",
+    "shouldEscalateToCarrier": false,
+    "rationale": "Shipment has not moved for a significant period.",
+    "evidenceEventIds": [
+      "ae0c4c228f3b03ed"
+    ],
+    "confidence": 0.9
+  },
+  "finalDisposition": "MONITOR"
+}

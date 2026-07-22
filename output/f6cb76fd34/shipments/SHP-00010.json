@@ -1,0 +1,240 @@
+{
+  "shipmentId": "SHP-00010",
+  "timeline": {
+    "shipmentId": "SHP-00010",
+    "carrier": "UPSN",
+    "events": [
+      {
+        "kind": "VALID",
+        "eventId": "30c23d1b9aa19b5f",
+        "shipmentId": "SHP-00010",
+        "carrier": "UPSN",
+        "canonicalStatus": "IN_TRANSIT",
+        "phase": "IN_TRANSIT",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "Departed Facility",
+        "timestamp": "2026-06-28T16:00:00.000Z",
+        "location": {
+          "city": "Portland",
+          "state": "OR"
+        },
+        "commitment": {
+          "source": "PROMISED",
+          "raw": "2026-06-26",
+          "resolvedAt": "2026-06-27T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 221,
+        "rawEvent": {
+          "shipmentId": "SHP-00010",
+          "scac": "UPSN",
+          "statusCode": "DP",
+          "statusText": "Departed Facility",
+          "ts": "2026-06-28T16:00:00Z",
+          "city": "Portland",
+          "state": "OR",
+          "promisedDeliveryDate": "2026-06-26"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      },
+      {
+        "kind": "VALID",
+        "eventId": "7737c93e325e44d5",
+        "shipmentId": "SHP-00010",
+        "carrier": "UPSN",
+        "canonicalStatus": "EXCEPTION",
+        "phase": "AT_FACILITY",
+        "operationalCondition": "HELD",
+        "rawStatus": "Held at Facility",
+        "rawReason": "Held at Facility",
+        "timestamp": "2026-06-29T01:00:00.000Z",
+        "location": {
+          "city": "Phoenix",
+          "state": "AZ"
+        },
+        "sourceLine": 62,
+        "rawEvent": {
+          "shipmentId": "SHP-00010",
+          "scac": "UPSN",
+          "statusCode": "HL",
+          "statusText": "Held at Facility",
+          "ts": "2026-06-29T01:00:00Z",
+          "city": "Phoenix",
+          "state": "AZ"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": false
+      },
+      {
+        "kind": "VALID",
+        "eventId": "14feb4a0608bf217",
+        "shipmentId": "SHP-00010",
+        "carrier": "UPSN",
+        "canonicalStatus": "EXCEPTION",
+        "phase": "AT_FACILITY",
+        "operationalCondition": "HELD",
+        "rawStatus": "Held at Facility",
+        "rawReason": "Held at Facility",
+        "timestamp": "2026-06-29T01:00:00.000Z",
+        "location": {
+          "city": "Phoenix",
+          "state": "AZ"
+        },
+        "commitment": {
+          "source": "PROMISED",
+          "raw": "2026-06-26",
+          "resolvedAt": "2026-06-27T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 144,
+        "rawEvent": {
+          "shipmentId": "SHP-00010",
+          "scac": "UPSN",
+          "statusCode": "HL",
+          "statusText": "Held at Facility",
+          "ts": "2026-06-29T01:00:00Z",
+          "city": "Phoenix",
+          "state": "AZ",
+          "promisedDeliveryDate": "2026-06-26"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": false
+      }
+    ],
+    "validEvents": [
+      {
+        "kind": "VALID",
+        "eventId": "30c23d1b9aa19b5f",
+        "shipmentId": "SHP-00010",
+        "carrier": "UPSN",
+        "canonicalStatus": "IN_TRANSIT",
+        "phase": "IN_TRANSIT",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "Departed Facility",
+        "timestamp": "2026-06-28T16:00:00.000Z",
+        "location": {
+          "city": "Portland",
+          "state": "OR"
+        },
+        "commitment": {
+          "source": "PROMISED",
+          "raw": "2026-06-26",
+          "resolvedAt": "2026-06-27T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 221,
+        "rawEvent": {
+          "shipmentId": "SHP-00010",
+          "scac": "UPSN",
+          "statusCode": "DP",
+          "statusText": "Departed Facility",
+          "ts": "2026-06-28T16:00:00Z",
+          "city": "Portland",
+          "state": "OR",
+          "promisedDeliveryDate": "2026-06-26"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      },
+      {
+        "kind": "VALID",
+        "eventId": "7737c93e325e44d5",
+        "shipmentId": "SHP-00010",
+        "carrier": "UPSN",
+        "canonicalStatus": "EXCEPTION",
+        "phase": "AT_FACILITY",
+        "operationalCondition": "HELD",
+        "rawStatus": "Held at Facility",
+        "rawReason": "Held at Facility",
+        "timestamp": "2026-06-29T01:00:00.000Z",
+        "location": {
+          "city": "Phoenix",
+          "state": "AZ"
+        },
+        "sourceLine": 62,
+        "rawEvent": {
+          "shipmentId": "SHP-00010",
+          "scac": "UPSN",
+          "statusCode": "HL",
+          "statusText": "Held at Facility",
+          "ts": "2026-06-29T01:00:00Z",
+          "city": "Phoenix",
+          "state": "AZ"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": false
+      },
+      {
+        "kind": "VALID",
+        "eventId": "14feb4a0608bf217",
+        "shipmentId": "SHP-00010",
+        "carrier": "UPSN",
+        "canonicalStatus": "EXCEPTION",
+        "phase": "AT_FACILITY",
+        "operationalCondition": "HELD",
+        "rawStatus": "Held at Facility",
+        "rawReason": "Held at Facility",
+        "timestamp": "2026-06-29T01:00:00.000Z",
+        "location": {
+          "city": "Phoenix",
+          "state": "AZ"
+        },
+        "commitment": {
+          "source": "PROMISED",
+          "raw": "2026-06-26",
+          "resolvedAt": "2026-06-27T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 144,
+        "rawEvent": {
+          "shipmentId": "SHP-00010",
+          "scac": "UPSN",
+          "statusCode": "HL",
+          "statusText": "Held at Facility",
+          "ts": "2026-06-29T01:00:00Z",
+          "city": "Phoenix",
+          "state": "AZ",
+          "promisedDeliveryDate": "2026-06-26"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": false
+      }
+    ],
+    "unparseableEvents": []
+  },
+  "enrichment": {
+    "kind": "UNTRUSTED",
+    "reason": "Shipment ID mismatch: expected SHP-00010, got SHP-00018",
+    "attempts": [
+      {
+        "status": 200,
+        "latency": 0,
+        "timestamp": "2026-07-22T21:59:20.248Z"
+      }
+    ]
+  },
+  "trust": {
+    "kind": "UNTRUSTED",
+    "reason": "Shipment ID mismatch: expected SHP-00010, got SHP-00018",
+    "warnings": []
+  },
+  "classification": {
+    "category": "OTHER",
+    "severity": "MEDIUM",
+    "recommendedAction": "MANUAL_REVIEW",
+    "shouldEscalateToCarrier": true,
+    "rationale": "Skipping Gemini classification due to untrusted enrichment: Shipment ID mismatch: expected SHP-00010, got SHP-00018",
+    "evidenceEventIds": [
+      "30c23d1b9aa19b5f",
+      "7737c93e325e44d5",
+      "14feb4a0608bf217"
+    ],
+    "confidence": 1
+  },
+  "finalDisposition": "HUMAN_REVIEW"
+}

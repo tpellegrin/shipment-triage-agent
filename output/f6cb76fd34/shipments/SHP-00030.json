@@ -1,0 +1,230 @@
+{
+  "shipmentId": "SHP-00030",
+  "timeline": {
+    "shipmentId": "SHP-00030",
+    "carrier": "ESTE",
+    "events": [
+      {
+        "kind": "VALID",
+        "eventId": "9a766eaceee71a5a",
+        "shipmentId": "SHP-00030",
+        "carrier": "ESTE",
+        "canonicalStatus": "IN_TRANSIT",
+        "phase": "IN_TRANSIT",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "IN TRANSIT",
+        "timestamp": "2026-06-29T03:00:00.000Z",
+        "location": {
+          "city": "Memphis",
+          "state": "TN"
+        },
+        "commitment": {
+          "source": "APPT",
+          "raw": "2026-07-01",
+          "resolvedAt": "2026-07-02T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 123,
+        "rawEvent": {
+          "pro_number": "SHP-00030",
+          "scac": "ESTE",
+          "status": "IN TRANSIT",
+          "datetime": "06/28/2026 22:00",
+          "terminal": "Memphis, TN",
+          "appt": "2026-07-01",
+          "weight": 1722,
+          "pieces": 1
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      },
+      {
+        "kind": "VALID",
+        "eventId": "02db7d7780aae5fb",
+        "shipmentId": "SHP-00030",
+        "carrier": "ESTE",
+        "canonicalStatus": "AT_TERMINAL",
+        "phase": "AT_FACILITY",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "ARRIVED AT TERMINAL",
+        "timestamp": "2026-06-29T03:00:00.000Z",
+        "location": {
+          "city": "Phoenix",
+          "state": "AZ"
+        },
+        "commitment": {
+          "source": "APPT",
+          "raw": "2026-07-01",
+          "resolvedAt": "2026-07-02T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 256,
+        "rawEvent": {
+          "pro_number": "SHP-00030",
+          "scac": "ESTE",
+          "status": "ARRIVED AT TERMINAL",
+          "datetime": "06/28/2026 22:00",
+          "terminal": "Phoenix, AZ",
+          "appt": "2026-07-01",
+          "weight": 1722,
+          "pieces": 1
+        },
+        "warnings": [],
+        "isMeaningfulProgress": false
+      }
+    ],
+    "validEvents": [
+      {
+        "kind": "VALID",
+        "eventId": "9a766eaceee71a5a",
+        "shipmentId": "SHP-00030",
+        "carrier": "ESTE",
+        "canonicalStatus": "IN_TRANSIT",
+        "phase": "IN_TRANSIT",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "IN TRANSIT",
+        "timestamp": "2026-06-29T03:00:00.000Z",
+        "location": {
+          "city": "Memphis",
+          "state": "TN"
+        },
+        "commitment": {
+          "source": "APPT",
+          "raw": "2026-07-01",
+          "resolvedAt": "2026-07-02T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 123,
+        "rawEvent": {
+          "pro_number": "SHP-00030",
+          "scac": "ESTE",
+          "status": "IN TRANSIT",
+          "datetime": "06/28/2026 22:00",
+          "terminal": "Memphis, TN",
+          "appt": "2026-07-01",
+          "weight": 1722,
+          "pieces": 1
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      },
+      {
+        "kind": "VALID",
+        "eventId": "02db7d7780aae5fb",
+        "shipmentId": "SHP-00030",
+        "carrier": "ESTE",
+        "canonicalStatus": "AT_TERMINAL",
+        "phase": "AT_FACILITY",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "ARRIVED AT TERMINAL",
+        "timestamp": "2026-06-29T03:00:00.000Z",
+        "location": {
+          "city": "Phoenix",
+          "state": "AZ"
+        },
+        "commitment": {
+          "source": "APPT",
+          "raw": "2026-07-01",
+          "resolvedAt": "2026-07-02T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 256,
+        "rawEvent": {
+          "pro_number": "SHP-00030",
+          "scac": "ESTE",
+          "status": "ARRIVED AT TERMINAL",
+          "datetime": "06/28/2026 22:00",
+          "terminal": "Phoenix, AZ",
+          "appt": "2026-07-01",
+          "weight": 1722,
+          "pieces": 1
+        },
+        "warnings": [],
+        "isMeaningfulProgress": false
+      }
+    ],
+    "unparseableEvents": []
+  },
+  "enrichment": {
+    "kind": "TRUSTED",
+    "data": {
+      "shipmentId": "SHP-00030",
+      "scac": "ESTE",
+      "currentStatus": "IN_TRANSIT",
+      "lastEventTime": "2026-06-28T22:00:00Z",
+      "promisedDeliveryDate": "2026-07-01",
+      "estimatedDeliveryDate": "2026-07-01",
+      "origin": {
+        "city": "Newark",
+        "state": "NJ"
+      },
+      "destination": {
+        "city": "Memphis",
+        "state": "TN"
+      },
+      "referenceNumbers": {
+        "orderId": "ORD-717900",
+        "poNumber": "PO-31985",
+        "bolNumber": "BOL-4546949"
+      },
+      "pieces": 1,
+      "weightLbs": 1722,
+      "scanHistory": [
+        {
+          "time": "2026-06-28T04:00:00Z",
+          "status": "PICKED_UP",
+          "city": "Phoenix",
+          "state": "AZ"
+        },
+        {
+          "time": "2026-06-28T13:00:00Z",
+          "status": "IN_TRANSIT",
+          "city": "Denver",
+          "state": "CO"
+        },
+        {
+          "time": "2026-06-28T22:00:00Z",
+          "status": "ARRIVED_FACILITY",
+          "city": "Phoenix",
+          "state": "AZ"
+        },
+        {
+          "time": "2026-06-28T22:00:00Z",
+          "status": "IN_TRANSIT",
+          "city": "Memphis",
+          "state": "TN"
+        }
+      ]
+    },
+    "attempts": [
+      {
+        "status": 200,
+        "latency": 0,
+        "timestamp": "2026-07-22T21:59:20.248Z"
+      }
+    ]
+  },
+  "trust": {
+    "kind": "TRUSTED",
+    "warnings": [
+      "Enrichment data is stale: 2026-06-28T22:00:00.000Z vs feed 2026-06-29T03:00:00.000Z"
+    ]
+  },
+  "classification": {
+    "category": "STALLED",
+    "severity": "CRITICAL",
+    "recommendedAction": "START_LOSS_INVESTIGATION",
+    "shouldEscalateToCarrier": true,
+    "rationale": "Shipment has been stalled for over 571 hours since the last scan on 2026-06-29, significantly exceeding the 72-hour threshold. The delivery commitment date of 2026-07-01 has passed by over 20 days, indicating a high probability of loss.",
+    "evidenceEventIds": [
+      "9a766eaceee71a5a",
+      "02db7d7780aae5fb"
+    ],
+    "confidence": 0.95
+  },
+  "finalDisposition": "CARRIER_ESCALATION"
+}

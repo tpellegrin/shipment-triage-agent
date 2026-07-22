@@ -1,0 +1,190 @@
+{
+  "shipmentId": "SHP-00093",
+  "timeline": {
+    "shipmentId": "SHP-00093",
+    "carrier": "ESTE",
+    "events": [
+      {
+        "kind": "VALID",
+        "eventId": "8dbeea3e4bf2ea6c",
+        "shipmentId": "SHP-00093",
+        "carrier": "ESTE",
+        "canonicalStatus": "OUT_FOR_DELIVERY",
+        "phase": "OUT_FOR_DELIVERY",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "OUT FOR DELIVERY",
+        "timestamp": "2026-06-29T08:00:00.000Z",
+        "location": {
+          "city": "Charlotte",
+          "state": "NC"
+        },
+        "commitment": {
+          "source": "APPT",
+          "raw": "2026-06-30",
+          "resolvedAt": "2026-07-01T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 156,
+        "rawEvent": {
+          "pro_number": "SHP-00093",
+          "scac": "ESTE",
+          "status": "OUT FOR DELIVERY",
+          "datetime": "06/29/2026 03:00",
+          "terminal": "Charlotte, NC",
+          "appt": "2026-06-30",
+          "weight": 1526,
+          "pieces": 12
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      },
+      {
+        "kind": "VALID",
+        "eventId": "4b4970e779cfd296",
+        "shipmentId": "SHP-00093",
+        "carrier": "ESTE",
+        "canonicalStatus": "IN_TRANSIT",
+        "phase": "IN_TRANSIT",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "IN TRANSIT",
+        "timestamp": "2026-06-29T11:00:00.000Z",
+        "location": {
+          "city": "Atlanta",
+          "state": "GA"
+        },
+        "commitment": {
+          "source": "APPT",
+          "raw": "2026-06-30",
+          "resolvedAt": "2026-07-01T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 82,
+        "rawEvent": {
+          "pro_number": "SHP-00093",
+          "scac": "ESTE",
+          "status": "IN TRANSIT",
+          "datetime": "06/29/2026 06:00",
+          "terminal": "Atlanta, GA",
+          "appt": "2026-06-30",
+          "weight": 1526,
+          "pieces": 12
+        },
+        "warnings": [],
+        "isMeaningfulProgress": false
+      }
+    ],
+    "validEvents": [
+      {
+        "kind": "VALID",
+        "eventId": "8dbeea3e4bf2ea6c",
+        "shipmentId": "SHP-00093",
+        "carrier": "ESTE",
+        "canonicalStatus": "OUT_FOR_DELIVERY",
+        "phase": "OUT_FOR_DELIVERY",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "OUT FOR DELIVERY",
+        "timestamp": "2026-06-29T08:00:00.000Z",
+        "location": {
+          "city": "Charlotte",
+          "state": "NC"
+        },
+        "commitment": {
+          "source": "APPT",
+          "raw": "2026-06-30",
+          "resolvedAt": "2026-07-01T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 156,
+        "rawEvent": {
+          "pro_number": "SHP-00093",
+          "scac": "ESTE",
+          "status": "OUT FOR DELIVERY",
+          "datetime": "06/29/2026 03:00",
+          "terminal": "Charlotte, NC",
+          "appt": "2026-06-30",
+          "weight": 1526,
+          "pieces": 12
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      },
+      {
+        "kind": "VALID",
+        "eventId": "4b4970e779cfd296",
+        "shipmentId": "SHP-00093",
+        "carrier": "ESTE",
+        "canonicalStatus": "IN_TRANSIT",
+        "phase": "IN_TRANSIT",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "IN TRANSIT",
+        "timestamp": "2026-06-29T11:00:00.000Z",
+        "location": {
+          "city": "Atlanta",
+          "state": "GA"
+        },
+        "commitment": {
+          "source": "APPT",
+          "raw": "2026-06-30",
+          "resolvedAt": "2026-07-01T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 82,
+        "rawEvent": {
+          "pro_number": "SHP-00093",
+          "scac": "ESTE",
+          "status": "IN TRANSIT",
+          "datetime": "06/29/2026 06:00",
+          "terminal": "Atlanta, GA",
+          "appt": "2026-06-30",
+          "weight": 1526,
+          "pieces": 12
+        },
+        "warnings": [],
+        "isMeaningfulProgress": false
+      }
+    ],
+    "unparseableEvents": []
+  },
+  "enrichment": {
+    "kind": "TRUSTED",
+    "data": {
+      "shipmentId": "SHP-00093",
+      "scac": "ESTE",
+      "currentStatus": "IN_TRANSIT",
+      "destination": {
+        "city": "Atlanta",
+        "state": "GA"
+      }
+    },
+    "attempts": [
+      {
+        "status": 200,
+        "latency": 0,
+        "timestamp": "2026-07-22T21:59:20.248Z"
+      }
+    ]
+  },
+  "trust": {
+    "kind": "TRUSTED",
+    "warnings": [
+      "Missing origin/destination cities"
+    ]
+  },
+  "classification": {
+    "category": "STALLED",
+    "severity": "HIGH",
+    "recommendedAction": "START_LOSS_INVESTIGATION",
+    "shouldEscalateToCarrier": true,
+    "rationale": "Shipment has been stalled for over 566 hours since the last scan on 2026-06-29. The delivery commitment date of 2026-06-30 has passed by more than 500 hours, indicating a high risk of loss.",
+    "evidenceEventIds": [
+      "8dbeea3e4bf2ea6c",
+      "4b4970e779cfd296"
+    ],
+    "confidence": 0.95
+  },
+  "finalDisposition": "CARRIER_ESCALATION"
+}

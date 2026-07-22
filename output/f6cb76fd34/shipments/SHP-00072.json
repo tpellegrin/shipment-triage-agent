@@ -1,0 +1,243 @@
+{
+  "shipmentId": "SHP-00072",
+  "timeline": {
+    "shipmentId": "SHP-00072",
+    "carrier": "FXFE",
+    "events": [
+      {
+        "kind": "VALID",
+        "eventId": "941042d62c3e4454",
+        "shipmentId": "SHP-00072",
+        "carrier": "FXFE",
+        "canonicalStatus": "AT_TERMINAL",
+        "phase": "AT_FACILITY",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "Arrived at facility",
+        "timestamp": "2026-06-27T20:00:00.000Z",
+        "location": {
+          "city": "Chicago",
+          "state": "IL"
+        },
+        "commitment": {
+          "source": "SLA",
+          "raw": "2026-06-27",
+          "resolvedAt": "2026-06-28T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 140,
+        "rawEvent": {
+          "tracking_number": "SHP-00072",
+          "carrier": "FXFE",
+          "event": {
+            "code": 300,
+            "description": "Arrived at facility"
+          },
+          "event_time": 1782590400000,
+          "location": {
+            "city": "Chicago",
+            "region": "IL"
+          },
+          "sla_date": "2026-06-27"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      },
+      {
+        "kind": "VALID",
+        "eventId": "ab405ca7d3cd1e1c",
+        "shipmentId": "SHP-00072",
+        "carrier": "FXFE",
+        "canonicalStatus": "EXCEPTION",
+        "phase": "IN_TRANSIT",
+        "operationalCondition": "WEATHER_DELAY",
+        "rawStatus": "Weather delay",
+        "rawReason": "Weather delay",
+        "timestamp": "2026-06-28T01:00:00.000Z",
+        "location": {
+          "city": "Tampa"
+        },
+        "commitment": {
+          "source": "SLA",
+          "raw": "2026-06-27",
+          "resolvedAt": "2026-06-28T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 241,
+        "rawEvent": {
+          "tracking_number": "SHP-00072",
+          "carrier": "FXFE",
+          "event": {
+            "code": 950,
+            "description": "Weather delay"
+          },
+          "event_time": 1782608400000,
+          "location": {
+            "city": "Tampa"
+          },
+          "sla_date": "2026-06-27"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": false
+      }
+    ],
+    "validEvents": [
+      {
+        "kind": "VALID",
+        "eventId": "941042d62c3e4454",
+        "shipmentId": "SHP-00072",
+        "carrier": "FXFE",
+        "canonicalStatus": "AT_TERMINAL",
+        "phase": "AT_FACILITY",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "Arrived at facility",
+        "timestamp": "2026-06-27T20:00:00.000Z",
+        "location": {
+          "city": "Chicago",
+          "state": "IL"
+        },
+        "commitment": {
+          "source": "SLA",
+          "raw": "2026-06-27",
+          "resolvedAt": "2026-06-28T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 140,
+        "rawEvent": {
+          "tracking_number": "SHP-00072",
+          "carrier": "FXFE",
+          "event": {
+            "code": 300,
+            "description": "Arrived at facility"
+          },
+          "event_time": 1782590400000,
+          "location": {
+            "city": "Chicago",
+            "region": "IL"
+          },
+          "sla_date": "2026-06-27"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      },
+      {
+        "kind": "VALID",
+        "eventId": "ab405ca7d3cd1e1c",
+        "shipmentId": "SHP-00072",
+        "carrier": "FXFE",
+        "canonicalStatus": "EXCEPTION",
+        "phase": "IN_TRANSIT",
+        "operationalCondition": "WEATHER_DELAY",
+        "rawStatus": "Weather delay",
+        "rawReason": "Weather delay",
+        "timestamp": "2026-06-28T01:00:00.000Z",
+        "location": {
+          "city": "Tampa"
+        },
+        "commitment": {
+          "source": "SLA",
+          "raw": "2026-06-27",
+          "resolvedAt": "2026-06-28T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 241,
+        "rawEvent": {
+          "tracking_number": "SHP-00072",
+          "carrier": "FXFE",
+          "event": {
+            "code": 950,
+            "description": "Weather delay"
+          },
+          "event_time": 1782608400000,
+          "location": {
+            "city": "Tampa"
+          },
+          "sla_date": "2026-06-27"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": false
+      }
+    ],
+    "unparseableEvents": []
+  },
+  "enrichment": {
+    "kind": "TRUSTED",
+    "data": {
+      "shipmentId": "SHP-00072",
+      "scac": "FXFE",
+      "currentStatus": "DELAYED",
+      "statusReason": "MECHANICAL",
+      "lastEventTime": "2026-06-28T01:00:00Z",
+      "promisedDeliveryDate": "2026-06-27",
+      "origin": {
+        "city": "Memphis",
+        "state": "TN"
+      },
+      "destination": {
+        "city": "Tampa",
+        "state": "FL"
+      },
+      "referenceNumbers": {
+        "orderId": "ORD-769526",
+        "poNumber": "PO-66239",
+        "bolNumber": "BOL-5312469"
+      },
+      "pieces": 1,
+      "weightLbs": 386,
+      "scanHistory": [
+        {
+          "time": "2026-06-27T07:00:00Z",
+          "status": "PICKED_UP",
+          "city": "Reno",
+          "state": "NV"
+        },
+        {
+          "time": "2026-06-27T12:00:00Z",
+          "status": "IN_TRANSIT",
+          "city": "Chicago",
+          "state": "IL"
+        },
+        {
+          "time": "2026-06-27T20:00:00Z",
+          "status": "ARRIVED_FACILITY",
+          "city": "Chicago",
+          "state": "IL"
+        },
+        {
+          "time": "2026-06-28T01:00:00Z",
+          "status": "DELAYED",
+          "city": "Tampa",
+          "state": "FL"
+        }
+      ],
+      "exceptionNotes": "MECHANICAL reported by carrier"
+    },
+    "attempts": [
+      {
+        "status": 200,
+        "latency": 0,
+        "timestamp": "2026-07-22T21:59:20.248Z"
+      }
+    ]
+  },
+  "trust": {
+    "kind": "TRUSTED",
+    "warnings": []
+  },
+  "classification": {
+    "category": "STALLED",
+    "severity": "CRITICAL",
+    "recommendedAction": "START_LOSS_INVESTIGATION",
+    "shouldEscalateToCarrier": true,
+    "rationale": "Shipment has been stalled at the facility for over 600 hours, significantly exceeding the 72-hour threshold. Despite the carrier reporting a mechanical delay, the duration of inactivity indicates a high risk of loss.",
+    "evidenceEventIds": [
+      "941042d62c3e4454",
+      "ab405ca7d3cd1e1c"
+    ],
+    "confidence": 0.95
+  },
+  "finalDisposition": "CARRIER_ESCALATION"
+}

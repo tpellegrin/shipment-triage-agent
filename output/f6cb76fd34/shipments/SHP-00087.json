@@ -1,0 +1,163 @@
+{
+  "shipmentId": "SHP-00087",
+  "timeline": {
+    "shipmentId": "SHP-00087",
+    "carrier": "UPSN",
+    "events": [
+      {
+        "kind": "VALID",
+        "eventId": "f6ef00e2ab090e0d",
+        "shipmentId": "SHP-00087",
+        "carrier": "UPSN",
+        "canonicalStatus": "IN_TRANSIT",
+        "phase": "IN_TRANSIT",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "In Transit",
+        "timestamp": "2026-06-28T22:00:00.000Z",
+        "location": {
+          "city": "Chicago",
+          "state": "IL"
+        },
+        "commitment": {
+          "source": "PROMISED",
+          "raw": "2026-07-01",
+          "resolvedAt": "2026-07-02T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 77,
+        "rawEvent": {
+          "shipmentId": "SHP-00087",
+          "scac": "UPSN",
+          "statusCode": "IT",
+          "statusText": "In Transit",
+          "ts": "2026-06-28T22:00:00Z",
+          "city": "Chicago",
+          "state": "IL",
+          "promisedDeliveryDate": "2026-07-01"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      }
+    ],
+    "validEvents": [
+      {
+        "kind": "VALID",
+        "eventId": "f6ef00e2ab090e0d",
+        "shipmentId": "SHP-00087",
+        "carrier": "UPSN",
+        "canonicalStatus": "IN_TRANSIT",
+        "phase": "IN_TRANSIT",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "In Transit",
+        "timestamp": "2026-06-28T22:00:00.000Z",
+        "location": {
+          "city": "Chicago",
+          "state": "IL"
+        },
+        "commitment": {
+          "source": "PROMISED",
+          "raw": "2026-07-01",
+          "resolvedAt": "2026-07-02T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 77,
+        "rawEvent": {
+          "shipmentId": "SHP-00087",
+          "scac": "UPSN",
+          "statusCode": "IT",
+          "statusText": "In Transit",
+          "ts": "2026-06-28T22:00:00Z",
+          "city": "Chicago",
+          "state": "IL",
+          "promisedDeliveryDate": "2026-07-01"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      }
+    ],
+    "unparseableEvents": []
+  },
+  "enrichment": {
+    "kind": "TRUSTED",
+    "data": {
+      "shipmentId": "SHP-00087",
+      "scac": "UPSN",
+      "currentStatus": "IN_TRANSIT",
+      "lastEventTime": "2026-06-28T22:00:00Z",
+      "promisedDeliveryDate": "2026-07-01",
+      "estimatedDeliveryDate": "2026-07-01",
+      "origin": {
+        "city": "Dallas",
+        "state": "TX"
+      },
+      "destination": {
+        "city": "Chicago",
+        "state": "IL"
+      },
+      "referenceNumbers": {
+        "orderId": "ORD-995715",
+        "poNumber": "PO-59955",
+        "bolNumber": "BOL-3276577"
+      },
+      "pieces": 1,
+      "weightLbs": 257,
+      "scanHistory": [
+        {
+          "time": "2026-06-27T22:00:00Z",
+          "status": "PICKED_UP",
+          "city": "Newark",
+          "state": "NJ"
+        },
+        {
+          "time": "2026-06-28T04:00:00Z",
+          "status": "IN_TRANSIT",
+          "city": "Phoenix",
+          "state": "AZ"
+        },
+        {
+          "time": "2026-06-28T13:00:00Z",
+          "status": "ARRIVED_FACILITY",
+          "city": "Chicago",
+          "state": "IL"
+        },
+        {
+          "time": "2026-06-28T21:00:00Z",
+          "status": "DEPARTED_FACILITY",
+          "city": "Newark",
+          "state": "NJ"
+        },
+        {
+          "time": "2026-06-28T22:00:00Z",
+          "status": "IN_TRANSIT",
+          "city": "Chicago",
+          "state": "IL"
+        }
+      ]
+    },
+    "attempts": [
+      {
+        "status": 200,
+        "latency": 0,
+        "timestamp": "2026-07-22T21:59:20.248Z"
+      }
+    ]
+  },
+  "trust": {
+    "kind": "TRUSTED",
+    "warnings": []
+  },
+  "classification": {
+    "category": "DATA_CONFLICT",
+    "severity": "HIGH",
+    "recommendedAction": "MANUAL_REVIEW",
+    "shouldEscalateToCarrier": false,
+    "rationale": "The shipment has been stagnant since 2026-06-28 with no updates for over 3 weeks. Additionally, the scan history shows geographically impossible movements (Chicago to Newark after arriving in Chicago), indicating a significant data integrity issue requiring manual investigation.",
+    "evidenceEventIds": [
+      "f6ef00e2ab090e0d"
+    ],
+    "confidence": 0.95
+  },
+  "finalDisposition": "HUMAN_REVIEW"
+}

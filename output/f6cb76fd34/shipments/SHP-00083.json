@@ -1,0 +1,297 @@
+{
+  "shipmentId": "SHP-00083",
+  "timeline": {
+    "shipmentId": "SHP-00083",
+    "carrier": "UPSN",
+    "events": [
+      {
+        "kind": "VALID",
+        "eventId": "f2ebc49c1918b014",
+        "shipmentId": "SHP-00083",
+        "carrier": "UPSN",
+        "canonicalStatus": "DELIVERED",
+        "phase": "DELIVERED",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "Delivered",
+        "timestamp": "2026-06-26T02:00:00.000Z",
+        "location": {
+          "city": "Columbus",
+          "state": "OH"
+        },
+        "sourceLine": 58,
+        "rawEvent": {
+          "shipmentId": "SHP-00083",
+          "scac": "UPSN",
+          "statusCode": "DL",
+          "statusText": "Delivered",
+          "ts": "2026-06-26T02:00:00Z",
+          "city": "Columbus",
+          "state": "OH"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      },
+      {
+        "kind": "VALID",
+        "eventId": "1ad4546559b354cf",
+        "shipmentId": "SHP-00083",
+        "carrier": "UPSN",
+        "canonicalStatus": "DELIVERED",
+        "phase": "DELIVERED",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "Delivered",
+        "timestamp": "2026-06-26T02:00:00.000Z",
+        "location": {
+          "city": "Columbus",
+          "state": "OH"
+        },
+        "commitment": {
+          "source": "PROMISED",
+          "raw": "2026-06-26",
+          "resolvedAt": "2026-06-27T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 66,
+        "rawEvent": {
+          "shipmentId": "SHP-00083",
+          "scac": "UPSN",
+          "statusCode": "DL",
+          "statusText": "Delivered",
+          "ts": "2026-06-26T02:00:00Z",
+          "city": "Columbus",
+          "state": "OH",
+          "promisedDeliveryDate": "2026-06-26"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": false
+      },
+      {
+        "kind": "VALID",
+        "eventId": "c17bbab8af2c65d5",
+        "shipmentId": "SHP-00083",
+        "carrier": "UPSN",
+        "canonicalStatus": "OUT_FOR_DELIVERY",
+        "phase": "OUT_FOR_DELIVERY",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "Out for Delivery",
+        "timestamp": "2026-06-26T08:00:00.000Z",
+        "location": {
+          "city": "Phoenix",
+          "state": "AZ"
+        },
+        "commitment": {
+          "source": "PROMISED",
+          "raw": "2026-06-26",
+          "resolvedAt": "2026-06-27T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 5,
+        "rawEvent": {
+          "shipmentId": "SHP-00083",
+          "scac": "UPSN",
+          "statusCode": "OD",
+          "statusText": "Out for Delivery",
+          "ts": "2026-06-26T08:00:00Z",
+          "city": "Phoenix",
+          "state": "AZ",
+          "promisedDeliveryDate": "2026-06-26"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": false
+      }
+    ],
+    "validEvents": [
+      {
+        "kind": "VALID",
+        "eventId": "f2ebc49c1918b014",
+        "shipmentId": "SHP-00083",
+        "carrier": "UPSN",
+        "canonicalStatus": "DELIVERED",
+        "phase": "DELIVERED",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "Delivered",
+        "timestamp": "2026-06-26T02:00:00.000Z",
+        "location": {
+          "city": "Columbus",
+          "state": "OH"
+        },
+        "sourceLine": 58,
+        "rawEvent": {
+          "shipmentId": "SHP-00083",
+          "scac": "UPSN",
+          "statusCode": "DL",
+          "statusText": "Delivered",
+          "ts": "2026-06-26T02:00:00Z",
+          "city": "Columbus",
+          "state": "OH"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      },
+      {
+        "kind": "VALID",
+        "eventId": "1ad4546559b354cf",
+        "shipmentId": "SHP-00083",
+        "carrier": "UPSN",
+        "canonicalStatus": "DELIVERED",
+        "phase": "DELIVERED",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "Delivered",
+        "timestamp": "2026-06-26T02:00:00.000Z",
+        "location": {
+          "city": "Columbus",
+          "state": "OH"
+        },
+        "commitment": {
+          "source": "PROMISED",
+          "raw": "2026-06-26",
+          "resolvedAt": "2026-06-27T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 66,
+        "rawEvent": {
+          "shipmentId": "SHP-00083",
+          "scac": "UPSN",
+          "statusCode": "DL",
+          "statusText": "Delivered",
+          "ts": "2026-06-26T02:00:00Z",
+          "city": "Columbus",
+          "state": "OH",
+          "promisedDeliveryDate": "2026-06-26"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": false
+      },
+      {
+        "kind": "VALID",
+        "eventId": "c17bbab8af2c65d5",
+        "shipmentId": "SHP-00083",
+        "carrier": "UPSN",
+        "canonicalStatus": "OUT_FOR_DELIVERY",
+        "phase": "OUT_FOR_DELIVERY",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "Out for Delivery",
+        "timestamp": "2026-06-26T08:00:00.000Z",
+        "location": {
+          "city": "Phoenix",
+          "state": "AZ"
+        },
+        "commitment": {
+          "source": "PROMISED",
+          "raw": "2026-06-26",
+          "resolvedAt": "2026-06-27T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 5,
+        "rawEvent": {
+          "shipmentId": "SHP-00083",
+          "scac": "UPSN",
+          "statusCode": "OD",
+          "statusText": "Out for Delivery",
+          "ts": "2026-06-26T08:00:00Z",
+          "city": "Phoenix",
+          "state": "AZ",
+          "promisedDeliveryDate": "2026-06-26"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": false
+      }
+    ],
+    "unparseableEvents": []
+  },
+  "enrichment": {
+    "kind": "TRUSTED",
+    "data": {
+      "shipmentId": "SHP-00083",
+      "scac": "UPSN",
+      "currentStatus": "DELIVERED",
+      "lastEventTime": "2026-06-26T02:00:00Z",
+      "promisedDeliveryDate": "2026-06-26",
+      "estimatedDeliveryDate": "2026-06-26",
+      "origin": {
+        "city": "Newark",
+        "state": "NJ"
+      },
+      "destination": {
+        "city": "Columbus",
+        "state": "OH"
+      },
+      "referenceNumbers": {
+        "orderId": "ORD-878274",
+        "poNumber": "PO-73186",
+        "bolNumber": "BOL-7512163"
+      },
+      "pieces": 2,
+      "weightLbs": 286,
+      "scanHistory": [
+        {
+          "time": "2026-06-24T20:00:00Z",
+          "status": "PICKED_UP",
+          "city": "Tampa",
+          "state": "FL"
+        },
+        {
+          "time": "2026-06-25T06:00:00Z",
+          "status": "IN_TRANSIT",
+          "city": "Portland",
+          "state": "OR"
+        },
+        {
+          "time": "2026-06-25T13:00:00Z",
+          "status": "ARRIVED_FACILITY",
+          "city": "Chicago",
+          "state": "IL"
+        },
+        {
+          "time": "2026-06-25T23:00:00Z",
+          "status": "DEPARTED_FACILITY",
+          "city": "Denver",
+          "state": "CO"
+        },
+        {
+          "time": "2026-06-26T08:00:00Z",
+          "status": "OUT_FOR_DELIVERY",
+          "city": "Phoenix",
+          "state": "AZ"
+        },
+        {
+          "time": "2026-06-26T02:00:00Z",
+          "status": "DELIVERED",
+          "city": "Columbus",
+          "state": "OH"
+        }
+      ]
+    },
+    "attempts": [
+      {
+        "status": 200,
+        "latency": 0,
+        "timestamp": "2026-07-22T21:59:20.248Z"
+      }
+    ]
+  },
+  "trust": {
+    "kind": "TRUSTED",
+    "warnings": [
+      "Enrichment data is stale: 2026-06-26T02:00:00.000Z vs feed 2026-06-26T08:00:00.000Z"
+    ]
+  },
+  "classification": {
+    "category": "DATA_CONFLICT",
+    "severity": "MEDIUM",
+    "recommendedAction": "MANUAL_REVIEW",
+    "shouldEscalateToCarrier": false,
+    "rationale": "The shipment shows a terminal 'Delivered' status in Columbus, OH, followed by an 'Out for Delivery' scan in Phoenix, AZ. This geographical and temporal inconsistency indicates a data error or mis-scan that requires manual investigation.",
+    "evidenceEventIds": [
+      "f2ebc49c1918b014",
+      "1ad4546559b354cf",
+      "c17bbab8af2c65d5"
+    ],
+    "confidence": 0.95
+  },
+  "finalDisposition": "HUMAN_REVIEW"
+}

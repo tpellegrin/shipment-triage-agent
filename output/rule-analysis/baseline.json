@@ -1,0 +1,137 @@
+{
+  "records": {
+    "total": 260,
+    "validJson": 260,
+    "invalidJson": 0,
+    "normalizedValid": 260,
+    "normalizedUnparseable": 0,
+    "uniqueShipments": 125,
+    "feedShapes": {
+      "UPSN": 112,
+      "FXFE": 79,
+      "ESTE": 69,
+      "OTHER": 0
+    },
+    "shipmentsByCarrier": {
+      "UPSN": 52,
+      "FXFE": 39,
+      "ESTE": 34
+    }
+  },
+  "timestamps": {
+    "valid": 260,
+    "invalid": 0,
+    "earliest": "2026-06-22T05:00:00.000Z",
+    "latest": "2026-06-30T11:00:00.000Z"
+  },
+  "duplicates": {
+    "exactDuplicates": 15
+  },
+  "statuses": {
+    "byPhase": {
+      "IN_TRANSIT": 120,
+      "OUT_FOR_DELIVERY": 37,
+      "DELIVERED": 47,
+      "AT_FACILITY": 40,
+      "UNKNOWN": 8,
+      "IN_POSSESSION": 8
+    },
+    "byCondition": {
+      "NORMAL": 221,
+      "WEATHER_DELAY": 7,
+      "MISSED_APPOINTMENT": 4,
+      "MECHANICAL_DELAY": 2,
+      "DELIVERY_EXCEPTION": 10,
+      "UNKNOWN_EXCEPTION": 8,
+      "CONSIGNEE_UNAVAILABLE": 3,
+      "HELD": 5
+    },
+    "byRawStatus": {
+      "UPSN": {
+        "Departed Facility": 10,
+        "In Transit": 39,
+        "Out for Delivery": 11,
+        "Arrived at Facility": 11,
+        "Delivered": 20,
+        "Exception": 8,
+        "Picked Up": 4,
+        "Held at Facility": 4,
+        "Delivery Exception": 5
+      },
+      "FXFE": {
+        "Departed facility": 6,
+        "Weather delay": 3,
+        "Out for delivery": 6,
+        "Delivery exception": 5,
+        "Delivered": 17,
+        "Arrived at facility": 13,
+        "In transit": 26,
+        "Picked up": 2,
+        "Held": 1
+      },
+      "ESTE": {
+        "DELAYED - WEATHER": 4,
+        "IN TRANSIT": 20,
+        "OUT FOR DELIVERY": 6,
+        "DELIVERED": 10,
+        "MISSED DELIVERY APPOINTMENT": 4,
+        "DELAYED - MECHANICAL": 2,
+        "PICKED UP": 2,
+        "DEPARTED TERMINAL": 7,
+        "DAMAGED IN TRANSIT": 3,
+        "HELD - CONSIGNEE CLOSED": 3,
+        "ARRIVED AT TERMINAL": 8
+      }
+    }
+  },
+  "commitments": {
+    "promised": 82,
+    "sla": 53,
+    "appt": 49
+  },
+  "timelinePatterns": {
+    "delivered": 41,
+    "neverDelivered": 84,
+    "neverDeliveredWithProgress": 70,
+    "neverDeliveredNoProgress": 14,
+    "exceptionOnly": 14,
+    "singleEvent": 33,
+    "deliveredThenNonTerminal": 5,
+    "contradictoryTerminal": 0
+  },
+  "legacyRuleReconstruction": {
+    "referenceAsOf": "2026-07-22T12:00:00Z",
+    "naiveStalled": 84,
+    "note": "Reproduction of the pre-redesign STALLED rule (not delivered && latest event age > 48h). Matches the 84 count reported in the issue."
+  },
+  "representative": {
+    "delivered": [
+      "SHP-00083",
+      "SHP-00012",
+      "SHP-00124"
+    ],
+    "exceptionOnly": [
+      "SHP-00019",
+      "SHP-00123",
+      "SHP-00094"
+    ],
+    "movementThenSilent": [
+      "SHP-00042",
+      "SHP-00125",
+      "SHP-00032"
+    ],
+    "deliveredThenNonTerminal": [
+      "SHP-00083",
+      "SHP-00119",
+      "SHP-00100",
+      "SHP-00008",
+      "SHP-00027"
+    ],
+    "contradictoryTerminal": [],
+    "singleEvent": [
+      "SHP-00019",
+      "SHP-00097",
+      "SHP-00123"
+    ]
+  }
+}

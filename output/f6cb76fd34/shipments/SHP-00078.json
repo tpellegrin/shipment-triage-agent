@@ -1,0 +1,192 @@
+{
+  "shipmentId": "SHP-00078",
+  "timeline": {
+    "shipmentId": "SHP-00078",
+    "carrier": "ESTE",
+    "events": [
+      {
+        "kind": "VALID",
+        "eventId": "b822ce06bf2a3c0a",
+        "shipmentId": "SHP-00078",
+        "carrier": "ESTE",
+        "canonicalStatus": "IN_TRANSIT",
+        "phase": "IN_TRANSIT",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "IN TRANSIT",
+        "timestamp": "2026-06-28T22:00:00.000Z",
+        "location": {
+          "city": "Tampa",
+          "state": "FL"
+        },
+        "sourceLine": 16,
+        "rawEvent": {
+          "pro_number": "SHP-00078",
+          "scac": "ESTE",
+          "status": "IN TRANSIT",
+          "datetime": "06/28/2026 17:00",
+          "terminal": "Tampa, FL",
+          "weight": 759,
+          "pieces": 1
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      },
+      {
+        "kind": "VALID",
+        "eventId": "c7c234bd14084393",
+        "shipmentId": "SHP-00078",
+        "carrier": "ESTE",
+        "canonicalStatus": "IN_TRANSIT",
+        "phase": "IN_TRANSIT",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "IN TRANSIT",
+        "timestamp": "2026-06-29T02:00:00.000Z",
+        "location": {
+          "city": "Denver",
+          "state": "CO"
+        },
+        "sourceLine": 90,
+        "rawEvent": {
+          "pro_number": "SHP-00078",
+          "scac": "ESTE",
+          "status": "IN TRANSIT",
+          "datetime": "06/28/2026 21:00",
+          "terminal": "Denver, CO",
+          "weight": 759,
+          "pieces": 1
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      }
+    ],
+    "validEvents": [
+      {
+        "kind": "VALID",
+        "eventId": "b822ce06bf2a3c0a",
+        "shipmentId": "SHP-00078",
+        "carrier": "ESTE",
+        "canonicalStatus": "IN_TRANSIT",
+        "phase": "IN_TRANSIT",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "IN TRANSIT",
+        "timestamp": "2026-06-28T22:00:00.000Z",
+        "location": {
+          "city": "Tampa",
+          "state": "FL"
+        },
+        "sourceLine": 16,
+        "rawEvent": {
+          "pro_number": "SHP-00078",
+          "scac": "ESTE",
+          "status": "IN TRANSIT",
+          "datetime": "06/28/2026 17:00",
+          "terminal": "Tampa, FL",
+          "weight": 759,
+          "pieces": 1
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      },
+      {
+        "kind": "VALID",
+        "eventId": "c7c234bd14084393",
+        "shipmentId": "SHP-00078",
+        "carrier": "ESTE",
+        "canonicalStatus": "IN_TRANSIT",
+        "phase": "IN_TRANSIT",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "IN TRANSIT",
+        "timestamp": "2026-06-29T02:00:00.000Z",
+        "location": {
+          "city": "Denver",
+          "state": "CO"
+        },
+        "sourceLine": 90,
+        "rawEvent": {
+          "pro_number": "SHP-00078",
+          "scac": "ESTE",
+          "status": "IN TRANSIT",
+          "datetime": "06/28/2026 21:00",
+          "terminal": "Denver, CO",
+          "weight": 759,
+          "pieces": 1
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      }
+    ],
+    "unparseableEvents": []
+  },
+  "enrichment": {
+    "kind": "TRUSTED",
+    "data": {
+      "shipmentId": "SHP-00078",
+      "scac": "ESTE",
+      "currentStatus": "IN_TRANSIT",
+      "lastEventTime": "2026-06-28T21:00:00Z",
+      "promisedDeliveryDate": "2026-07-02",
+      "estimatedDeliveryDate": "2026-07-02",
+      "origin": {
+        "city": "Memphis",
+        "state": "TN"
+      },
+      "destination": {
+        "city": "Denver",
+        "state": "CO"
+      },
+      "referenceNumbers": {
+        "orderId": "ORD-620805",
+        "poNumber": "PO-66328",
+        "bolNumber": "BOL-5508664"
+      },
+      "pieces": 1,
+      "weightLbs": 759,
+      "scanHistory": [
+        {
+          "time": "2026-06-28T09:00:00Z",
+          "status": "PICKED_UP",
+          "city": "Chicago",
+          "state": "IL"
+        },
+        {
+          "time": "2026-06-28T17:00:00Z",
+          "status": "IN_TRANSIT",
+          "city": "Tampa",
+          "state": "FL"
+        },
+        {
+          "time": "2026-06-28T21:00:00Z",
+          "status": "IN_TRANSIT",
+          "city": "Denver",
+          "state": "CO"
+        }
+      ]
+    },
+    "attempts": [
+      {
+        "status": 200,
+        "latency": 0,
+        "timestamp": "2026-07-22T21:59:20.248Z"
+      }
+    ]
+  },
+  "trust": {
+    "kind": "TRUSTED",
+    "warnings": [
+      "Enrichment data is stale: 2026-06-28T21:00:00.000Z vs feed 2026-06-29T02:00:00.000Z"
+    ]
+  },
+  "classification": {
+    "category": "STALLED",
+    "severity": "HIGH",
+    "recommendedAction": "START_LOSS_INVESTIGATION",
+    "shouldEscalateToCarrier": true,
+    "rationale": "Shipment has shown no tracking updates or movement since 2026-06-29, exceeding the 72-hour threshold by over 500 hours. Given the significant delay beyond the promised delivery date of 2026-07-02, a loss investigation is required.",
+    "evidenceEventIds": [
+      "b822ce06bf2a3c0a",
+      "c7c234bd14084393"
+    ],
+    "confidence": 0.95
+  },
+  "finalDisposition": "CARRIER_ESCALATION"
+}

@@ -1,0 +1,193 @@
+{
+  "shipmentId": "SHP-00008",
+  "timeline": {
+    "shipmentId": "SHP-00008",
+    "carrier": "FXFE",
+    "events": [
+      {
+        "kind": "VALID",
+        "eventId": "15d4d223b242bc8f",
+        "shipmentId": "SHP-00008",
+        "carrier": "FXFE",
+        "canonicalStatus": "DELIVERED",
+        "phase": "DELIVERED",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "Delivered",
+        "timestamp": "2026-06-27T22:00:00.000Z",
+        "location": {
+          "city": "Tampa"
+        },
+        "commitment": {
+          "source": "SLA",
+          "raw": "2026-06-28",
+          "resolvedAt": "2026-06-29T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 161,
+        "rawEvent": {
+          "tracking_number": "SHP-00008",
+          "carrier": "FXFE",
+          "event": {
+            "code": 500,
+            "description": "Delivered"
+          },
+          "event_time": 1782597600000,
+          "location": {
+            "city": "Tampa"
+          },
+          "sla_date": "2026-06-28"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      },
+      {
+        "kind": "VALID",
+        "eventId": "3183f274e3281ac3",
+        "shipmentId": "SHP-00008",
+        "carrier": "FXFE",
+        "canonicalStatus": "OUT_FOR_DELIVERY",
+        "phase": "OUT_FOR_DELIVERY",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "Out for delivery",
+        "timestamp": "2026-06-28T02:00:00.000Z",
+        "location": {
+          "city": "Memphis",
+          "state": "TN"
+        },
+        "commitment": {
+          "source": "SLA",
+          "raw": "2026-06-28",
+          "resolvedAt": "2026-06-29T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 236,
+        "rawEvent": {
+          "tracking_number": "SHP-00008",
+          "carrier": "FXFE",
+          "event": {
+            "code": 400,
+            "description": "Out for delivery"
+          },
+          "event_time": 1782612000000,
+          "location": {
+            "city": "Memphis",
+            "region": "TN"
+          },
+          "sla_date": "2026-06-28"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": false
+      }
+    ],
+    "validEvents": [
+      {
+        "kind": "VALID",
+        "eventId": "15d4d223b242bc8f",
+        "shipmentId": "SHP-00008",
+        "carrier": "FXFE",
+        "canonicalStatus": "DELIVERED",
+        "phase": "DELIVERED",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "Delivered",
+        "timestamp": "2026-06-27T22:00:00.000Z",
+        "location": {
+          "city": "Tampa"
+        },
+        "commitment": {
+          "source": "SLA",
+          "raw": "2026-06-28",
+          "resolvedAt": "2026-06-29T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 161,
+        "rawEvent": {
+          "tracking_number": "SHP-00008",
+          "carrier": "FXFE",
+          "event": {
+            "code": 500,
+            "description": "Delivered"
+          },
+          "event_time": 1782597600000,
+          "location": {
+            "city": "Tampa"
+          },
+          "sla_date": "2026-06-28"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      },
+      {
+        "kind": "VALID",
+        "eventId": "3183f274e3281ac3",
+        "shipmentId": "SHP-00008",
+        "carrier": "FXFE",
+        "canonicalStatus": "OUT_FOR_DELIVERY",
+        "phase": "OUT_FOR_DELIVERY",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "Out for delivery",
+        "timestamp": "2026-06-28T02:00:00.000Z",
+        "location": {
+          "city": "Memphis",
+          "state": "TN"
+        },
+        "commitment": {
+          "source": "SLA",
+          "raw": "2026-06-28",
+          "resolvedAt": "2026-06-29T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 236,
+        "rawEvent": {
+          "tracking_number": "SHP-00008",
+          "carrier": "FXFE",
+          "event": {
+            "code": 400,
+            "description": "Out for delivery"
+          },
+          "event_time": 1782612000000,
+          "location": {
+            "city": "Memphis",
+            "region": "TN"
+          },
+          "sla_date": "2026-06-28"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": false
+      }
+    ],
+    "unparseableEvents": []
+  },
+  "enrichment": {
+    "kind": "UNTRUSTED",
+    "reason": "Schema validation failed: [{\"path\":\"currentStatus\",\"message\":\"Required\",\"code\":\"invalid_type\"}]",
+    "attempts": [
+      {
+        "status": 200,
+        "latency": 0,
+        "timestamp": "2026-07-22T21:59:20.248Z"
+      }
+    ]
+  },
+  "trust": {
+    "kind": "UNTRUSTED",
+    "reason": "Schema validation failed: [{\"path\":\"currentStatus\",\"message\":\"Required\",\"code\":\"invalid_type\"}]",
+    "warnings": []
+  },
+  "classification": {
+    "category": "OTHER",
+    "severity": "MEDIUM",
+    "recommendedAction": "MANUAL_REVIEW",
+    "shouldEscalateToCarrier": true,
+    "rationale": "Skipping Gemini classification due to untrusted enrichment: Schema validation failed: [{\"path\":\"currentStatus\",\"message\":\"Required\",\"code\":\"invalid_type\"}]",
+    "evidenceEventIds": [
+      "15d4d223b242bc8f",
+      "3183f274e3281ac3"
+    ],
+    "confidence": 1
+  },
+  "finalDisposition": "HUMAN_REVIEW"
+}

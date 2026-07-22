@@ -1,0 +1,221 @@
+{
+  "shipmentId": "SHP-00025",
+  "timeline": {
+    "shipmentId": "SHP-00025",
+    "carrier": "UPSN",
+    "events": [
+      {
+        "kind": "VALID",
+        "eventId": "b44c8880e85e06e7",
+        "shipmentId": "SHP-00025",
+        "carrier": "UPSN",
+        "canonicalStatus": "IN_TRANSIT",
+        "phase": "IN_TRANSIT",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "In Transit",
+        "timestamp": "2026-06-28T11:00:00.000Z",
+        "location": {
+          "city": "Dallas",
+          "state": "TX"
+        },
+        "commitment": {
+          "source": "PROMISED",
+          "raw": "2026-07-03",
+          "resolvedAt": "2026-07-04T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 50,
+        "rawEvent": {
+          "shipmentId": "SHP-00025",
+          "scac": "UPSN",
+          "statusCode": "IT",
+          "statusText": "In Transit",
+          "ts": "2026-06-28T11:00:00Z",
+          "city": "Dallas",
+          "state": "TX",
+          "promisedDeliveryDate": "2026-07-03"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      },
+      {
+        "kind": "VALID",
+        "eventId": "89246c5855a4fc0b",
+        "shipmentId": "SHP-00025",
+        "carrier": "UPSN",
+        "canonicalStatus": "IN_TRANSIT",
+        "phase": "IN_TRANSIT",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "In Transit",
+        "timestamp": "2026-06-28T19:00:00.000Z",
+        "location": {
+          "city": "Columbus",
+          "state": "OH"
+        },
+        "commitment": {
+          "source": "PROMISED",
+          "raw": "2026-07-03",
+          "resolvedAt": "2026-07-04T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 99,
+        "rawEvent": {
+          "shipmentId": "SHP-00025",
+          "scac": "UPSN",
+          "statusCode": "IT",
+          "statusText": "In Transit",
+          "ts": "2026-06-28T19:00:00Z",
+          "city": "Columbus",
+          "state": "OH",
+          "promisedDeliveryDate": "2026-07-03"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      }
+    ],
+    "validEvents": [
+      {
+        "kind": "VALID",
+        "eventId": "b44c8880e85e06e7",
+        "shipmentId": "SHP-00025",
+        "carrier": "UPSN",
+        "canonicalStatus": "IN_TRANSIT",
+        "phase": "IN_TRANSIT",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "In Transit",
+        "timestamp": "2026-06-28T11:00:00.000Z",
+        "location": {
+          "city": "Dallas",
+          "state": "TX"
+        },
+        "commitment": {
+          "source": "PROMISED",
+          "raw": "2026-07-03",
+          "resolvedAt": "2026-07-04T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 50,
+        "rawEvent": {
+          "shipmentId": "SHP-00025",
+          "scac": "UPSN",
+          "statusCode": "IT",
+          "statusText": "In Transit",
+          "ts": "2026-06-28T11:00:00Z",
+          "city": "Dallas",
+          "state": "TX",
+          "promisedDeliveryDate": "2026-07-03"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      },
+      {
+        "kind": "VALID",
+        "eventId": "89246c5855a4fc0b",
+        "shipmentId": "SHP-00025",
+        "carrier": "UPSN",
+        "canonicalStatus": "IN_TRANSIT",
+        "phase": "IN_TRANSIT",
+        "operationalCondition": "NORMAL",
+        "rawStatus": "In Transit",
+        "timestamp": "2026-06-28T19:00:00.000Z",
+        "location": {
+          "city": "Columbus",
+          "state": "OH"
+        },
+        "commitment": {
+          "source": "PROMISED",
+          "raw": "2026-07-03",
+          "resolvedAt": "2026-07-04T05:59:59.000Z",
+          "dateOnly": true,
+          "timezoneAssumption": "US/Central (fallback)"
+        },
+        "sourceLine": 99,
+        "rawEvent": {
+          "shipmentId": "SHP-00025",
+          "scac": "UPSN",
+          "statusCode": "IT",
+          "statusText": "In Transit",
+          "ts": "2026-06-28T19:00:00Z",
+          "city": "Columbus",
+          "state": "OH",
+          "promisedDeliveryDate": "2026-07-03"
+        },
+        "warnings": [],
+        "isMeaningfulProgress": true
+      }
+    ],
+    "unparseableEvents": []
+  },
+  "enrichment": {
+    "kind": "TRUSTED",
+    "data": {
+      "shipmentId": "SHP-00025",
+      "scac": "UPSN",
+      "currentStatus": "IN_TRANSIT",
+      "lastEventTime": "2026-06-28T19:00:00Z",
+      "promisedDeliveryDate": "2026-07-03",
+      "estimatedDeliveryDate": "2026-07-03",
+      "origin": {
+        "city": "Reno",
+        "state": "NV"
+      },
+      "destination": {
+        "city": "Columbus",
+        "state": "OH"
+      },
+      "referenceNumbers": {
+        "orderId": "ORD-310294",
+        "poNumber": "PO-31780",
+        "bolNumber": "BOL-2351741"
+      },
+      "pieces": 5,
+      "weightLbs": 1521,
+      "scanHistory": [
+        {
+          "time": "2026-06-28T07:00:00Z",
+          "status": "PICKED_UP",
+          "city": "Atlanta",
+          "state": "GA"
+        },
+        {
+          "time": "2026-06-28T11:00:00Z",
+          "status": "IN_TRANSIT",
+          "city": "Dallas",
+          "state": "TX"
+        },
+        {
+          "time": "2026-06-28T19:00:00Z",
+          "status": "IN_TRANSIT",
+          "city": "Columbus",
+          "state": "OH"
+        }
+      ]
+    },
+    "attempts": [
+      {
+        "status": 200,
+        "latency": 0,
+        "timestamp": "2026-07-22T21:59:20.248Z"
+      }
+    ]
+  },
+  "trust": {
+    "kind": "TRUSTED",
+    "warnings": []
+  },
+  "classification": {
+    "category": "STALLED",
+    "severity": "CRITICAL",
+    "recommendedAction": "START_LOSS_INVESTIGATION",
+    "shouldEscalateToCarrier": true,
+    "rationale": "Shipment has shown no tracking updates for over 579 hours since the last scan in Columbus, OH on 2026-06-28. The delivery commitment date of 2026-07-03 has been missed by nearly three weeks, indicating a high probability of loss.",
+    "evidenceEventIds": [
+      "89246c5855a4fc0b"
+    ],
+    "confidence": 0.95
+  },
+  "finalDisposition": "CARRIER_ESCALATION"
+}

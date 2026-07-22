@@ -1,0 +1,158 @@
+{
+  "shipmentId": "SHP-00019",
+  "timeline": {
+    "shipmentId": "SHP-00019",
+    "carrier": "ESTE",
+    "events": [
+      {
+        "kind": "VALID",
+        "eventId": "062996e492befee5",
+        "shipmentId": "SHP-00019",
+        "carrier": "ESTE",
+        "canonicalStatus": "EXCEPTION",
+        "phase": "IN_TRANSIT",
+        "operationalCondition": "WEATHER_DELAY",
+        "rawStatus": "DELAYED - WEATHER",
+        "rawReason": "DELAYED - WEATHER",
+        "timestamp": "2026-06-28T14:00:00.000Z",
+        "location": {
+          "city": "Phoenix",
+          "state": "AZ"
+        },
+        "sourceLine": 4,
+        "rawEvent": {
+          "pro_number": "SHP-00019",
+          "scac": "ESTE",
+          "status": "DELAYED - WEATHER",
+          "datetime": "06/28/2026 09:00",
+          "terminal": "Phoenix, AZ",
+          "weight": 1238,
+          "pieces": 7
+        },
+        "warnings": [],
+        "isMeaningfulProgress": false
+      }
+    ],
+    "validEvents": [
+      {
+        "kind": "VALID",
+        "eventId": "062996e492befee5",
+        "shipmentId": "SHP-00019",
+        "carrier": "ESTE",
+        "canonicalStatus": "EXCEPTION",
+        "phase": "IN_TRANSIT",
+        "operationalCondition": "WEATHER_DELAY",
+        "rawStatus": "DELAYED - WEATHER",
+        "rawReason": "DELAYED - WEATHER",
+        "timestamp": "2026-06-28T14:00:00.000Z",
+        "location": {
+          "city": "Phoenix",
+          "state": "AZ"
+        },
+        "sourceLine": 4,
+        "rawEvent": {
+          "pro_number": "SHP-00019",
+          "scac": "ESTE",
+          "status": "DELAYED - WEATHER",
+          "datetime": "06/28/2026 09:00",
+          "terminal": "Phoenix, AZ",
+          "weight": 1238,
+          "pieces": 7
+        },
+        "warnings": [],
+        "isMeaningfulProgress": false
+      }
+    ],
+    "unparseableEvents": []
+  },
+  "enrichment": {
+    "kind": "TRUSTED",
+    "data": {
+      "shipmentId": "SHP-00019",
+      "scac": "ESTE",
+      "currentStatus": "DELAYED",
+      "statusReason": "WEATHER",
+      "lastEventTime": "2026-06-28T09:00:00Z",
+      "promisedDeliveryDate": "2026-06-26",
+      "origin": {
+        "city": "Chicago",
+        "state": "IL"
+      },
+      "destination": {
+        "city": "Phoenix",
+        "state": "AZ"
+      },
+      "referenceNumbers": {
+        "orderId": "ORD-101957",
+        "poNumber": "PO-60732",
+        "bolNumber": "BOL-3963074"
+      },
+      "pieces": 7,
+      "weightLbs": 1238,
+      "scanHistory": [
+        {
+          "time": "2026-06-27T03:00:00Z",
+          "status": "PICKED_UP",
+          "city": "Portland",
+          "state": "OR"
+        },
+        {
+          "time": "2026-06-27T07:00:00Z",
+          "status": "IN_TRANSIT",
+          "city": "Charlotte",
+          "state": "NC"
+        },
+        {
+          "time": "2026-06-27T15:00:00Z",
+          "status": "ARRIVED_FACILITY",
+          "city": "Charlotte",
+          "state": "NC"
+        },
+        {
+          "time": "2026-06-27T23:00:00Z",
+          "status": "DEPARTED_FACILITY",
+          "city": "Newark",
+          "state": "NJ"
+        },
+        {
+          "time": "2026-06-28T06:00:00Z",
+          "status": "OUT_FOR_DELIVERY",
+          "city": "Denver",
+          "state": "CO"
+        },
+        {
+          "time": "2026-06-28T09:00:00Z",
+          "status": "DELAYED",
+          "city": "Phoenix",
+          "state": "AZ"
+        }
+      ],
+      "exceptionNotes": "WEATHER reported by carrier"
+    },
+    "attempts": [
+      {
+        "status": 200,
+        "latency": 0,
+        "timestamp": "2026-07-22T21:59:20.248Z"
+      }
+    ]
+  },
+  "trust": {
+    "kind": "TRUSTED",
+    "warnings": [
+      "Enrichment data is stale: 2026-06-28T09:00:00.000Z vs feed 2026-06-28T14:00:00.000Z"
+    ]
+  },
+  "classification": {
+    "category": "DELAY",
+    "severity": "MEDIUM",
+    "recommendedAction": "MONITOR",
+    "shouldEscalateToCarrier": false,
+    "rationale": "The shipment is delayed due to reported weather conditions in Phoenix, AZ. As the delay is attributed to external environmental factors, carrier escalation is not required at this time. The shipment has missed its promised delivery date of 2026-06-26.",
+    "evidenceEventIds": [
+      "062996e492befee5"
+    ],
+    "confidence": 0.95
+  },
+  "finalDisposition": "MONITOR"
+}
