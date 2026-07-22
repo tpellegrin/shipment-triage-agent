@@ -15,6 +15,7 @@ export interface RunSummary {
     escalations: number;
     humanReviews: number;
     monitored: number;
+    candidatesByRule: Record<string, number>;
   };
 }
 

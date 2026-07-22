@@ -60,14 +60,28 @@ export class TriageApplication {
       timeline: ShipmentTimeline;
       decision: CandidateDecision;
     }[] = [];
-    for (const timeline of timelines.values()) {
+    const candidatesByRule: Record<string, number> = {};
+
+    const sortedTimelines = Array.from(timelines.values()).sort((a, b) =>
+      a.shipmentId.localeCompare(b.shipmentId),
+    );
+
+    for (const timeline of sortedTimelines) {
       const decision = this.detector.detect(timeline);
       if (decision.triggerOutcome === "CANDIDATE") {
         candidates.push({ timeline, decision });
+        for (const reason of decision.reasons) {
+          candidatesByRule[reason.ruleCode] =
+            (candidatesByRule[reason.ruleCode] || 0) + 1;
+        }
       }
     }
+
     logger.info(
-      { candidateCount: candidates.length },
+      {
+        candidateCount: candidates.length,
+        candidatesByRule,
+      },
       "Exception candidates identified",
     );
 
@@ -89,6 +103,7 @@ export class TriageApplication {
         validEvents: normalizedEvents.filter((e) => e.kind === "VALID").length,
         invalidLines: invalidLines.length,
         totalShipments: timelines.size,
+        candidatesByRule,
       },
       results,
       runStartTime,

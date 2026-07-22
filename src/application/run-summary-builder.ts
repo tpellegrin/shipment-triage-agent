@@ -8,6 +8,7 @@ export function buildRunSummary(
     validEvents: number;
     invalidLines: number;
     totalShipments: number;
+    candidatesByRule: Record<string, number>;
   },
   results: ShipmentOutcome[],
   startTime: number,
