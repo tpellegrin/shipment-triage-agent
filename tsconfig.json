@@ -1,0 +1,28 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "strict": true,
+    "skipLibCheck": true,
+    "outDir": "dist",
+    "esModuleInterop": true,
+    "forceConsistentCasingInFileNames": true,
+    "declaration": true,
+    "sourceMap": true,
+    "baseUrl": "./src",
+    "paths": {
+      "application/*": ["application/*"],
+      "domain/*": ["domain/*"],
+      "ingestion/*": ["ingestion/*"],
+      "trigger/*": ["trigger/*"],
+      "tracking/*": ["tracking/*"],
+      "ai/*": ["ai/*"],
+      "edi/*": ["edi/*"],
+      "observability/*": ["observability/*"],
+      "shared/*": ["shared/*"]
+    }
+  },
+  "include": ["src/**/*", "scripts/**/*", "eval/**/*", "test/**/*"],
+  "exclude": ["node_modules", "dist"]
+}

@@ -1,0 +1,14 @@
+/node_modules
+/dist
+/out-tsc
+/output
+/coverage
+/tmp
+/data/local
+
+.env
+.env.local
+.DS_Store
+.idea
+npm-debug.log*
+/.output.txt

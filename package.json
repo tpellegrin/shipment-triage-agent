@@ -1,0 +1,47 @@
+{
+  "name": "shipment-triage-agent",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Shipment exception triage agent",
+  "main": "dist/cli.js",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && tsc-alias -p tsconfig.build.json --resolve-full-paths",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "inspect": "tsx scripts/inspect-feed.ts",
+    "probe:tracking": "tsx scripts/probe-tracking-api.ts",
+    "agent": "tsx src/cli.ts",
+    "agent:demo": "tsx src/cli.ts --demo",
+    "validate": "npm run format:check && npm run typecheck && npm run test && npm run build"
+  },
+  "dependencies": {
+    "@google/generative-ai": "^0.24.1",
+    "dotenv": "^16.4.5",
+    "p-limit": "^7.3.1",
+    "pino": "^9.3.1",
+    "pino-pretty": "^11.2.1",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^20.14.10",
+    "@typescript-eslint/eslint-plugin": "^8.65.0",
+    "@typescript-eslint/parser": "^8.65.0",
+    "eslint": "^10.7.0",
+    "prettier": "^3.9.6",
+    "tsc-alias": "^1.9.1",
+    "tsx": "^4.16.2",
+    "typescript": "^5.5.3",
+    "typescript-eslint": "^8.65.0",
+    "vite-tsconfig-paths": "^6.1.1",
+    "vitest": "^2.0.2"
+  },
+  "private": true
+}
