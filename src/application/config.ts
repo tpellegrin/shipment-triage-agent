@@ -99,15 +99,15 @@ export function validateConfig(
       useFakeClassifier: isDemo || overrides.allowFakeClassifier || false,
       gemini: {
         maxConcurrency:
-          overrides["gemini-max-concurrency"] ?? env.GEMINI_MAX_CONCURRENCY
+          (overrides["gemini-max-concurrency"] ?? env.GEMINI_MAX_CONCURRENCY)
             ? parseInt(
                 overrides["gemini-max-concurrency"] ??
                   env.GEMINI_MAX_CONCURRENCY,
               )
             : undefined,
         minRequestIntervalMs:
-          overrides["gemini-min-interval-ms"] ??
-          env.GEMINI_MIN_REQUEST_INTERVAL_MS
+          (overrides["gemini-min-interval-ms"] ??
+          env.GEMINI_MIN_REQUEST_INTERVAL_MS)
             ? parseInt(
                 overrides["gemini-min-interval-ms"] ??
                   env.GEMINI_MIN_REQUEST_INTERVAL_MS,

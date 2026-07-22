@@ -77,10 +77,7 @@ export class SafeClassifier {
       this.availability?.markSuccess();
 
       if (violations.length > 0) {
-        sLog.warn(
-          { violations },
-          "Classification policy violations detected",
-        );
+        sLog.warn({ violations }, "Classification policy violations detected");
         return {
           kind: "FALLBACK",
           classification: this.fallback.getFallback(
@@ -121,9 +118,9 @@ export class SafeClassifier {
   }
 }
 
-function fallbackReasonForGate(
-  state: { kind: "COOLDOWN" | "UNAVAILABLE_FOR_RUN" | "AVAILABLE" },
-): FallbackReason {
+function fallbackReasonForGate(state: {
+  kind: "COOLDOWN" | "UNAVAILABLE_FOR_RUN" | "AVAILABLE";
+}): FallbackReason {
   if (state.kind === "COOLDOWN") return "PROVIDER_RATE_LIMITED";
   if (state.kind === "UNAVAILABLE_FOR_RUN") {
     const reason = (state as any).reason as string | undefined;

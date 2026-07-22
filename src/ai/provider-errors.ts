@@ -162,14 +162,10 @@ export function parseProviderError(err: unknown): ParsedProviderError {
   };
 }
 
-function extractRetryAfterMs(
-  err: any,
-  details: any[],
-): number | undefined {
+function extractRetryAfterMs(err: any, details: any[]): number | undefined {
   // 1. Structured RetryInfo detail.
   for (const detail of details) {
-    const type =
-      detail?.["@type"] ?? detail?.type ?? detail?.["@_type"] ?? "";
+    const type = detail?.["@type"] ?? detail?.type ?? detail?.["@_type"] ?? "";
     if (
       typeof type === "string" &&
       type.includes("RetryInfo") &&
@@ -196,7 +192,9 @@ function extractRetryAfterMs(
 
   // 3. Textual fallback ("retry in 45s", "please retry after 30 seconds").
   const message: string = err?.message ?? "";
-  const textMatch = message.match(/retry[^0-9]*(\d+(?:\.\d+)?)\s*(s|sec|seconds)?/i);
+  const textMatch = message.match(
+    /retry[^0-9]*(\d+(?:\.\d+)?)\s*(s|sec|seconds)?/i,
+  );
   if (textMatch) {
     const n = Number(textMatch[1]);
     if (Number.isFinite(n) && n >= 0) return Math.round(n * 1000);

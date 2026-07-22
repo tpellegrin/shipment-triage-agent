@@ -14,8 +14,7 @@ const RATIONALES: Record<FallbackReason, string> = {
     "Automated classification unavailable: provider rate-limited the run.",
   PROVIDER_QUOTA_EXHAUSTED:
     "Automated classification unavailable: provider quota exhausted for the run.",
-  PROVIDER_TIMEOUT:
-    "Automated classification unavailable: provider timed out.",
+  PROVIDER_TIMEOUT: "Automated classification unavailable: provider timed out.",
   PROVIDER_UNAVAILABLE:
     "Automated classification unavailable: provider disabled for the run.",
   INVALID_STRUCTURED_OUTPUT:

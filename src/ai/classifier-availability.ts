@@ -21,9 +21,7 @@ export type ClassifierAvailability =
   | {
       kind: "UNAVAILABLE_FOR_RUN";
       reason:
-        | "QUOTA_EXHAUSTED"
-        | "AUTHENTICATION_FAILED"
-        | "REPEATED_RATE_LIMIT";
+        "QUOTA_EXHAUSTED" | "AUTHENTICATION_FAILED" | "REPEATED_RATE_LIMIT";
     };
 
 export interface AvailabilityTransition {
@@ -41,10 +39,7 @@ export class ClassifierAvailabilityGate {
   private readonly now: () => number;
   private disabledLogged = false;
 
-  constructor(options?: {
-    rateLimitThreshold?: number;
-    now?: () => number;
-  }) {
+  constructor(options?: { rateLimitThreshold?: number; now?: () => number }) {
     this.rateLimitThreshold = options?.rateLimitThreshold ?? 3;
     this.now = options?.now ?? (() => Date.now());
   }

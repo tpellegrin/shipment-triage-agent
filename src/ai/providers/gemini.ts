@@ -11,10 +11,7 @@ import { ClassifierPort } from "application/ports";
 import { PromptBuilder } from "../prompt-builder";
 import { logger } from "observability/logger";
 import { RateLimiter } from "../rate-limiter";
-import {
-  clampRetryAfterMs,
-  parseProviderError,
-} from "../provider-errors";
+import { clampRetryAfterMs, parseProviderError } from "../provider-errors";
 
 export interface GeminiClassifierOptions {
   apiKey: string;
@@ -171,10 +168,7 @@ export class GeminiClassifier implements ClassifierPort {
     responseJsonSchema: unknown,
   ): Promise<ClassificationResult> {
     const controller = new AbortController();
-    const timeout = setTimeout(
-      () => controller.abort(),
-      this.requestTimeoutMs,
-    );
+    const timeout = setTimeout(() => controller.abort(), this.requestTimeoutMs);
     try {
       const response = await this.client.models.generateContent({
         model: this.modelName,
