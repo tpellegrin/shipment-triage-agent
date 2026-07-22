@@ -111,9 +111,18 @@ function composeApplication(config: AppConfig) {
       runId: config.runId,
       concurrencyLimit: config.concurrencyLimit,
       processor,
+      shipmentId: config.shipmentId,
+      maxCandidates: config.maxCandidates,
     },
     detector,
   );
+}
+
+async function listCandidates(app: TriageApplication) {
+  const candidates = await app.listCandidates();
+  console.log("\n--- Exception Candidates ---");
+  console.table(candidates);
+  console.log(`Total candidates: ${candidates.length}`);
 }
 
 async function main() {
@@ -125,6 +134,10 @@ async function main() {
       "as-of": { type: "string" },
       verbose: { type: "boolean", default: false },
       "allow-fake-classifier": { type: "boolean", default: false },
+      "shipment-id": { type: "string" },
+      "max-candidates": { type: "string" },
+      concurrency: { type: "string" },
+      "list-candidates": { type: "boolean", default: false },
     },
   });
 
@@ -142,6 +155,11 @@ async function main() {
   }
 
   const app = composeApplication(config);
+
+  if (values["list-candidates"]) {
+    await listCandidates(app);
+    return;
+  }
 
   try {
     const summary = await app.run();

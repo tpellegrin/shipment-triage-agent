@@ -7,6 +7,8 @@ export const AppConfigSchema = z.object({
   asOf: z.string().optional(),
   runId: z.string(),
   concurrencyLimit: z.number().int().positive().default(5),
+  shipmentId: z.string().optional(),
+  maxCandidates: z.number().int().positive().optional(),
   tracking: z.object({
     baseUrl: z.string().url(),
     apiKey: z.string(),
@@ -49,9 +51,14 @@ export function validateConfig(
     outputDir: overrides.output || env.OUTPUT_PATH || "./output",
     asOf: overrides["as-of"] || env.AS_OF,
     runId: overrides.runId,
-    concurrencyLimit: overrides.concurrencyLimit
-      ? parseInt(overrides.concurrencyLimit)
+    shipmentId: overrides["shipment-id"],
+    maxCandidates: overrides["max-candidates"]
+      ? parseInt(overrides["max-candidates"])
       : undefined,
+    concurrencyLimit:
+      overrides.concurrency || overrides.concurrencyLimit
+        ? parseInt(overrides.concurrency || overrides.concurrencyLimit)
+        : undefined,
     tracking: {
       // In LIVE mode the tracking provider base URL is supplied by the operator
       // through TRACKING_API_BASE_URL. No hard-coded default endpoint is used.

@@ -18,6 +18,8 @@ export interface TriageConfig {
   runId: string;
   concurrencyLimit: number;
   processor: CandidateProcessor;
+  shipmentId?: string;
+  maxCandidates?: number;
 }
 
 export class TriageApplication {
@@ -56,6 +58,12 @@ export class TriageApplication {
     logger.info({ shipmentCount: timelines.size }, "Shipment timelines built");
 
     // 3. Triage
+    if (this.config.shipmentId && !timelines.has(this.config.shipmentId)) {
+      throw new Error(
+        `Shipment ID ${this.config.shipmentId} not found in input data`,
+      );
+    }
+
     const candidates: {
       timeline: ShipmentTimeline;
       decision: CandidateDecision;
@@ -67,6 +75,13 @@ export class TriageApplication {
     );
 
     for (const timeline of sortedTimelines) {
+      if (
+        this.config.shipmentId &&
+        timeline.shipmentId !== this.config.shipmentId
+      ) {
+        continue;
+      }
+
       const decision = this.detector.detect(timeline);
       if (decision.triggerOutcome === "CANDIDATE") {
         candidates.push({ timeline, decision });
@@ -74,7 +89,19 @@ export class TriageApplication {
           candidatesByRule[reason.ruleCode] =
             (candidatesByRule[reason.ruleCode] || 0) + 1;
         }
+      } else if (this.config.shipmentId) {
+        logger.info(
+          { shipmentId: timeline.shipmentId },
+          "Requested shipment is not a trigger candidate",
+        );
       }
+    }
+
+    if (
+      this.config.maxCandidates !== undefined &&
+      candidates.length > this.config.maxCandidates
+    ) {
+      candidates.splice(this.config.maxCandidates);
     }
 
     logger.info(
@@ -113,5 +140,39 @@ export class TriageApplication {
 
     logger.info({ duration: summary.totalDuration }, "Run completed");
     return summary;
+  }
+
+  async listCandidates() {
+    // Re-run the ingestion and detection steps
+    const reader = new JsonlReader();
+    const normalizedEvents: NormalizedEvent[] = [];
+    for await (const line of reader.read(this.config.inputPath)) {
+      if (line.status === "VALID") {
+        normalizedEvents.push(
+          this.normalizer.normalize(line.raw, line.lineNumber),
+        );
+      }
+    }
+    const timelines = this.aggregator.aggregate(normalizedEvents);
+    const sortedTimelines = Array.from(timelines.values()).sort((a, b) =>
+      a.shipmentId.localeCompare(b.shipmentId),
+    );
+
+    const candidatesList = [];
+    for (const timeline of sortedTimelines) {
+      const decision = this.detector.detect(timeline);
+      if (decision.triggerOutcome === "CANDIDATE") {
+        const validEvents = timeline.events.filter((e) => e.kind === "VALID");
+        const lastEvent = validEvents[validEvents.length - 1];
+
+        candidatesList.push({
+          shipmentId: timeline.shipmentId,
+          matchedRules: decision.reasons.map((r) => r.ruleCode),
+          latestEventTime: lastEvent?.timestamp,
+          currentStatus: lastEvent?.canonicalStatus,
+        });
+      }
+    }
+    return candidatesList;
   }
 }

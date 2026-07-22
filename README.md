@@ -57,8 +57,25 @@ EDI control number provider. No network access is required.
 - **Live** (`npm run agent -- --input ./data/input/events.jsonl --output ./output`):
   requires a real tracking provider and (unless `--allow-fake-classifier`
   is passed) a real LLM API key.
-- **Inspection** (`npm run inspect`): summarizes a feed without triggering
-  the pipeline.
+- **Smoke test** (`npm run agent -- --shipment-id SHP-00042`):
+  processes only the specified shipment.
+- **Inspection** (`npm run agent -- --list-candidates`):
+  summarizes trigger candidates without calling Gemini.
+- **Inspection (deprecated)** (`npm run inspect`): old feed inspection script.
+
+## CLI Options
+
+| Option              | Description                          |
+| ------------------- | ------------------------------------ |
+| `--input`           | Path to JSONL events file.           |
+| `--output`          | Output directory.                    |
+| `--demo`            | Use demo adapters (offline).         |
+| `--shipment-id`     | Process only this shipment ID.       |
+| `--max-candidates`  | Process at most N candidates.        |
+| `--concurrency`     | Max concurrent candidate processing. |
+| `--list-candidates` | Dry-run: list candidates and exit.   |
+| `--verbose`         | Enable debug logging.                |
+| `--as-of`           | Override system time (ISO 8601).     |
 
 ## Configuration
 
