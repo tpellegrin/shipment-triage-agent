@@ -110,7 +110,18 @@ export class CandidateProcessor {
         ediMetadata,
       };
     } catch (err: any) {
-      sLog.error({ err }, "Failed to process shipment");
+      // Concise, structured error at this layer: SafeClassifier now
+      // absorbs provider failures into typed fallbacks, so anything
+      // reaching here is an unexpected defect and merits a stack.
+      sLog.error(
+        {
+          event: "shipment_processing_failed",
+          message: err?.message,
+          code: err?.code,
+          stack: err?.stack,
+        },
+        "Failed to process shipment",
+      );
       return {
         shipmentId,
         timeline,

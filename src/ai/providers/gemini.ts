@@ -88,9 +88,16 @@ export class GeminiClassifier implements ClassifierPort {
         lastError = err;
         const parsed = parseProviderError(err);
 
+        // Log a specific event for expected 429s so operators can
+        // filter throttling from real defects.
+        const event =
+          parsed.kind === "RATE_LIMITED" || parsed.kind === "QUOTA_EXHAUSTED"
+            ? "classification_rate_limited"
+            : "classification_attempt_failed";
+
         log.warn(
           {
-            event: "classification_attempt_failed",
+            event,
             attempt,
             status: parsed.status,
             providerStatus: parsed.providerStatus,
@@ -98,7 +105,9 @@ export class GeminiClassifier implements ClassifierPort {
             retryAfterMs: parsed.retryAfterMs,
             quotaMetric: parsed.quotaMetric,
           },
-          "Gemini classification attempt failed",
+          parsed.kind === "RATE_LIMITED"
+            ? "Gemini rate-limited"
+            : "Gemini classification attempt failed",
         );
 
         // Timeouts get one retry.
