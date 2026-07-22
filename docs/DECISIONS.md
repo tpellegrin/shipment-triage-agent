@@ -87,3 +87,26 @@ rationale so a maintainer can revisit the trade-off later.
 ## 14. Skip Classification for Untrusted Enrichment
 
 - **Decision**: If enrichment is `UNTRUSTED`, the pipeline skips the LLM call entirely and immediately produces `HUMAN_REVIEW`. This avoids wasting tokens on data that cannot be trusted for escalation and ensures safety.
+
+## Live rate control
+
+- **Shared limiter over per-shipment retries.** Per-candidate retries
+  cannot avoid a project-wide 429: while one shipment sleeps, other
+  shipments continue calling the same quota. A single shared limiter
+  with a `blockedUntil` cooldown updated on every 429 is the smallest
+  correct fix.
+- **Global provider cooldown.** Gemini quotas are project- and
+  model-scoped. When Retry-After is signalled, the cooldown applies to
+  every queued call, not only the failing one.
+- **Run-scoped quota gate, not a circuit-breaker framework.** The gate
+  is a small state machine with three states (AVAILABLE / COOLDOWN /
+  UNAVAILABLE_FOR_RUN). Nothing about the shipment pipeline benefits
+  from a generic breaker with half-open probes, sliding windows, or
+  cross-process state; a run-scoped gate covers every observed failure
+  mode.
+- **Free-tier constraint is data, not policy.** The pipeline does not
+  assume 15 RPM. Defaults target that profile because the observed
+  failure was against it, but `GEMINI_*` env vars must be tuned per
+  project and model. A full 89-candidate run is not expected to
+  complete under a 15 RPM free-tier quota without either horizontal
+  time-spreading or a larger paid quota.

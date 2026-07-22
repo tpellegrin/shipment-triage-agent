@@ -82,18 +82,22 @@ EDI control number provider. No network access is required.
 Configuration is environment-driven. Copy `.env.example` to `.env` for
 local use — `.env` is gitignored.
 
-| Variable                       | Required | Description                                                      |
-| ------------------------------ | -------- | ---------------------------------------------------------------- |
-| `TRACKING_API_BASE_URL`        | LIVE     | Base URL of the tracking provider.                               |
-| `TRACKING_API_KEY`             | LIVE     | Credential for the tracking provider.                            |
-| `GEMINI_API_KEY`               | LIVE\*   | LLM provider key. \*Not required with `--allow-fake-classifier`. |
-| `GEMINI_MODEL`                 | LIVE\*   | Gemini model name (e.g. `gemini-1.5-flash`).                     |
-| `TRACKING_TIMEOUT_MS`          | optional | Per-attempt timeout (default 10000).                             |
-| `TRACKING_MAX_ATTEMPTS`        | optional | Bounded retry attempts (default 3).                              |
-| `TRACKING_RETRY_DELAY_MS`      | optional | Initial backoff (default 1000).                                  |
-| `TRACKING_OVERALL_DEADLINE_MS` | optional | Overall enrichment deadline (default 30000).                     |
-| `INPUT_PATH`, `OUTPUT_PATH`    | optional | Override CLI defaults.                                           |
-| `AS_OF`                        | optional | Freeze the clock for deterministic runs.                         |
+| Variable                         | Required | Description                                                      |
+| -------------------------------- | -------- | ---------------------------------------------------------------- |
+| `TRACKING_API_BASE_URL`          | LIVE     | Base URL of the tracking provider.                               |
+| `TRACKING_API_KEY`               | LIVE     | Credential for the tracking provider.                            |
+| `GEMINI_API_KEY`                 | LIVE\*   | LLM provider key. \*Not required with `--allow-fake-classifier`. |
+| `GEMINI_MODEL`                   | LIVE\*   | Gemini model name (e.g. `gemini-1.5-flash`).                     |
+| `TRACKING_TIMEOUT_MS`            | optional | Per-attempt timeout (default 10000).                             |
+| `TRACKING_MAX_ATTEMPTS`          | optional | Bounded retry attempts (default 3).                              |
+| `TRACKING_RETRY_DELAY_MS`        | optional | Initial backoff (default 1000).                                  |
+| `TRACKING_OVERALL_DEADLINE_MS`   | optional | Overall enrichment deadline (default 30000).                     |
+| `INPUT_PATH`, `OUTPUT_PATH`      | optional | Override CLI defaults.                                           |
+| `AS_OF`                          | optional | Freeze the clock for deterministic runs.                         |
+| `GEMINI_MAX_CONCURRENCY`         | optional | Max concurrent Gemini calls (default 1).                         |
+| `GEMINI_MIN_REQUEST_INTERVAL_MS` | optional | Min ms between Gemini request starts (default 4200).             |
+| `GEMINI_MAX_RETRY_AFTER_MS`      | optional | Ceiling on provider-requested retry delay (default 60000).       |
+| `GEMINI_RESPECT_RETRY_AFTER`     | optional | Honor `Retry-After` / `RetryInfo` (default true).                |
 
 The tracking provider is described generically. This repository ships no
 credentials and no provider-specific endpoint.
@@ -109,6 +113,38 @@ Every run writes to `output/<runId>/`:
   is `AUTO_ESCALATE` and evidence is sufficient.
 - `escalations/<id>.metadata.json` — envelope metadata; explicitly notes
   the message is not partner-certified.
+
+## Live rate controls
+
+Gemini calls are governed by a **shared** request-rate limiter for the
+whole run. Candidate concurrency (`--concurrency`) and Gemini
+concurrency (`GEMINI_MAX_CONCURRENCY`) are independent knobs — the
+pipeline may enrich and prepare several candidates in parallel while
+still routing every Gemini call through a single serialized queue.
+
+- Retries respect provider-supplied delays (`RetryInfo`, `Retry-After`)
+  and update the shared cooldown so no queued request starts early.
+- Repeated 429s, authentication failures, or a hard project/daily quota
+  open a **run-scoped classifier gate**. Remaining candidates receive a
+  deterministic fallback classification (reason
+  `PROVIDER_QUOTA_EXHAUSTED` / `PROVIDER_RATE_LIMITED`) instead of
+  hammering the provider.
+- Real quotas vary by project and model. The default 4.2s minimum
+  interval targets a 15 RPM free-tier profile; tune it for your account.
+- Recommended smoke sequence before running the full feed:
+
+  ```bash
+  npm run agent -- --input ./data/input/events.jsonl \
+    --output ./output-smoke --shipment-id SHP-00013 --concurrency 1
+  npm run agent -- --input ./data/input/events.jsonl \
+    --output ./output-small --max-candidates 3 --concurrency 1
+  ```
+
+- The final summary distinguishes `candidatesDetected`,
+  `candidatesStarted`, `candidatesCompleted`, and `candidatesRemaining`.
+  Interrupted runs (SIGINT, exit 130) mark output as partial; rule
+  counts in `candidatesByRule` are non-additive (a shipment may match
+  several rules).
 
 ## Trust and AI boundaries
 

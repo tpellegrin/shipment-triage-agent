@@ -132,3 +132,33 @@ graph TD
     K --> L[Final Disposition]
     L -- Escalate --> M[EDI 214 Generation]
 ```
+
+## Shared classifier limiter and availability gate
+
+Every live Gemini call is scheduled through a single `RateLimiter`
+instance created at the composition root (`src/cli.ts`). The limiter
+owns two independent controls (max concurrency, min inter-request
+interval) and a shared `blockedUntil` cooldown so that any 429 the
+provider signals pauses every queued and future call — not only the
+failing candidate. Candidate concurrency is a separate knob and is
+free to run higher for tracking enrichment and deterministic work.
+
+A run-scoped `ClassifierAvailabilityGate` sits in front of the
+limiter. On repeated rate limits, an authentication failure, or a
+hard project/daily quota, the gate flips to `UNAVAILABLE_FOR_RUN` and
+`SafeClassifier` short-circuits to a deterministic fallback with a
+typed reason (`PROVIDER_QUOTA_EXHAUSTED`, `PROVIDER_RATE_LIMITED`,
+etc.), preserving evidence invariants. Temporary throttling uses
+`COOLDOWN` state that auto-clears once the provider's retry delay has
+elapsed. The gate never re-enables after a run-scoped shutdown.
+
+## Interruption flow
+
+`cli.ts` registers a single, idempotent SIGINT handler that flips a
+shared `AbortController`. The signal reaches the ingestion loop, the
+candidate concurrency limit, and the Gemini limiter's queued
+operations. No new candidates start after abort; in-flight candidates
+finish or reject cleanly; the run repository writes partial output
+exactly once, and a single `run_finished` event with
+`status: INTERRUPTED` is emitted. Exit code is 130. A second SIGINT
+forces immediate termination.

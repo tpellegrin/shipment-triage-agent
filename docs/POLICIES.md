@@ -87,3 +87,27 @@ Follows X12 4010 standard.
 - Not certified against a specific carrier's implementation guide.
 - Uses placeholder sender/receiver IDs (AGENT/CARRIER).
 - Control numbers are deterministic in demo mode and timestamp-based in live mode.
+
+## Live classifier rate limits
+
+- **Shared limiter.** Every Gemini call is scheduled through one
+  process-wide limiter with configurable `GEMINI_MAX_CONCURRENCY` and
+  `GEMINI_MIN_REQUEST_INTERVAL_MS`. Defaults target a 15 RPM free-tier
+  profile but must be tuned per project and model.
+- **Retry delay.** On HTTP 429 the parsed retry hint
+  (`RetryInfo.retryDelay`, `Retry-After`, or a textual fallback) is
+  applied to the shared cooldown, clamped to `GEMINI_MAX_RETRY_AFTER_MS`
+  and to the classifier deadline. Retries never occur before the
+  provider-requested wait elapses.
+- **Run-scoped disablement.** After repeated rate limits, an
+  authentication failure, or a hard project/daily quota, the classifier
+  is disabled for the remainder of the run. Pending candidates receive
+  a deterministic fallback classification with
+  `PROVIDER_QUOTA_EXHAUSTED` / `PROVIDER_RATE_LIMITED` and the run
+  emits a single `classifier_disabled_for_run` event.
+- **No provider flooding.** Once disabled, no further Gemini requests
+  are issued for that run, even for retries or new candidates.
+- **Fallback invariants preserved.** Fallback classifications keep valid
+  evidence event IDs, `confidence = 0`, `recommendedAction =
+MANUAL_REVIEW`, no carrier escalation, and final disposition
+  `HUMAN_REVIEW`.
