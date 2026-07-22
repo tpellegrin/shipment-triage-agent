@@ -136,3 +136,88 @@ rationale so a maintainer can revisit the trade-off later.
   project and model. A full 89-candidate run is not expected to
   complete under a 15 RPM free-tier quota without either horizontal
   time-spreading or a larger paid quota.
+
+## Rule runtime wiring, verified
+
+- **Single composition path.** Live and demo modes build the
+  application through `buildApplication` in
+  `src/application/composition.ts`, so there is exactly one
+  `ExceptionDetector`, one `StalledRule`, and one
+  `MeaningfulProgressPolicy` at runtime. Duplicate rule files, path-
+  alias divergence, and stale `dist/` output were ruled out by
+  inspection.
+- **Composition regression test.** `test/application/composition.test.ts`
+  builds the app through the production entry point and asserts that
+  every stalled fixture has prior meaningful progress. This closes the
+  hole where a unit test on `new StalledRule(...)` in isolation could
+  pass while the composition path used a different implementation.
+- **Startup metadata.** Each run stamps `rulePolicyVersion: "v1"` and
+  the active stalled-policy thresholds into `run-summary.json` so an
+  operator can prove which rule executed without reading source.
+- **Manifest as proof.** `output/rule-analysis/stalled-manifest.json`
+  is generated on every run. In the current demo dataset it contains
+  30 stalled entries, all with prior meaningful progress, zero
+  exception-only histories, zero terminal shipments. The manifest
+  count equals the value printed in the run summary.
+
+## Separate provider and overall deadlines
+
+- **Two deadlines, two failure modes.** `GEMINI_REQUEST_TIMEOUT_MS`
+  bounds the HTTP request only; `GEMINI_OVERALL_CLASSIFICATION_DEADLINE_MS`
+  bounds queue + cooldown + request + parse + validate. Collapsing
+  them into a single timeout was the source of misleading
+  `kind: "TIMEOUT"` logs that could not tell "we never left the local
+  queue" apart from "the model itself was slow".
+- **Typed timeout categories.** Log consumers now read
+  `CLASSIFIER_QUEUE_TIMEOUT`,
+  `CLASSIFIER_COOLDOWN_DEADLINE_EXCEEDED`, `PROVIDER_REQUEST_TIMEOUT`,
+  `OVERALL_CLASSIFICATION_DEADLINE_EXCEEDED`, or `RUN_ABORTED`
+  directly, without inspecting stack traces.
+
+## Real-model testing uses controlled scenarios
+
+- **Sequential, quota-safe.** The full 89-candidate feed is a poor
+  regression harness because it hides which phase failed. A
+  fixture-backed scenario matrix (baseline / representative /
+  prompt-injection / contradictory / sparse) exercises the identical
+  production adapter, prompt builder, schema and validator, one
+  scenario at a time.
+- **Same code path as production.** The runner uses the production
+  `GeminiClassifier`, `PromptBuilder`, `ClassificationSchema` and
+  `PolicyValidator` — never a fake or a bespoke prompt.
+- **Deterministic tests remain.** For every real-model scenario there
+  is a deterministic test that exercises the runner and the validator
+  with a stubbed classifier. Quota outages therefore never leave the
+  scenario contract unverified.
+
+## Timeout defaults, evidence
+
+- **Measured baseline.** `diagnose:gemini --scenario baseline` against
+  `gemini-3.1-flash-lite` produced `providerLatencyMs = 1276`,
+  `queueWaitMs = 0`, `cooldownWaitMs = 1`.
+- **Measured representative.** `--scenario real-evidence
+--shipment-id SHP-00003` produced `providerLatencyMs = 1439`,
+  `queueWaitMs = 0`, `cooldownWaitMs = 0`.
+- **Chosen defaults.** `GEMINI_REQUEST_TIMEOUT_MS = 45000` and
+  `GEMINI_OVERALL_CLASSIFICATION_DEADLINE_MS = 120000` provide
+  ~30× headroom over the measured provider latency, absorb the
+  free-tier minimum request interval, and leave margin for a bounded
+  retry. `GEMINI_MAX_ATTEMPTS = 2` keeps quota impact bounded when a
+  timed-out request may still be executing server-side.
+
+## Thinking configuration
+
+- **Left at SDK default for this narrow classification task.** The
+  measured provider latency (~1.3-1.4 s) is comfortably within the
+  request budget, and the classification output is short structured
+  JSON. Turning thinking down or off may reduce token usage but was
+  not necessary to fit the deadline. Any future latency regression
+  should re-evaluate `thinkingConfig` before increasing the timeout.
+
+## Why live tests remain sequential
+
+- **Diagnostics are not a benchmark.** Real-model diagnostics exist to
+  categorize failure phases and validate the schema-plus-policy
+  contract, not to compare providers. Concurrent calls would
+  contaminate timing evidence and could trip the free-tier quota that
+  the diagnostics themselves are trying to observe.

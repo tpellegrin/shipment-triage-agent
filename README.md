@@ -192,6 +192,48 @@ test/               # Unit + e2e tests and fixtures
 scripts/            # Utility scripts (feed inspection, provider probe)
 ```
 
+## Diagnostics
+
+Each run stamps the active rule policy into `run-summary.json` under
+`meta.rulePolicy` so operators can prove which rule version and
+thresholds actually executed:
+
+```json
+{
+  "rulePolicyVersion": "v1",
+  "stalledPolicy": {
+    "requiresMeaningfulProgress": true,
+    "inTransitThresholdHours": 72,
+    "outForDeliveryThresholdHours": 24,
+    "exceptionOnlyCountsAsStalled": false
+  }
+}
+```
+
+Every run also writes an auditable manifest of every stalled decision
+to `output/rule-analysis/stalled-manifest.json`. Each entry records the
+event that established meaningful progress, the elapsed hours, the
+threshold applied, and any suppression reason.
+
+### One-shipment Gemini diagnostics
+
+The `diagnose:gemini` command exercises the same provider adapter,
+prompt builder, schema, and policy validator as production against a
+single scenario. Diagnostic artifacts are written under
+`output/diagnostics/gemini/<timestamp>.json` and are not committed.
+
+```bash
+npm run diagnose:gemini -- --scenario baseline
+npm run diagnose:gemini -- --scenario real-evidence --shipment-id SHP-00003
+npm run diagnose:gemini -- --scenario prompt-injection
+npm run diagnose:gemini -- --scenario contradictory-evidence
+npm run diagnose:gemini -- --scenario sparse-evidence
+```
+
+Scenarios execute sequentially; the shared rate limiter and provider
+cooldown apply. Every timing artifact separates queue wait, cooldown,
+and provider latency so `TIMEOUT` events can be attributed to a phase.
+
 ## Requirements
 
 - Node.js >= 20

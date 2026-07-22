@@ -211,3 +211,52 @@ Follows X12 4010 standard.
   evidence event IDs, `confidence = 0`, `recommendedAction =
 MANUAL_REVIEW`, no carrier escalation, and final disposition
   `HUMAN_REVIEW`.
+
+## Stalled rule (rulePolicyVersion `v1`)
+
+- **Meaningful progress required.** A shipment is stalled only when the
+  timeline contains at least one prior _meaningful progress_ event
+  (pickup, in-transit scan with a real physical movement, out-for-
+  delivery, delivery attempt) followed by silence beyond the phase
+  threshold. The stall clock is anchored to the latest meaningful
+  event, not the latest arbitrary event.
+- **Exception-only histories are not stalled.** If the only physical
+  activity for a shipment is a carrier exception (weather, address
+  issue, custody hold), the shipment is not marked stalled. The event
+  that established the stall is always exposed in
+  `stalled-manifest.json`.
+- **Duplicate and administrative events do not reset the clock.**
+  Duplicate scans and administrative-only events (label reprint,
+  status message) do not qualify as meaningful progress.
+- **Invalid timestamps do not establish or reset progress.** Events
+  with unparseable or clearly implausible timestamps are excluded from
+  the meaningful-progress ledger.
+- **Terminal states short-circuit the rule.** Delivered, returned or
+  cancelled shipments are never marked stalled.
+- **Phase-specific thresholds.**
+  - `IN_TRANSIT`: `stalledInTransitThresholdHours` (default 72h)
+  - `OUT_FOR_DELIVERY`: `stalledOutForDeliveryThresholdHours` (default 24h)
+
+## Classifier deadlines
+
+- **Separate provider and overall deadlines.** The provider-request
+  timeout (`GEMINI_REQUEST_TIMEOUT_MS`) applies only to the actual HTTP
+  request. The overall classification deadline
+  (`GEMINI_OVERALL_CLASSIFICATION_DEADLINE_MS`) covers queue wait,
+  cooldown wait, provider request, parsing, and validation combined.
+- **Queue wait does not consume the request budget.** A candidate that
+  waits N seconds for a limiter permit still arrives at the provider
+  with the full request-timeout budget available.
+- **Cooldown wait does count against the overall deadline.** A long
+  Retry-After can therefore produce a typed
+  `CLASSIFIER_COOLDOWN_DEADLINE_EXCEEDED` result before any request is
+  issued.
+- **Typed timeout categories.** Ambiguous `TIMEOUT` logs are replaced
+  by `CLASSIFIER_QUEUE_TIMEOUT`,
+  `CLASSIFIER_COOLDOWN_DEADLINE_EXCEEDED`, `PROVIDER_REQUEST_TIMEOUT`,
+  `OVERALL_CLASSIFICATION_DEADLINE_EXCEEDED`, and `RUN_ABORTED`.
+- **Client-side abort is not server-side cancellation.** The Gemini
+  SDK's `AbortSignal` cancels the local promise. A timed-out request
+  may still complete server-side and incur quota/billing; retries
+  therefore remain bounded and never fire before the previous attempt
+  is known to have ended locally.

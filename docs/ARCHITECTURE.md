@@ -162,3 +162,43 @@ finish or reject cleanly; the run repository writes partial output
 exactly once, and a single `run_finished` event with
 `status: INTERRUPTED` is emitted. Exit code is 130. A second SIGINT
 forces immediate termination.
+
+## Rule runtime wiring
+
+`cli.ts` builds the application through `buildApplication` in
+`src/application/composition.ts`, which instantiates the single
+`ExceptionDetector` used in both live and demo modes. The detector is
+constructed with the `StalledRule` from `src/trigger/rules/stalled.ts`
+and the `MeaningfulProgressPolicy` from
+`src/trigger/progress-policy.ts`. There is one implementation of each;
+no duplicate rule files exist. The `rulePolicyVersion` and configured
+thresholds are logged at startup and persisted in `run-summary.json`
+under `meta.rulePolicy`. A composition regression test
+(`test/application/composition.test.ts`) builds the application
+through the same `buildApplication` entry point and asserts that every
+stalled fixture has prior meaningful progress. Ad-hoc
+`new StalledRule(...)` construction is confined to unit tests.
+
+## Classifier phase timings
+
+Each classifier attempt emits a `ClassificationTiming` record (see
+`src/ai/classification-timing.ts`) with distinct timestamps for
+enqueue, permit acquisition, provider request start, provider response
+receipt, parsing, and validation. Derived durations (`queueWaitMs`,
+`cooldownWaitMs`, `providerLatencyMs`, `parseLatencyMs`,
+`validationLatencyMs`, `totalLatencyMs`) plus the configured
+`requestTimeoutMs` and `overallDeadlineMs` are attached to every
+`classification_attempt_completed` and `classification_attempt_failed`
+event. `ClassificationTimeoutError` carries a
+`ClassifierTimeoutCategory`, so log handlers categorize timeouts
+without stack inspection.
+
+## Diagnostic harness
+
+`scripts/diagnose-gemini.ts` and `src/diagnostics/gemini-{runner,
+scenarios}.ts` build a controlled one-shipment path through the
+production `GeminiClassifier`, `PromptBuilder`,
+`ClassificationSchema`, and `PolicyValidator`. Scenarios execute
+sequentially and share the same rate limiter and cooldown as
+production. Artifacts are written to `output/diagnostics/gemini/`
+(git-ignored) and never contain the API key.

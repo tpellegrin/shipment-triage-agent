@@ -1,16 +1,16 @@
 import { describe, it, expect } from "vitest";
-import { runScenarios } from "../../src/diagnostics/gemini-runner";
-import { buildScenarios } from "../../src/diagnostics/gemini-scenarios";
+import { runScenarios } from "diagnostics/gemini-runner";
+import { buildScenarios } from "diagnostics/gemini-scenarios";
 import {
   ClassificationTimeoutError,
   ClassificationTiming,
-} from "../../src/ai/classification-timing";
-import { PolicyValidator } from "../../src/ai/policy-validator";
+} from "ai/classification-timing";
+import { PolicyValidator } from "ai/policy-validator";
 import {
   ClassificationInput,
   ClassificationResult,
-} from "../../src/domain/classification";
-import { ClassifierPort } from "../../src/application/ports";
+} from "domain/classification";
+import { ClassifierPort } from "application/ports";
 
 /**
  * Deterministic coverage for the diagnostic runner. Never touches the
