@@ -180,10 +180,25 @@ async function main() {
   }
 
   const controller = new AbortController();
-  process.on("SIGINT", () => {
-    logger.info("SIGINT received, shutting down gracefully...");
-    controller.abort();
-  });
+  let sigintCount = 0;
+  const onSigint = () => {
+    sigintCount += 1;
+    if (sigintCount === 1) {
+      logger.info(
+        { event: "shutdown_requested", runId: config.runId },
+        "SIGINT received, shutting down gracefully...",
+      );
+      controller.abort();
+      return;
+    }
+    // Second SIGINT: force immediate termination.
+    logger.warn(
+      { event: "shutdown_forced", runId: config.runId },
+      "Second SIGINT received, forcing immediate exit",
+    );
+    process.exit(130);
+  };
+  process.on("SIGINT", onSigint);
 
   try {
     const summary = await app.run(controller.signal);

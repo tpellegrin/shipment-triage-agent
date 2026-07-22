@@ -46,7 +46,7 @@ export class TriageApplication {
 
     for await (const line of reader.read(this.config.inputPath)) {
       if (signal?.aborted) {
-        return buildRunSummary(
+        const summary = buildRunSummary(
           this.config.runId,
           {
             linesRead: normalizedEvents.length + invalidLines.length,
@@ -54,12 +54,24 @@ export class TriageApplication {
               .length,
             invalidLines: invalidLines.length,
             totalShipments: 0,
+            candidatesDetected: 0,
+            candidatesStarted: 0,
             candidatesByRule: {},
           },
           [],
           runStartTime,
           "INTERRUPTED",
         );
+        logger.info(
+          {
+            event: "run_finished",
+            runId: this.config.runId,
+            status: summary.status,
+            duration: summary.totalDuration,
+          },
+          "Run finished",
+        );
+        return summary;
       }
       if (line.status === "VALID") {
         normalizedEvents.push(
@@ -132,6 +144,7 @@ export class TriageApplication {
     // 4. Processing Candidates (Enrichment + Classification + EDI)
     const concurrency = new ConcurrencyLimit(this.config.concurrencyLimit);
     let isInterrupted = false;
+    let candidatesStarted = 0;
 
     const resultsSettled = await Promise.allSettled(
       candidates.map(({ timeline, decision }) =>
@@ -140,6 +153,7 @@ export class TriageApplication {
             isInterrupted = true;
             throw new Error("Aborted");
           }
+          candidatesStarted += 1;
           return this.config.processor.process(timeline, decision);
         }),
       ),
@@ -160,6 +174,8 @@ export class TriageApplication {
         validEvents: normalizedEvents.filter((e) => e.kind === "VALID").length,
         invalidLines: invalidLines.length,
         totalShipments: timelines.size,
+        candidatesDetected: candidates.length,
+        candidatesStarted,
         candidatesByRule,
       },
       results,
@@ -169,7 +185,19 @@ export class TriageApplication {
 
     await this.repository.save(summary, results);
 
-    logger.info({ duration: summary.totalDuration }, "Run completed");
+    logger.info(
+      {
+        event: "run_finished",
+        runId: this.config.runId,
+        status: summary.status,
+        duration: summary.totalDuration,
+        candidatesDetected: summary.counts.candidatesDetected,
+        candidatesStarted: summary.counts.candidatesStarted,
+        candidatesCompleted: summary.counts.candidatesCompleted,
+        candidatesRemaining: summary.counts.candidatesRemaining,
+      },
+      "Run finished",
+    );
     return summary;
   }
 

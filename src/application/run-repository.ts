@@ -12,11 +12,26 @@ export interface RunSummary {
     validEvents: number;
     invalidLines: number;
     totalShipments: number;
+    /** Total candidates detected by the deterministic triggers. */
+    candidatesDetected: number;
+    /** Candidates that actually started processing. */
+    candidatesStarted: number;
+    /** Candidates that completed (fulfilled outcome). */
+    candidatesCompleted: number;
+    /** Candidates left unprocessed (detected − started). */
+    candidatesRemaining: number;
+    /** Alias for candidatesCompleted, kept for backward compatibility. */
     candidates: number;
     escalations: number;
     humanReviews: number;
     monitored: number;
+    /**
+     * Rule counts overlap: a single candidate may match multiple rules.
+     * These values are for reporting only and are not additive with
+     * candidatesDetected.
+     */
     candidatesByRule: Record<string, number>;
+    candidatesByRuleAreOverlapping: true;
   };
 }
 
