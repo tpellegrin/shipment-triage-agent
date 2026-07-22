@@ -31,6 +31,15 @@ export interface RateLimiterOptions {
 export interface ScheduleOptions {
   /** Aborts the queued/waiting request. */
   signal?: AbortSignal;
+  /**
+   * Phase-transition callback. Invoked at the moments the limiter
+   * hands the caller a concurrency permit (`permit_acquired`) and
+   * finishes any interval/cooldown wait so the actual operation is
+   * about to start (`slot_ready`). Callers use it to separate
+   * queue-wait time from provider latency in their telemetry without
+   * peeking at the limiter's internals.
+   */
+  onPhase?: (phase: "permit_acquired" | "slot_ready", now: number) => void;
 }
 
 interface QueueEntry {
@@ -116,9 +125,11 @@ export class RateLimiter {
     opts: ScheduleOptions = {},
   ): Promise<T> {
     await this.acquirePermit(opts.signal);
+    opts.onPhase?.("permit_acquired", this.now());
     try {
       await this.waitForSlot(opts.signal);
       this.lastStart = this.now();
+      opts.onPhase?.("slot_ready", this.lastStart);
       return await operation();
     } finally {
       this.releasePermit();

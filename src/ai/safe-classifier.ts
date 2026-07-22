@@ -9,6 +9,10 @@ import { ShipmentTimeline } from "domain/shipment-timeline";
 import { logger } from "observability/logger";
 import { ClassifierAvailabilityGate } from "./classifier-availability";
 import { parseProviderError } from "./provider-errors";
+import {
+  ClassificationTimeoutError,
+  ClassifierTimeoutCategory,
+} from "./classification-timing";
 
 export type SafeClassificationResult =
   | {
@@ -91,6 +95,30 @@ export class SafeClassifier {
 
       return { kind: "CLASSIFIED", classification, source: "LIVE" };
     } catch (err) {
+      // Phase-precise timeout: the classifier already logged the
+      // structured event with timing at warn level, so we only add
+      // the fallback outcome. No stack trace for expected timeouts.
+      if (err instanceof ClassificationTimeoutError) {
+        const reason = fallbackReasonForTimeout(err.category);
+        this.availability?.recordFailure(
+          { kind: "TIMEOUT", isTemporary: true, isHardQuota: false },
+          { runId: this.runId, model: this.model },
+        );
+        sLog.info(
+          {
+            event: "classification_fallback",
+            reason,
+            timeoutCategory: err.category,
+          },
+          "Classification timed out, using fallback",
+        );
+        return {
+          kind: "FALLBACK",
+          classification: this.fallback.getFallback(shipmentId, [], reason),
+          reason,
+        };
+      }
+
       const parsed = (err as any)?.parsed ?? parseProviderError(err);
       const gateState = this.availability?.recordFailure(parsed, {
         retryAfterMs: parsed.retryAfterMs,
@@ -115,6 +143,20 @@ export class SafeClassifier {
         reason,
       };
     }
+  }
+}
+
+function fallbackReasonForTimeout(
+  category: ClassifierTimeoutCategory,
+): FallbackReason {
+  // All timeout categories collapse to PROVIDER_TIMEOUT for the
+  // deterministic fallback classifier's rationale, but the structured
+  // log preserves the precise category for the operator.
+  switch (category) {
+    case "RUN_ABORTED":
+      return "PROVIDER_UNAVAILABLE";
+    default:
+      return "PROVIDER_TIMEOUT";
   }
 }
 

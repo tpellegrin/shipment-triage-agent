@@ -26,7 +26,7 @@ import { NormalizedEvent } from "domain/normalized-event";
  * live run.
  */
 describe("Live composition regression", () => {
-  const outputDir = "./test-output/composition";
+  const outputDir = "./test-output-composition";
 
   const demoConfig = validateConfig(
     {},

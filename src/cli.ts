@@ -63,14 +63,13 @@ async function main() {
     config.mode === "DEMO" ? "Running in DEMO mode" : "Running in LIVE mode",
   );
 
-  const app = composeApplication(config);
+  const controller = new AbortController();
+  const app = composeApplication(config, { signal: controller.signal });
 
   if (values["list-candidates"]) {
     await listCandidates(app);
     return;
   }
-
-  const controller = new AbortController();
   let sigintCount = 0;
   const onSigint = () => {
     sigintCount += 1;

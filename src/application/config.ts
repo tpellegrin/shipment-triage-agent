@@ -27,6 +27,18 @@ export const AppConfigSchema = z.object({
         minRequestIntervalMs: z.number().int().nonnegative().default(4200),
         maxRetryAfterMs: z.number().int().positive().default(60000),
         respectRetryAfter: z.boolean().default(true),
+        /**
+         * Timeout applied only to the provider HTTP request. Queue wait
+         * and cooldown time do not count against it.
+         */
+        requestTimeoutMs: z.number().int().positive().default(45000),
+        /**
+         * Overall classification budget from enqueue to terminal
+         * outcome. Includes queue wait, cooldown, provider request,
+         * parsing, and validation.
+         */
+        overallDeadlineMs: z.number().int().positive().default(120000),
+        maxAttempts: z.number().int().positive().default(2),
       })
       .default({}),
   }),
@@ -120,6 +132,15 @@ export function validateConfig(
           env.GEMINI_RESPECT_RETRY_AFTER === undefined
             ? undefined
             : env.GEMINI_RESPECT_RETRY_AFTER !== "false",
+        requestTimeoutMs: env.GEMINI_REQUEST_TIMEOUT_MS
+          ? parseInt(env.GEMINI_REQUEST_TIMEOUT_MS)
+          : undefined,
+        overallDeadlineMs: env.GEMINI_OVERALL_CLASSIFICATION_DEADLINE_MS
+          ? parseInt(env.GEMINI_OVERALL_CLASSIFICATION_DEADLINE_MS)
+          : undefined,
+        maxAttempts: env.GEMINI_MAX_ATTEMPTS
+          ? parseInt(env.GEMINI_MAX_ATTEMPTS)
+          : undefined,
       },
     },
   };

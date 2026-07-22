@@ -38,9 +38,15 @@ import { CandidateProcessor } from "application/candidate-processor";
  * rule wiring, clock, policy and classifier stack that the live run
  * uses, so a "rules are actually running" claim can be proven.
  */
+export interface CompositionOverrides {
+  rulesPolicy?: RulesPolicy;
+  /** Optional run-scoped shutdown signal wired into the classifier. */
+  signal?: AbortSignal;
+}
+
 export function composeApplication(
   config: AppConfig,
-  overrides: { rulesPolicy?: RulesPolicy } = {},
+  overrides: CompositionOverrides = {},
 ): TriageApplication {
   // Reference-time policy: LIVE uses the system clock (and emits a
   // `historical_feed_detected` warning if the feed is stale); DEMO
@@ -83,8 +89,12 @@ export function composeApplication(
         apiKey: config.ai.geminiApiKey,
         modelName: config.ai.geminiModel,
         limiter,
+        requestTimeoutMs: config.ai.gemini.requestTimeoutMs,
+        overallDeadlineMs: config.ai.gemini.overallDeadlineMs,
+        maxAttempts: config.ai.gemini.maxAttempts,
         maxRetryAfterMs: config.ai.gemini.maxRetryAfterMs,
         respectRetryAfter: config.ai.gemini.respectRetryAfter,
+        signal: overrides.signal,
       });
     } else if (config.ai.useFakeClassifier) {
       classifier = new FakeClassifier();
