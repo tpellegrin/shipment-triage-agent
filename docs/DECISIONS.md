@@ -73,3 +73,8 @@ rationale so a maintainer can revisit the trade-off later.
 - **Decision**: Each run writes under `output/<runId>/` so re-runs never
   overwrite prior artifacts and every escalation can be traced back to a
   concrete input digest.
+
+## 12. Migration to @google/genai
+
+- **Context**: The legacy `@google/generative-ai` SDK and its request shape (specifically `signal` at top level) caused integration failures.
+- **Decision**: Migrate to the modern `@google/genai` SDK. Environment-based model configuration (`GEMINI_MODEL`) is mandatory for LIVE mode.

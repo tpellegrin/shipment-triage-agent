@@ -1,35 +1,35 @@
 import * as fs from "fs";
 import * as crypto from "crypto";
 import { parseArgs } from "util";
-import { TriageApplication } from "./application/run-triage";
-import { ExceptionDetector } from "./trigger/exception-detector";
-import { ExplicitExceptionRule } from "./trigger/rules/explicit-exception";
-import { OverdueRule } from "./trigger/rules/overdue";
-import { StalledRule } from "./trigger/rules/stalled";
-import { ContradictoryTimelineRule } from "./trigger/rules/contradictory-state";
-import { SystemClock, FixedClock } from "./shared/clock";
-import { TrackingClient } from "./tracking/tracking-client";
-import { DemoTrackingClient } from "./tracking/demo-tracking-client";
-import { FakeClassifier } from "./ai/classifier";
-import { GeminiClassifier } from "./ai/providers/gemini";
+import { TriageApplication } from "application/run-triage";
+import { ExceptionDetector } from "trigger/exception-detector";
+import { ExplicitExceptionRule } from "trigger/rules/explicit-exception";
+import { OverdueRule } from "trigger/rules/overdue";
+import { StalledRule } from "trigger/rules/stalled";
+import { ContradictoryTimelineRule } from "trigger/rules/contradictory-state";
+import { SystemClock, FixedClock } from "shared/clock";
+import { TrackingClient } from "tracking/tracking-client";
+import { DemoTrackingClient } from "tracking/demo-tracking-client";
+import { FakeClassifier } from "ai/classifier";
+import { GeminiClassifier } from "ai/providers/gemini";
 import {
   TimestampControlNumberProvider,
   FixedControlNumberProvider,
-} from "./edi/control-number";
+} from "edi/control-number";
 import {
   ControlNumberProvider,
   TrackingPort,
   ClassifierPort,
-} from "./application/ports";
-import { logger, setLogLevel } from "./observability/logger";
+} from "application/ports";
+import { logger, setLogLevel } from "observability/logger";
 import * as dotenv from "dotenv";
-import { AppConfig, validateConfig } from "./application/config";
-import { TrustPolicy } from "./tracking/trust-policy";
-import { PolicyValidator } from "./ai/policy-validator";
-import { FallbackClassifier } from "./ai/fallback-classifier";
-import { EscalationFactory } from "./edi/escalation-factory";
-import { SafeClassifier } from "./ai/safe-classifier";
-import { CandidateProcessor } from "./application/candidate-processor";
+import { AppConfig, validateConfig } from "application/config";
+import { TrustPolicy } from "tracking/trust-policy";
+import { PolicyValidator } from "ai/policy-validator";
+import { FallbackClassifier } from "ai/fallback-classifier";
+import { EscalationFactory } from "edi/escalation-factory";
+import { SafeClassifier } from "ai/safe-classifier";
+import { CandidateProcessor } from "application/candidate-processor";
 
 dotenv.config();
 
@@ -69,8 +69,11 @@ function composeApplication(config: AppConfig) {
     controlNumberProvider = new FixedControlNumberProvider(100000001);
   } else {
     trackingClient = new TrackingClient(config.tracking, clock);
-    if (config.ai.geminiApiKey) {
-      classifier = new GeminiClassifier(config.ai.geminiApiKey);
+    if (config.ai.geminiApiKey && config.ai.geminiModel) {
+      classifier = new GeminiClassifier(
+        config.ai.geminiApiKey,
+        config.ai.geminiModel,
+      );
     } else if (config.ai.useFakeClassifier) {
       classifier = new FakeClassifier();
     } else {

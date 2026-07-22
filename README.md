@@ -70,6 +70,7 @@ local use — `.env` is gitignored.
 | `TRACKING_API_BASE_URL`        | LIVE     | Base URL of the tracking provider.                               |
 | `TRACKING_API_KEY`             | LIVE     | Credential for the tracking provider.                            |
 | `GEMINI_API_KEY`               | LIVE\*   | LLM provider key. \*Not required with `--allow-fake-classifier`. |
+| `GEMINI_MODEL`                 | LIVE\*   | Gemini model name (e.g. `gemini-1.5-flash`).                     |
 | `TRACKING_TIMEOUT_MS`          | optional | Per-attempt timeout (default 10000).                             |
 | `TRACKING_MAX_ATTEMPTS`        | optional | Bounded retry attempts (default 3).                              |
 | `TRACKING_RETRY_DELAY_MS`      | optional | Initial backoff (default 1000).                                  |

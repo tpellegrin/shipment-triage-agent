@@ -22,7 +22,7 @@
     "validate": "npm run format:check && npm run typecheck && npm run test && npm run build"
   },
   "dependencies": {
-    "@google/generative-ai": "^0.24.1",
+    "@google/genai": "^2.13.0",
     "dotenv": "^16.4.5",
     "p-limit": "^7.3.1",
     "pino": "^9.3.1",

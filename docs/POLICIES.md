@@ -40,9 +40,10 @@
 
 ### Tracking API
 
-- Retries: 3 attempts with exponential backoff and full jitter.
-- Timeout: 10s per attempt.
+- Retries: 3 attempts for tracking API; 2 attempts (1 retry) for Gemini AI.
+- Timeout: 10s per tracking attempt; 20s per Gemini attempt.
 - Overall Deadline: 30s for the entire enrichment operation.
+- Gemini Failure: Retry only transient HTTP errors (429, 5xx) and timeouts.
 - Jitter algorithm: Full Jitter.
 - Honor `Retry-After` header.
 - Trust: enrichment must match shipment ID and have fresh data.

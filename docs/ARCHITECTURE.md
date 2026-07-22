@@ -22,7 +22,7 @@ The agent triages carrier events to identify shipments requiring human intervent
 - `application/`: Coordinates business flow via `CandidateProcessor`. Depends on domain and application-owned ports.
 - `trigger/`: Domain logic for deterministic exception detection.
 - `tracking/`: Infrastructure adapter for external tracking API.
-- `ai/`: Infrastructure adapter for LLM interpretation, including `SafeClassifier`.
+- `ai/`: Infrastructure adapter for LLM interpretation using `@google/genai`, including `SafeClassifier`.
 - `edi/`: Logic for producing and validating EDI 214 messages.
 - `shared/`: Pure utilities (clock, concurrency).
 - `observability/`: Logging configuration.

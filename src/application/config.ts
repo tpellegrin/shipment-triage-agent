@@ -17,6 +17,7 @@ export const AppConfigSchema = z.object({
   }),
   ai: z.object({
     geminiApiKey: z.string().optional(),
+    geminiModel: z.string().optional(),
     useFakeClassifier: z.boolean().default(false),
   }),
 });
@@ -79,6 +80,7 @@ export function validateConfig(
     },
     ai: {
       geminiApiKey: env.GEMINI_API_KEY,
+      geminiModel: env.GEMINI_MODEL,
       useFakeClassifier: isDemo || overrides.allowFakeClassifier || false,
     },
   };
@@ -101,6 +103,11 @@ export function validateConfig(
     if (!config.ai.geminiApiKey && !config.ai.useFakeClassifier) {
       throw new Error(
         "GEMINI_API_KEY is required in LIVE mode unless --allow-fake-classifier is used",
+      );
+    }
+    if (config.ai.geminiApiKey && !config.ai.geminiModel) {
+      throw new Error(
+        "GEMINI_MODEL is required in LIVE mode when GEMINI_API_KEY is provided",
       );
     }
   }
