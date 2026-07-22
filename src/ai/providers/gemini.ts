@@ -11,6 +11,10 @@ import { ClassifierPort } from "application/ports";
 import { PromptBuilder } from "../prompt-builder";
 import { logger } from "observability/logger";
 import { RateLimiter } from "../rate-limiter";
+import {
+  clampRetryAfterMs,
+  parseProviderError,
+} from "../provider-errors";
 
 export interface GeminiClassifierOptions {
   apiKey: string;
@@ -18,6 +22,10 @@ export interface GeminiClassifierOptions {
   limiter: RateLimiter;
   requestTimeoutMs?: number;
   maxAttempts?: number;
+  maxRetryAfterMs?: number;
+  respectRetryAfter?: boolean;
+  /** For deterministic tests. */
+  now?: () => number;
 }
 
 export class GeminiClassifier implements ClassifierPort {
@@ -26,6 +34,9 @@ export class GeminiClassifier implements ClassifierPort {
   private readonly limiter: RateLimiter;
   private readonly requestTimeoutMs: number;
   private readonly maxAttempts: number;
+  private readonly maxRetryAfterMs: number;
+  private readonly respectRetryAfter: boolean;
+  private readonly now: () => number;
   private readonly promptBuilder = new PromptBuilder();
 
   constructor(options: GeminiClassifierOptions) {
@@ -34,11 +45,15 @@ export class GeminiClassifier implements ClassifierPort {
     this.limiter = options.limiter;
     this.requestTimeoutMs = options.requestTimeoutMs ?? 20000;
     this.maxAttempts = options.maxAttempts ?? 2;
+    this.maxRetryAfterMs = options.maxRetryAfterMs ?? 60000;
+    this.respectRetryAfter = options.respectRetryAfter ?? true;
+    this.now = options.now ?? (() => Date.now());
   }
 
   async classify(input: ClassificationInput): Promise<ClassificationResult> {
     const prompt = this.promptBuilder.build(input);
-    const log = logger.child({ model: this.modelName });
+    const shipmentId = input.shipment.shipmentId;
+    const log = logger.child({ model: this.modelName, shipmentId });
 
     const responseJsonSchema = {
       type: "object",
@@ -62,41 +77,83 @@ export class GeminiClassifier implements ClassifierPort {
       ],
     };
 
-    let lastError: any = null;
+    let lastError: unknown = null;
 
     for (let attempt = 1; attempt <= this.maxAttempts; attempt++) {
       try {
         return await this.limiter.schedule(() =>
           this.callProvider(prompt, responseJsonSchema),
         );
-      } catch (err: any) {
+      } catch (err) {
         lastError = err;
-        const status = err?.status ?? err?.statusCode;
-        const isAbort = err?.name === "AbortError";
+        const parsed = parseProviderError(err);
 
         log.warn(
-          { attempt, status, isAbort, message: err?.message },
+          {
+            event: "classification_attempt_failed",
+            attempt,
+            status: parsed.status,
+            providerStatus: parsed.providerStatus,
+            kind: parsed.kind,
+            retryAfterMs: parsed.retryAfterMs,
+            quotaMetric: parsed.quotaMetric,
+          },
           "Gemini classification attempt failed",
         );
 
-        if (isAbort) {
+        // Timeouts get one retry.
+        if (parsed.kind === "TIMEOUT") {
           if (attempt < this.maxAttempts) continue;
           const timeoutErr = new Error("Gemini request timed out");
           (timeoutErr as any).code = "PROVIDER_TIMEOUT";
+          (timeoutErr as any).parsed = parsed;
           throw timeoutErr;
         }
 
-        // Retry only transient errors. Provider Retry-After handling is
-        // applied by higher-level policy that owns the shared limiter.
-        const retryableStatuses = [429, 500, 502, 503, 504];
-        if (retryableStatuses.includes(status) && attempt < this.maxAttempts) {
+        // For 429, extend the shared limiter cooldown so every queued
+        // caller waits — do not sleep locally while others hammer the
+        // provider.
+        if (parsed.kind === "RATE_LIMITED") {
+          if (this.respectRetryAfter && parsed.retryAfterMs !== undefined) {
+            const clamped = clampRetryAfterMs(
+              parsed.retryAfterMs,
+              this.maxRetryAfterMs,
+            );
+            if (clamped !== undefined) {
+              const until = this.now() + clamped;
+              this.limiter.blockUntil(until);
+              log.info(
+                {
+                  event: "classifier_cooldown_started",
+                  reason: "RATE_LIMITED",
+                  retryAfterMs: clamped,
+                  blockedUntil: new Date(until).toISOString(),
+                },
+                "Classifier cooldown started",
+              );
+            }
+          }
+          if (attempt < this.maxAttempts) continue;
+        }
+
+        // 5xx: retry through the limiter, no local sleep.
+        if (
+          parsed.kind === "TRANSIENT_PROVIDER_FAILURE" &&
+          attempt < this.maxAttempts
+        ) {
           continue;
         }
 
+        // Attach parsed info so callers can distinguish outcomes.
+        (err as any).parsed = parsed;
         throw err;
       }
     }
 
+    if (lastError && typeof lastError === "object") {
+      (lastError as any).parsed =
+        (lastError as any).parsed ?? parseProviderError(lastError);
+    }
     throw lastError || new Error("Failed to classify after retries");
   }
 

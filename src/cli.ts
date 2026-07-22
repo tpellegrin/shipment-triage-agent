@@ -79,6 +79,8 @@ function composeApplication(config: AppConfig) {
         apiKey: config.ai.geminiApiKey,
         modelName: config.ai.geminiModel,
         limiter,
+        maxRetryAfterMs: config.ai.gemini.maxRetryAfterMs,
+        respectRetryAfter: config.ai.gemini.respectRetryAfter,
       });
     } else if (config.ai.useFakeClassifier) {
       classifier = new FakeClassifier();
