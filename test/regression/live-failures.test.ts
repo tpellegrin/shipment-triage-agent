@@ -1,6 +1,7 @@
 import { describe, it, expect, vi } from "vitest";
 import { TrackingDetailSchema } from "domain/enrichment";
 import { GeminiClassifier } from "ai/providers/gemini";
+import { RateLimiter } from "ai/rate-limiter";
 import { CandidateProcessor } from "application/candidate-processor";
 import { ShipmentTimeline } from "domain/shipment-timeline";
 import { FixedClock } from "shared/clock";
@@ -105,7 +106,15 @@ describe("Regression: Observed Live Failures", () => {
       };
       (GoogleGenAI as any).mockImplementation(() => mockClient);
 
-      const classifier = new GeminiClassifier("api-key", "gemini-1.5-flash");
+      const limiter = new RateLimiter({
+        maxConcurrency: 1,
+        minIntervalMs: 0,
+      });
+      const classifier = new GeminiClassifier({
+        apiKey: "api-key",
+        modelName: "gemini-1.5-flash",
+        limiter,
+      });
       await classifier.classify({
         shipment: {
           shipmentId: "SHP-1",

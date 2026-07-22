@@ -10,15 +10,30 @@ import {
 import { ClassifierPort } from "application/ports";
 import { PromptBuilder } from "../prompt-builder";
 import { logger } from "observability/logger";
+import { RateLimiter } from "../rate-limiter";
+
+export interface GeminiClassifierOptions {
+  apiKey: string;
+  modelName: string;
+  limiter: RateLimiter;
+  requestTimeoutMs?: number;
+  maxAttempts?: number;
+}
 
 export class GeminiClassifier implements ClassifierPort {
-  private client: GoogleGenAI;
-  private modelName: string;
-  private promptBuilder = new PromptBuilder();
+  private readonly client: GoogleGenAI;
+  private readonly modelName: string;
+  private readonly limiter: RateLimiter;
+  private readonly requestTimeoutMs: number;
+  private readonly maxAttempts: number;
+  private readonly promptBuilder = new PromptBuilder();
 
-  constructor(apiKey: string, modelName: string) {
-    this.client = new GoogleGenAI({ apiKey });
-    this.modelName = modelName;
+  constructor(options: GeminiClassifierOptions) {
+    this.client = new GoogleGenAI({ apiKey: options.apiKey });
+    this.modelName = options.modelName;
+    this.limiter = options.limiter;
+    this.requestTimeoutMs = options.requestTimeoutMs ?? 20000;
+    this.maxAttempts = options.maxAttempts ?? 2;
   }
 
   async classify(input: ClassificationInput): Promise<ClassificationResult> {
@@ -48,68 +63,73 @@ export class GeminiClassifier implements ClassifierPort {
     };
 
     let lastError: any = null;
-    const maxAttempts = 2;
 
-    for (let attempt = 1; attempt <= maxAttempts; attempt++) {
-      const controller = new AbortController();
-      const timeout = setTimeout(() => controller.abort(), 20000); // 20s timeout per attempt
-
+    for (let attempt = 1; attempt <= this.maxAttempts; attempt++) {
       try {
-        const response = await this.client.models.generateContent({
-          model: this.modelName,
-          contents: [{ role: "user", parts: [{ text: prompt }] }],
-          config: {
-            abortSignal: controller.signal,
-            responseMimeType: "application/json",
-            responseJsonSchema: responseJsonSchema as any,
-            temperature: 0,
-          },
-        });
-
-        const text = response.candidates?.[0]?.content?.parts?.[0]?.text;
-        if (!text) {
-          throw new Error("Empty response from Gemini");
-        }
-
-        const json = JSON.parse(text);
-        return ClassificationSchema.parse(json);
+        return await this.limiter.schedule(() =>
+          this.callProvider(prompt, responseJsonSchema),
+        );
       } catch (err: any) {
         lastError = err;
-        clearTimeout(timeout);
-
-        const status = err.status || err.statusCode;
-        const isAbort = err.name === "AbortError";
+        const status = err?.status ?? err?.statusCode;
+        const isAbort = err?.name === "AbortError";
 
         log.warn(
-          {
-            attempt,
-            status,
-            isAbort,
-            message: err.message,
-          },
+          { attempt, status, isAbort, message: err?.message },
           "Gemini classification attempt failed",
         );
 
         if (isAbort) {
-          if (attempt < maxAttempts) continue;
+          if (attempt < this.maxAttempts) continue;
           const timeoutErr = new Error("Gemini request timed out");
           (timeoutErr as any).code = "PROVIDER_TIMEOUT";
           throw timeoutErr;
         }
 
-        // Retry only transient errors
+        // Retry only transient errors. Provider Retry-After handling is
+        // applied by higher-level policy that owns the shared limiter.
         const retryableStatuses = [429, 500, 502, 503, 504];
-        if (retryableStatuses.includes(status) && attempt < maxAttempts) {
-          await new Promise((r) => setTimeout(r, 1000 * attempt));
+        if (retryableStatuses.includes(status) && attempt < this.maxAttempts) {
           continue;
         }
 
         throw err;
-      } finally {
-        clearTimeout(timeout);
       }
     }
 
     throw lastError || new Error("Failed to classify after retries");
+  }
+
+  private async callProvider(
+    prompt: string,
+    responseJsonSchema: unknown,
+  ): Promise<ClassificationResult> {
+    const controller = new AbortController();
+    const timeout = setTimeout(
+      () => controller.abort(),
+      this.requestTimeoutMs,
+    );
+    try {
+      const response = await this.client.models.generateContent({
+        model: this.modelName,
+        contents: [{ role: "user", parts: [{ text: prompt }] }],
+        config: {
+          abortSignal: controller.signal,
+          responseMimeType: "application/json",
+          responseJsonSchema: responseJsonSchema as any,
+          temperature: 0,
+        },
+      });
+
+      const text = response.candidates?.[0]?.content?.parts?.[0]?.text;
+      if (!text) {
+        throw new Error("Empty response from Gemini");
+      }
+
+      const json = JSON.parse(text);
+      return ClassificationSchema.parse(json);
+    } finally {
+      clearTimeout(timeout);
+    }
   }
 }

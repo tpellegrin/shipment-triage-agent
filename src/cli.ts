@@ -12,6 +12,7 @@ import { TrackingClient } from "tracking/tracking-client";
 import { DemoTrackingClient } from "tracking/demo-tracking-client";
 import { FakeClassifier } from "ai/classifier";
 import { GeminiClassifier } from "ai/providers/gemini";
+import { RateLimiter } from "ai/rate-limiter";
 import {
   TimestampControlNumberProvider,
   FixedControlNumberProvider,
@@ -70,10 +71,15 @@ function composeApplication(config: AppConfig) {
   } else {
     trackingClient = new TrackingClient(config.tracking, clock);
     if (config.ai.geminiApiKey && config.ai.geminiModel) {
-      classifier = new GeminiClassifier(
-        config.ai.geminiApiKey,
-        config.ai.geminiModel,
-      );
+      const limiter = new RateLimiter({
+        maxConcurrency: config.ai.gemini.maxConcurrency,
+        minIntervalMs: config.ai.gemini.minRequestIntervalMs,
+      });
+      classifier = new GeminiClassifier({
+        apiKey: config.ai.geminiApiKey,
+        modelName: config.ai.geminiModel,
+        limiter,
+      });
     } else if (config.ai.useFakeClassifier) {
       classifier = new FakeClassifier();
     } else {

@@ -21,6 +21,14 @@ export const AppConfigSchema = z.object({
     geminiApiKey: z.string().optional(),
     geminiModel: z.string().optional(),
     useFakeClassifier: z.boolean().default(false),
+    gemini: z
+      .object({
+        maxConcurrency: z.number().int().positive().default(1),
+        minRequestIntervalMs: z.number().int().nonnegative().default(4200),
+        maxRetryAfterMs: z.number().int().positive().default(60000),
+        respectRetryAfter: z.boolean().default(true),
+      })
+      .default({}),
   }),
 });
 
@@ -89,6 +97,30 @@ export function validateConfig(
       geminiApiKey: env.GEMINI_API_KEY,
       geminiModel: env.GEMINI_MODEL,
       useFakeClassifier: isDemo || overrides.allowFakeClassifier || false,
+      gemini: {
+        maxConcurrency:
+          overrides["gemini-max-concurrency"] ?? env.GEMINI_MAX_CONCURRENCY
+            ? parseInt(
+                overrides["gemini-max-concurrency"] ??
+                  env.GEMINI_MAX_CONCURRENCY,
+              )
+            : undefined,
+        minRequestIntervalMs:
+          overrides["gemini-min-interval-ms"] ??
+          env.GEMINI_MIN_REQUEST_INTERVAL_MS
+            ? parseInt(
+                overrides["gemini-min-interval-ms"] ??
+                  env.GEMINI_MIN_REQUEST_INTERVAL_MS,
+              )
+            : undefined,
+        maxRetryAfterMs: env.GEMINI_MAX_RETRY_AFTER_MS
+          ? parseInt(env.GEMINI_MAX_RETRY_AFTER_MS)
+          : undefined,
+        respectRetryAfter:
+          env.GEMINI_RESPECT_RETRY_AFTER === undefined
+            ? undefined
+            : env.GEMINI_RESPECT_RETRY_AFTER !== "false",
+      },
     },
   };
 
