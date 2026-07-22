@@ -78,3 +78,8 @@ rationale so a maintainer can revisit the trade-off later.
 
 - **Context**: The legacy `@google/generative-ai` SDK and its request shape (specifically `signal` at top level) caused integration failures.
 - **Decision**: Migrate to the modern `@google/genai` SDK. Environment-based model configuration (`GEMINI_MODEL`) is mandatory for LIVE mode.
+
+## 13. Tracking Null Normalization
+
+- **Context**: Real-world tracking APIs often return `null` for legitimately absent fields like `estimatedDeliveryDate` or `statusReason`.
+- **Decision**: Automatically normalize `null` to `undefined` at the Zod schema boundary for optional fields. This prevents valid but incomplete responses from being marked as `UNTRUSTED`, while still rejecting structural corruption (e.g. primitive where object expected).

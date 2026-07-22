@@ -46,7 +46,8 @@
 - Gemini Failure: Retry only transient HTTP errors (429, 5xx) and timeouts.
 - Jitter algorithm: Full Jitter.
 - Honor `Retry-After` header.
-- Trust: enrichment must match shipment ID and have fresh data.
+- Trust: enrichment must match shipment ID. Malformed structures (e.g. number where string expected) are UNTRUSTED.
+- Normalization: Null values in optional tracking fields (e.g. `estimatedDeliveryDate`, `destination`) are normalized to `undefined` and do not invalidate the payload.
 
 ### Pipeline Failure Semantics
 

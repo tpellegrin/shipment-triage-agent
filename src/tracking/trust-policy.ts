@@ -1,4 +1,4 @@
-import { EnrichmentResult, TrackingDetail } from "domain/enrichment";
+import { EnrichmentResult } from "domain/enrichment";
 import { ShipmentTimeline } from "domain/shipment-timeline";
 import { TrustAssessment } from "domain/trust";
 
@@ -30,7 +30,7 @@ export class TrustPolicy {
 
     // 2. Freshness check
     const lastFeedEvent = timeline.facts.latestEvent;
-    if (lastFeedEvent && lastFeedEvent.kind === "VALID") {
+    if (lastFeedEvent && lastFeedEvent.kind === "VALID" && data.lastEventTime) {
       const enrichmentTime = new Date(data.lastEventTime);
       if (enrichmentTime < lastFeedEvent.timestamp) {
         warnings.push(

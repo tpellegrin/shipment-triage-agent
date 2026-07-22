@@ -1,7 +1,6 @@
 import { TrackingPort } from "application/ports";
 import {
   EnrichmentResult,
-  TrackingDetail,
   TrackingDetailSchema,
   AttemptRecord,
 } from "domain/enrichment";
@@ -95,9 +94,14 @@ export class TrackingClient implements TrackingPort {
           const rawData = await response.json();
           const validation = TrackingDetailSchema.safeParse(rawData);
           if (!validation.success) {
+            const issues = validation.error.issues.map((i) => ({
+              path: i.path.join("."),
+              message: i.message,
+              code: i.code,
+            }));
             return {
               kind: "UNTRUSTED",
-              reason: `Schema validation failed: ${validation.error.message}`,
+              reason: `Schema validation failed: ${JSON.stringify(issues)}`,
               rawData,
               attempts,
             };
