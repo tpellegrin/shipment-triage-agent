@@ -1,3 +1,5 @@
+import * as fs from "fs";
+import * as path from "path";
 import { JsonlReader } from "ingestion/jsonl-reader";
 import { EventNormalizer } from "ingestion/event-normalizer";
 import { ShipmentAggregator } from "ingestion/shipment-aggregator";
@@ -9,6 +11,13 @@ import { RunRepository, RunSummary } from "./run-repository";
 import { logger } from "observability/logger";
 import { NormalizedEvent } from "domain/normalized-event";
 import { CandidateDecision } from "domain/trigger-decision";
+import { Clock } from "shared/clock";
+import {
+  RulesPolicy,
+  defaultRulesPolicy,
+  describeRulePolicy,
+} from "trigger/rules-policy";
+import { buildStalledManifest } from "trigger/stalled-manifest";
 
 import { ShipmentOutcome } from "domain/outcome";
 import { buildRunSummary } from "./run-summary-builder";
@@ -21,23 +30,37 @@ export interface TriageConfig {
   processor: CandidateProcessor;
   shipmentId?: string;
   maxCandidates?: number;
+  /** Reference clock owned by composition; used for the manifest asOf. */
+  clock?: Clock;
+  /** Active rules policy; embedded in every run artifact. */
+  rulesPolicy?: RulesPolicy;
 }
 
 export class TriageApplication {
   private normalizer = new EventNormalizer();
   private aggregator = new ShipmentAggregator();
   private repository: RunRepository;
+  private rulesPolicy: RulesPolicy;
 
   constructor(
     private config: TriageConfig,
     private detector: ExceptionDetector,
   ) {
     this.repository = new RunRepository(config.outputDir);
+    this.rulesPolicy = config.rulesPolicy ?? defaultRulesPolicy;
   }
 
   async run(signal?: AbortSignal): Promise<RunSummary> {
     const runStartTime = Date.now();
-    logger.info({ runId: this.config.runId }, "Run started");
+    const rulePolicyDescription = describeRulePolicy(this.rulesPolicy);
+    logger.info(
+      {
+        event: "run_started",
+        runId: this.config.runId,
+        rulePolicy: rulePolicyDescription,
+      },
+      "Run started",
+    );
 
     // 1. Ingestion
     const reader = new JsonlReader();
@@ -97,6 +120,14 @@ export class TriageApplication {
       timeline: ShipmentTimeline;
       decision: CandidateDecision;
     }[] = [];
+    // We retain every timeline's decision (not just candidates) so the
+    // stalled manifest can prove the "exception-only cannot be stalled"
+    // invariant against the same detector instance that produced the
+    // candidate set.
+    const allDecisions: {
+      timeline: ShipmentTimeline;
+      decision: CandidateDecision;
+    }[] = [];
     const candidatesByRule: Record<string, number> = {};
 
     const sortedTimelines = Array.from(timelines.values()).sort((a, b) =>
@@ -104,6 +135,9 @@ export class TriageApplication {
     );
 
     for (const timeline of sortedTimelines) {
+      const decision = this.detector.detect(timeline);
+      allDecisions.push({ timeline, decision });
+
       if (
         this.config.shipmentId &&
         timeline.shipmentId !== this.config.shipmentId
@@ -111,7 +145,6 @@ export class TriageApplication {
         continue;
       }
 
-      const decision = this.detector.detect(timeline);
       if (decision.triggerOutcome === "CANDIDATE") {
         candidates.push({ timeline, decision });
         for (const reason of decision.reasons) {
@@ -140,6 +173,9 @@ export class TriageApplication {
       },
       "Exception candidates identified",
     );
+
+    // 3.5 Emit stalled-decision manifest for auditability.
+    await this.emitStalledManifest(allDecisions);
 
     // 4. Processing Candidates (Enrichment + Classification + EDI)
     const concurrency = new ConcurrencyLimit(this.config.concurrencyLimit);
@@ -181,6 +217,7 @@ export class TriageApplication {
       results,
       runStartTime,
       isInterrupted ? "INTERRUPTED" : "COMPLETED",
+      rulePolicyDescription,
     );
 
     await this.repository.save(summary, results);
@@ -233,5 +270,61 @@ export class TriageApplication {
       }
     }
     return candidatesList;
+  }
+
+  /**
+   * Write `output/rule-analysis/stalled-manifest.json` recording, for
+   * every shipment that either matched STALLED, had STALLED suppressed,
+   * or has an exception-only timeline, the evidence that the redesigned
+   * meaningful-progress policy actually produced the decision. The
+   * three invariants required by the policy are asserted inline in the
+   * artifact.
+   */
+  private async emitStalledManifest(
+    entries: {
+      timeline: ShipmentTimeline;
+      decision: CandidateDecision;
+    }[],
+  ): Promise<void> {
+    const clock: Clock = this.config.clock ?? {
+      now: () => new Date(),
+    };
+    const manifest = buildStalledManifest(entries, clock, this.rulesPolicy);
+
+    const dir = path.join(this.config.outputDir, "rule-analysis");
+    await fs.promises.mkdir(dir, { recursive: true });
+    const filePath = path.join(dir, "stalled-manifest.json");
+    const tmpPath = `${filePath}.${Math.random().toString(36).substring(2, 10)}.tmp`;
+    await fs.promises.writeFile(tmpPath, JSON.stringify(manifest, null, 2));
+    await fs.promises.rename(tmpPath, filePath);
+
+    logger.info(
+      {
+        event: "stalled_manifest_emitted",
+        runId: this.config.runId,
+        path: filePath,
+        totals: manifest.totals,
+        invariants: manifest.invariants,
+      },
+      "Stalled-decision manifest written",
+    );
+
+    // A live run must never ship a broken stalled invariant. Log at
+    // error level so operators cannot miss it; we do not throw because
+    // the manifest itself is the diagnostic.
+    if (
+      !manifest.invariants.everyStalledHasMeaningfulProgress ||
+      !manifest.invariants.noExceptionOnlyIsStalled ||
+      !manifest.invariants.noTerminalIsStalled
+    ) {
+      logger.error(
+        {
+          event: "stalled_manifest_invariants_violated",
+          runId: this.config.runId,
+          invariants: manifest.invariants,
+        },
+        "Stalled-decision invariants violated - policy wiring regression",
+      );
+    }
   }
 }

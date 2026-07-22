@@ -219,3 +219,54 @@ export const ruleOrder = [
 ] as const;
 
 export type RuleCode = (typeof ruleOrder)[number];
+
+/**
+ * Semantic version of the deterministic-rules policy. Bump this string
+ * whenever the *behavior* of any rule (thresholds, evidence semantics,
+ * suppression order) changes in a way an operator would need to notice.
+ *
+ * The current value "v1" reflects the first documented, meaningful-
+ * progress-aware policy. The previous ad-hoc rule stack had no version
+ * label and is not referenceable by number.
+ */
+export const RULE_POLICY_VERSION = "v1";
+
+export interface RulePolicyDescription {
+  rulePolicyVersion: string;
+  stalledPolicy: {
+    requiresMeaningfulProgress: boolean;
+    inTransitThresholdHours: number;
+    outForDeliveryThresholdHours: number;
+    exceptionOnlyCountsAsStalled: boolean;
+  };
+  overduePolicy: {
+    gracePeriodHours: number;
+    fallbackTimezoneLabel: string;
+  };
+  historicalFeedWarnAgeHours: number;
+}
+
+/**
+ * Compact, log-friendly description of the currently active rules
+ * policy. Emitted at startup and embedded in every run summary so
+ * downstream audits can prove which policy actually produced a set of
+ * candidates.
+ */
+export function describeRulePolicy(
+  policy: RulesPolicy = defaultRulesPolicy,
+): RulePolicyDescription {
+  return {
+    rulePolicyVersion: RULE_POLICY_VERSION,
+    stalledPolicy: {
+      requiresMeaningfulProgress: true,
+      inTransitThresholdHours: policy.stall.inTransitHours,
+      outForDeliveryThresholdHours: policy.stall.outForDeliveryHours,
+      exceptionOnlyCountsAsStalled: false,
+    },
+    overduePolicy: {
+      gracePeriodHours: policy.overdue.gracePeriodHours,
+      fallbackTimezoneLabel: policy.overdue.fallbackTimezoneLabel,
+    },
+    historicalFeedWarnAgeHours: policy.historical.warnAgeHours,
+  };
+}

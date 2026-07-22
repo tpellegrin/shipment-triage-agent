@@ -1,5 +1,9 @@
 import { ShipmentOutcome } from "domain/outcome";
 import { RunSummary } from "./run-repository";
+import {
+  RulePolicyDescription,
+  describeRulePolicy,
+} from "trigger/rules-policy";
 
 export interface RunSummaryCounts {
   linesRead: number;
@@ -19,6 +23,7 @@ export function buildRunSummary(
   results: ShipmentOutcome[],
   startTime: number,
   status: "COMPLETED" | "INTERRUPTED" | "FAILED" = "COMPLETED",
+  rulePolicy?: RulePolicyDescription,
 ): RunSummary {
   const candidatesCompleted = results.length;
   const candidatesRemaining = Math.max(
@@ -30,6 +35,7 @@ export function buildRunSummary(
     timestamp: new Date().toISOString(),
     status,
     totalDuration: Date.now() - startTime,
+    rulePolicy: rulePolicy ?? describeRulePolicy(),
     counts: {
       linesRead: counts.linesRead,
       validEvents: counts.validEvents,

@@ -1,12 +1,20 @@
 import * as fs from "fs";
 import * as path from "path";
 import { ShipmentOutcome } from "domain/outcome";
+import { RulePolicyDescription } from "trigger/rules-policy";
 
 export interface RunSummary {
   runId: string;
   timestamp: string;
   status: "COMPLETED" | "INTERRUPTED" | "FAILED";
   totalDuration: number;
+  /**
+   * Compact description of the deterministic rules policy that actually
+   * produced this run's candidate set. Present in every artifact so an
+   * auditor can prove which policy was executed without cross-checking
+   * source code.
+   */
+  rulePolicy: RulePolicyDescription;
   counts: {
     linesRead: number;
     validEvents: number;
