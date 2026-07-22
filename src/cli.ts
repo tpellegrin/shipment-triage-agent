@@ -161,10 +161,20 @@ async function main() {
     return;
   }
 
+  const controller = new AbortController();
+  process.on("SIGINT", () => {
+    logger.info("SIGINT received, shutting down gracefully...");
+    controller.abort();
+  });
+
   try {
-    const summary = await app.run();
+    const summary = await app.run(controller.signal);
     console.log("\n--- Run Summary ---");
     console.log(JSON.stringify(summary, null, 2));
+
+    if (summary.status === "INTERRUPTED") {
+      process.exit(130);
+    }
   } catch (err) {
     logger.error({ err }, "Fatal error");
     process.exit(1);

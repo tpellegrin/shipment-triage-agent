@@ -5,6 +5,7 @@ import { ShipmentOutcome } from "domain/outcome";
 export interface RunSummary {
   runId: string;
   timestamp: string;
+  status: "COMPLETED" | "INTERRUPTED" | "FAILED";
   totalDuration: number;
   counts: {
     linesRead: number;

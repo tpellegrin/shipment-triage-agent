@@ -12,10 +12,12 @@ export function buildRunSummary(
   },
   results: ShipmentOutcome[],
   startTime: number,
+  status: "COMPLETED" | "INTERRUPTED" | "FAILED" = "COMPLETED",
 ): RunSummary {
   return {
     runId,
     timestamp: new Date().toISOString(),
+    status,
     totalDuration: Date.now() - startTime,
     counts: {
       ...counts,

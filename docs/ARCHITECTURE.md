@@ -110,7 +110,7 @@ Structured logs using `pino`, including `runId` and `shipmentId` context.
 
 Generated in `output/`:
 
-- `run-summary.json`: High-level counts and duration.
+- `run-summary.json`: High-level counts, rule statistics, duration, and status (COMPLETED | INTERRUPTED).
 - `shipments/<id>.json`: Audit trail for each candidate.
 - `escalations/<id>.edi`: Generated EDI message.
 - `escalations/<id>.metadata.json`: Context for the escalation.

@@ -10,6 +10,7 @@ import { logger } from "observability/logger";
 import { NormalizedEvent } from "domain/normalized-event";
 import { CandidateDecision } from "domain/trigger-decision";
 
+import { ShipmentOutcome } from "domain/outcome";
 import { buildRunSummary } from "./run-summary-builder";
 
 export interface TriageConfig {
@@ -34,7 +35,7 @@ export class TriageApplication {
     this.repository = new RunRepository(config.outputDir);
   }
 
-  async run(): Promise<RunSummary> {
+  async run(signal?: AbortSignal): Promise<RunSummary> {
     const runStartTime = Date.now();
     logger.info({ runId: this.config.runId }, "Run started");
 
@@ -44,6 +45,22 @@ export class TriageApplication {
     const invalidLines: any[] = [];
 
     for await (const line of reader.read(this.config.inputPath)) {
+      if (signal?.aborted) {
+        return buildRunSummary(
+          this.config.runId,
+          {
+            linesRead: normalizedEvents.length + invalidLines.length,
+            validEvents: normalizedEvents.filter((e) => e.kind === "VALID")
+              .length,
+            invalidLines: invalidLines.length,
+            totalShipments: 0,
+            candidatesByRule: {},
+          },
+          [],
+          runStartTime,
+          "INTERRUPTED",
+        );
+      }
       if (line.status === "VALID") {
         normalizedEvents.push(
           this.normalizer.normalize(line.raw, line.lineNumber),
@@ -114,13 +131,26 @@ export class TriageApplication {
 
     // 4. Processing Candidates (Enrichment + Classification + EDI)
     const concurrency = new ConcurrencyLimit(this.config.concurrencyLimit);
-    const results = await Promise.all(
+    let isInterrupted = false;
+
+    const resultsSettled = await Promise.allSettled(
       candidates.map(({ timeline, decision }) =>
-        concurrency.run(() =>
-          this.config.processor.process(timeline, decision),
-        ),
+        concurrency.run(async () => {
+          if (signal?.aborted) {
+            isInterrupted = true;
+            throw new Error("Aborted");
+          }
+          return this.config.processor.process(timeline, decision);
+        }),
       ),
     );
+
+    const results = resultsSettled
+      .filter(
+        (r): r is PromiseFulfilledResult<ShipmentOutcome> =>
+          r.status === "fulfilled",
+      )
+      .map((r) => r.value);
 
     // 5. Summary & Output
     const summary = buildRunSummary(
@@ -134,6 +164,7 @@ export class TriageApplication {
       },
       results,
       runStartTime,
+      isInterrupted ? "INTERRUPTED" : "COMPLETED",
     );
 
     await this.repository.save(summary, results);
